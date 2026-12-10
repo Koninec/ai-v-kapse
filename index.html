@@ -109,13 +109,12 @@
   .collabels span { width: 100px; text-align: center; }
 
   /* yes/no labels */
-  .stamp { display: inline-block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: .95em; letter-spacing: .02em; padding: 4px 16px; border-radius: 10px; color: #fff; }
-  .stamp.t { background: var(--green); } .stamp.f { background: var(--coral); } .stamp.m { background: var(--violet); }
 
   /* true/false */
-  .fact { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 26px 24px 70px; font-size: .74em; font-weight: 600; position: relative; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
-  .fact .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.8em; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 10px; }
-  .fact .stamp { position: absolute; left: 24px; bottom: 18px; font-size: .85em; }
+  .fact { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 20px 22px 20px; font-size: .7em; font-weight: 600; position: relative; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
+  .fact .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.35em; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 6px; }
+  .fact .tip { margin: 12px 0 0; padding-top: 10px; border-top: 2px solid var(--line); font-size: .84em; font-weight: 500; line-height: 1.35; }
+  .fact .tip.t b { color: var(--green); } .fact .tip.f b { color: var(--coral); } .fact .tip.m b { color: var(--violet); }
 
   /* prompt recipe: each part gets its underline together with its legend block */
   .legend .k1, .big-bubble .k1 { --c: var(--blue); --t: rgba(59,91,253,.14); }
@@ -626,14 +625,14 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
   <h2>AI ve škole: ano, nebo ne?</h2>
   <div class="grid3">
-    <div class="fact"><div class="n">1</div>Nechám si vysvětlit látku, které nerozumím.<span class="stamp t fragment">ANO</span></div>
-    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<span class="stamp f fragment">NE</span></div>
-    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<span class="stamp f fragment">NE</span></div>
-    <div class="fact"><div class="n">4</div>Před testem se nechám vyzkoušet ve studijním režimu.<span class="stamp t fragment">ANO</span></div>
-    <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<span class="stamp m fragment">ANO, ALE…</span></div>
-    <div class="fact"><div class="n">6</div>Opíšu do úkolu odpověď chatbota bez kontroly.<span class="stamp f fragment">NE</span></div>
+    <div class="fact"><div class="n">1</div>Nechám si vysvětlit látku, které nerozumím.<p class="tip t fragment"><b>Klidně.</b> Ať ti to vysvětlí jinak nebo na příkladu. Pak to zkus sám.</p></div>
+    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<p class="tip f fragment"><b>Radši ne.</b> Nic se nenaučíš a učitel to často pozná. Ať ti AI pomůže s osnovou, psát budeš sám.</p></div>
+    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Radši ne.</b> Nejdřív se ho zeptej. Co je pro tebe vtip, může být pro něj trapas.</p></div>
+    <div class="fact"><div class="n">4</div>Před testem se nechám vyzkoušet ve studijním režimu.<p class="tip t fragment"><b>Dobrý nápad.</b> Dej mu svoje poznámky, ať se ptá na to, co opravdu probíráte.</p></div>
+    <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<p class="tip m fragment"><b>Můžeš.</b> Jen pod něj napiš, že je z AI, a zkontroluj, jestli neukazuje nesmysl.</p></div>
+    <div class="fact"><div class="n">6</div>Opíšu do úkolu odpověď chatbota bez kontroly.<p class="tip f fragment"><b>Radši ne.</b> Chatbot se plete. Fakta si ověř a napiš to vlastními slovy.</p></div>
   </div>
-  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na odpověď. Ke 2: úkol, který za tebe napíše AI, ti ušetří deset minut, ale co se nenaučíš, bude ti u testu chybět. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. Ke 3: bez souhlasu je to šikana. K 5: ano, ale napiš, že je obrázek z AI.</aside>
+  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení. Ke 2: úkol, který za tebe napíše AI, ti ušetří deset minut, ale co se nenaučíš, bude ti u testu chybět. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. Ke 3: bez souhlasu je to šikana. K 5: ano, ale napiš, že je obrázek z AI.</aside>
 </section>
 </section>
 
@@ -666,7 +665,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     <div class="qr">sem QR kód<br>na dotazník</div>
     <div>
       <p style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3em; margin:0">Díky!</p>
-      <p class="small muted" style="margin:0">Jak se vám to líbilo? Naskenujte kód, zabere to minutu.</p>
+      <p class="small muted" style="margin:0">Jak se vám to líbilo?</p>
     </div>
   </div>
   <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2–3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček.</aside>

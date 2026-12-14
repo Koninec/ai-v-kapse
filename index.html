@@ -27,7 +27,11 @@
   .muted { color: var(--muted); }
   .small { font-size: .72em; } .tiny { font-size: .55em; }
   .center { text-align: center; }
-  .hl { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 .05em; }
+  /* zvýraznění: pod textem se dokreslí ručně tažená linka (kreslí ji skript), fixa jen v nadpisu */
+  h1 .hl { background: linear-gradient(transparent 58%, var(--yellow) 58%); padding: 0 .05em; }
+  .squig { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+  .squig path { fill: none; stroke: var(--yellow); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: var(--len) var(--len); stroke-dashoffset: 0; transition: stroke-dashoffset .9s cubic-bezier(.45,0,.25,1) .35s; }
+  .fragment:not(.visible) .squig path, section:not(.present) .squig path { stroke-dashoffset: var(--len); transition: none; }
 
   /* layout */
   .row { display: flex; gap: 28px; align-items: center; }
@@ -55,8 +59,6 @@
   .msg { max-width: 84%; padding: 12px 17px; border-radius: 22px; line-height: 1.4; }
   .msg.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
   .msg.ai { align-self: flex-start; background: #f3f0ea; border-bottom-left-radius: 6px; }
-  .note-x { display: flex; gap: 14px; align-items: flex-start; font-size: .66em; font-weight: 600; margin-top: 22px; }
-  .note-x .ic { width: 30px; height: 30px; color: var(--coral); margin-top: 2px; }
 
   /* title screenshots */
   .fan { position: relative; height: 470px; }
@@ -174,10 +176,7 @@
   .visible > div:not(.fragment) > .tm-res i, .fragment.visible > .tm-res i { width: var(--w); }
   /* oživení: odpověď chatbotu se vypisuje slovo po slovu */
   .msg.stream .wd { transition: opacity .25s; }
-  .msg.stream .wd.off { opacity: 0; }
-  /* oživení: zvýraznění se dopíše jako fixou, až se text objeví */
-  .fragment .hl { background-repeat: no-repeat; background-size: 0% 100%; transition: background-size .8s ease-in-out .3s; }
-  .fragment.visible .hl { background-size: 100% 100%; }
+  .msg.stream .wd.off { opacity: 0; transition: none; }
   /* teachable machine mock */
   .tm { display: grid; grid-template-columns: 1.25fr .8fr 1fr; gap: 22px; align-items: stretch; font-size: .6em; }
   .tm > div { background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
@@ -201,6 +200,22 @@
   .tm-res i { display: block; height: 18px; background: var(--blue); }
   .tm-res.b i { background: var(--coral); }
   .tm-res em { font-style: normal; color: var(--muted); text-align: right; }
+
+  /* síť neuronů: klikem zapínáš vstupy, signál proteče až k odpovědi */
+  .nn { width: 100%; height: auto; overflow: visible; font: 600 22px Inter, sans-serif; }
+  .nn line { stroke-opacity: .14; transition: stroke-opacity .4s; }
+  .nn line.pos { stroke: var(--blue); } .nn line.neg { stroke: var(--coral); }
+  .nn line.on { stroke-dasharray: 10 8; animation: nn-flow .7s linear infinite; }
+  @keyframes nn-flow { to { stroke-dashoffset: -18; } }
+  .nn circle { fill: var(--blue); fill-opacity: 0; stroke: var(--ink); stroke-width: 3; transition: fill-opacity .4s; }
+  .nn .out circle { fill: var(--mint); }
+  .nn text { fill: var(--ink); dominant-baseline: central; }
+  .nn .lay { fill: var(--muted); font-size: 17px; font-weight: 700; }
+  .nn .in { cursor: pointer; outline: none; }
+  .nn .in text { fill: var(--muted); transition: fill .3s; }
+  .nn .in:hover circle { fill-opacity: .25; }
+  .nn .in.on circle { fill-opacity: 1; } .nn .in.on text { fill: var(--ink); }
+  .nn .in:focus-visible circle { stroke: var(--blue); stroke-width: 5; }
 
   /* notebook flow */
   .nb { display: grid; grid-template-columns: 1fr auto 1.7fr; gap: 26px; align-items: center; }
@@ -245,6 +260,9 @@
   .qr { width: 170px; height: 170px; border-radius: 22px; border: 3px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .45em; color: var(--muted); flex: none; }
 
   .reveal .slide-number { background: transparent; color: var(--muted); font-family: Inter, sans-serif; }
+  /* logo školy: ztlumené vpravo dole vedle šipek, na barevných předělech bílé */
+  .ssps-logo { position: fixed; right: 118px; bottom: 20px; height: 38px; opacity: .22; z-index: 20; pointer-events: none; transition: opacity .4s, filter .4s; }
+  .reveal.on-part + .ssps-logo { filter: invert(1); opacity: .35; }
   .reveal .controls { color: var(--blue); } .reveal .progress { color: var(--blue); }
   .reveal .fragment { transition-duration: .35s; }
 </style>
@@ -274,7 +292,7 @@
   <div class="agenda">
     <div class="span" style="grid-column: 1 / 6"><b>40 minut</b> · výklad a ukázky</div>
     <div class="span"><b>20 minut</b> · samostatná práce</div>
-    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co AI umí a neumí</div><div class="d">Jak se učí, Teachable Machine</div></div>
+    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co AI umí a neumí</div><div class="d">Co to je, jak se učí</div></div>
     <div class="stop fragment" style="--c: var(--violet)"><span class="n">2</span><div class="t">Tvořím zodpovědně</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
     <div class="stop fragment" style="--c: var(--green)"><span class="n">3</span><div class="t">Deepfakes</div><div class="d">Pravé, nebo z AI?</div></div>
     <div class="stop fragment" style="--c: var(--amber)"><span class="n">4</span><div class="t">Jak ověřovat</div><div class="d">5 kroků</div></div>
@@ -291,6 +309,50 @@
 <section class="part" data-background-color="#3b5bfd">
   <div class="num">1</div>
   <h1>Co AI umí a neumí</h1>
+</section>
+<section>
+  <h2>Co je vlastně AI?</h2>
+  <p style="font-size:.82em">Umělá inteligence (AI) je program, který se <b>naučil z příkladů</b>. Nikdo mu nenapsal přesná pravidla, vzor si našel sám.</p>
+  <div class="grid2" style="margin-top:30px">
+    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="calculator"></i></span><h3>Obyčejný program</h3><p>Pravidla mu napíše člověk. Kalkulačka spočítá 2 + 2 vždycky stejně.</p></div>
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="sparkles"></i></span><h3>AI</h3><p>Ukážeš jí tisíce fotek koček. Kočku pak pozná i na fotce, kterou nikdy neviděla.</p></div>
+  </div>
+  <aside class="notes">Asi 1 minuta. Zeptejte se nejdřív třídy: co je podle vás AI? Pak klik: obyčejný program dělá přesně to, co mu člověk napsal. Klik: AI dostane hodně příkladů a pravidla si najde sama. Proto se umí splést, když jsou příklady špatné, což za chvíli uvidíme v Teachable Machine.</aside>
+</section>
+<section>
+  <h2>Uvnitř AI: síť neuronů</h2>
+  <div class="cols l">
+    <svg class="nn" viewBox="0 0 760 420" role="group" aria-label="Neuronová síť, která hádá, jestli jde o kočku, nebo psa"></svg>
+    <div style="font-size:.7em">
+      <p>Každý neuron sečte signály, které do něj přitečou, a pošle dál výsledek.</p>
+      <p><b style="color:var(--blue)">Modrá</b> spojení signál posílí, <b style="color:var(--coral)">červená</b> zeslabí. Čím tlustší čára, tím silnější spojení.</p>
+      <p class="fragment"><b>Učení</b> znamená, že AI sílu spojení ladí tak dlouho, dokud netrefuje správné odpovědi.</p>
+      <p class="fragment">Velké chatboty mají takových spojení <b>stovky miliard i víc</b>.</p>
+    </div>
+  </div>
+  <aside class="notes">Asi 2 minuty, interaktivní: klikáním na vstupy vlevo je zapínáte a vypínáte. Začněte „Mňouká“: síť řekne kočka. Pak přidejte „Štěká“: síť je zmatená, 50 na 50, protože dostala protichůdné signály. Nechte žáky radit, co zapnout. Bez zapnutého vstupu je to 50 na 50, síť nic neví. Zjednodušení: skutečné sítě mají miliony až miliardy neuronů v mnoha vrstvách, neurony nemají žádná jména a sílu spojení nikdo nenastavuje ručně, síť si ji najde sama z příkladů. Přesně to za chvíli uvidíme v Teachable Machine.</aside>
+</section>
+<section>
+  <h2>AI už dávno používáš</h2>
+  <div class="grid3">
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="scan-face"></i></span><h3>Odemknutí obličejem</h3><p>Mobil pozná, že jsi to ty.</p></div>
+    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="clapperboard"></i></span><h3>Doporučená videa</h3><p>YouTube a TikTok předpovídají, co tě bude bavit.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="languages"></i></span><h3>Překladač</h3><p>Přeloží text i nápis z fotky.</p></div>
+    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="map"></i></span><h3>Navigace</h3><p>Odhadne zácpy a kdy dorazíš.</p></div>
+    <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="keyboard"></i></span><h3>Klávesnice</h3><p>Napovídá ti další slovo.</p></div>
+    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="bot"></i></span><h3>Chatboti</h3><p>Gemini, ChatGPT, Claude.</p></div>
+  </div>
+  <aside class="notes">Asi 1 minuta. Než kliknete, zeptejte se: kde jste dnes už potkali AI? Nechte pár odpovědí, pak každým klikem přidejte jeden příklad. Většinu z toho nikdo AI nenazývá, prostě to funguje.</aside>
+</section>
+<section>
+  <h2>Co AI umí</h2>
+  <div class="grid3">
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="scan-eye"></i></span><h3>Rozpoznat</h3><p>Co je na fotce, kdo mluví, jaká hraje písnička.</p></div>
+    <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="trending-up"></i></span><h3>Odhadnout</h3><p>Které video tě bude bavit, jak dlouho pojede autobus.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="wand-sparkles"></i></span><h3>Vytvořit</h3><p>Text, obrázek, hudbu i video.</p></div>
+  </div>
+  <p class="fragment" style="font-size:.78em; margin-top:34px">Dvě z toho si dnes vyzkoušíš: v Teachable Machine naučíš AI <b>rozpoznávat</b>, s chatbotem budeš <b>tvořit</b>.</p>
+  <aside class="notes">Asi 1 minuta. Tři věci, které AI dělá: rozpozná, odhadne, vytvoří. Ke každé nechte třídu přiřadit příklad z předchozího slajdu (odemknutí obličejem je rozpoznání, doporučená videa odhad, chatbot tvoření). Poslední klik je most k Teachable Machine.</aside>
 </section>
 <section>
   <h2>AI se učí z příkladů</h2>
@@ -370,7 +432,7 @@
         <div class="msg me">Udělej mi plán, jak se do pátku naučit na test z dějepisu.</div>
         <div class="msg ai stream">Tady je tvůj plán:<br>Po: pravěk a starověk<br>Út: Karel IV.<br>St: 1. světová válka<br>Čt: opakování</div>
       </div>
-      <p class="note-x fragment"><i class="ic" data-lucide="circle-alert"></i><span>Neví, co probíráte. Plán vypadá hotově, ale může být úplně na jinou látku.</span></p>
+      <div class="warn fragment" style="margin-top:20px"><i class="ic" data-lucide="circle-alert"></i><span>Neví, co probíráte. Plán vypadá hotově, ale může být úplně na jinou látku.</span></div>
     </div>
     <div style="font-size:.78em">
       <p class="fragment">Když chatbot nemá dost informací, <b>nedoptá se a domyslí si je.</b> Výsledek pak podá tak, jako by to věděl jistě.</p>
@@ -475,7 +537,7 @@ Na konci mě vyzkoušej ze 3 otázek.</span></div>
         <div class="msg me">Proč se v létě voda vypařuje rychleji?</div>
         <div class="msg ai stream">Teplo dodává vodě energii, takže se víc molekul dostane do vzduchu <span class="cite">1</span>. Proto louže v létě zmizí dřív než v zimě <span class="cite">2</span>.</div>
       </div>
-      <div class="card fragment" style="margin-top:16px"><p><span class="cite">1</span> <span class="muted">Učebnice, str. 42:</span> „Čím je voda teplejší, <span class="hl">tím rychleji se vypařuje</span>.“</p></div>
+      <div class="card fragment" style="margin-top:16px"><p><span class="cite">1</span> <span class="muted">Učebnice, str. 42:</span> „<span class="hl">Čím je voda teplejší, tím rychleji se vypařuje.</span>“</p></div>
     </div>
     <div class="fragment">
       <ol class="steps">
@@ -629,10 +691,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<p class="tip f fragment"><b>Radši ne.</b></p></div>
     <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Radši ne.</b></p></div>
     <div class="fact"><div class="n">4</div>Před testem se nechám vyzkoušet ve studijním režimu.<p class="tip t fragment"><b>Klidně.</b></p></div>
-    <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<p class="tip m fragment"><b>Můžeš.</b></p></div>
+    <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<p class="tip m fragment"><b>Můžeš, ale…</b></p></div>
     <div class="fact"><div class="n">6</div>Opíšu do úkolu odpověď chatbota bez kontroly.<p class="tip f fragment"><b>Radši ne.</b></p></div>
   </div>
-  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (radši ne): nic se nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (radši ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
+  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (radši ne): nic se nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (radši ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš, ale…): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
 </section>
 </section>
 
@@ -673,6 +735,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 </section>
 
 </div></div>
+<img class="ssps-logo" src="img/ssps.svg" alt="Smíchovská střední">
 
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
@@ -727,15 +790,64 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     requestAnimationFrame(step);
   })));
 
+  // ručně tažená linka pod zvýrazněním: plynulá křivka s nepravidelnými vlnami, stabilní pro daný text
+  const squiggle = slide => slide.querySelectorAll('.hl').forEach(el => {
+    if (el.closest('h1')) return;
+    const box = el.parentElement.closest('p, li, div');
+    const bb = box.getBoundingClientRect(), k = bb.width / box.offsetWidth;
+    const rects = [...el.getClientRects()].filter(r => r.width > 2);
+    if (!rects.length || !k) return;
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    box.querySelector(':scope > .squig[data-for="' + el.dataset.sq + '"]')?.remove();
+    let seed = [...el.textContent].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+    const rnd = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    el.dataset.sq ||= Math.random().toString(36).slice(2);
+    svg.classList.add('squig'); svg.dataset.for = el.dataset.sq;
+    svg.setAttribute('width', box.offsetWidth); svg.setAttribute('height', box.offsetHeight);
+    rects.forEach(r => {
+      const x0 = (r.left - bb.left) / k - 3, x1 = (r.right - bb.left) / k + 4, y = (r.bottom - bb.top) / k + 3;
+      // body s náhodnou délkou a výškou vlny, konce se zklidní, celá čára lehce stoupá
+      const pts = [[x0, y + 1.5]]; let x = x0, up = rnd() < .5 ? 1 : -1;
+      while (x < x1 - 30) { x += 24 + rnd() * 16; pts.push([x, y + up * (2.2 + rnd() * 2.2) - (x - x0) * .012]); up = -up; }
+      pts.push([x1, y - 1 - (x1 - x0) * .012]);
+      // Catmull-Rom -> Bézier, aby přechody byly hladké
+      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        d += ` C${c1.map(v => v.toFixed(1))} ${c2.map(v => v.toFixed(1))} ${p2.map(v => v.toFixed(1))}`;
+      }
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', d); svg.append(p);
+    });
+    box.append(svg);
+    // víc řádků: linka se dotáhne nejdřív na horním, pak navazuje na dalším (rychlost podle délky)
+    let delay = .35;
+    svg.querySelectorAll('path').forEach(p => {
+      const len = Math.ceil(p.getTotalLength()) + 1, dur = Math.min(.9, Math.max(.35, len / 700));
+      p.style.setProperty('--len', len);
+      p.style.transitionDuration = dur + 's'; p.style.transitionDelay = delay + 's';
+      delay += dur;
+    });
+  });
+  const squiggleNear = () => [Reveal.getCurrentSlide(), Reveal.getPreviousSlide?.()].forEach(s => s && squiggle(s));
+  Reveal.on('ready', () => document.fonts.ready.then(() => document.querySelectorAll('.reveal .slides section').forEach(s => s.offsetParent && squiggle(s))));
+  Reveal.on('slidechanged', e => squiggle(e.currentSlide));
+  Reveal.on('resize', squiggleNear);
+  const partBg = e => document.querySelector('.reveal').classList.toggle('on-part', e.currentSlide.classList.contains('part'));
+  Reveal.on('ready', partBg); Reveal.on('slidechanged', partBg);
+
   // odpovědi chatbotu se vypíšou slovo po slovu (v PDF zůstane celý text)
+  const noStream = /print-pdf/.test(location.search);
   document.querySelectorAll('.msg.stream').forEach(m => {
     const w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT), texts = [];
     while (w.nextNode()) if (!w.currentNode.parentElement.closest('.cite')) texts.push(w.currentNode);
     texts.forEach(t => t.replaceWith(...t.textContent.split(/(\s+)/).map(s => {
       if (!s.trim()) return s;
-      const e = document.createElement('span'); e.className = 'wd'; e.textContent = s; return e;
+      const e = document.createElement('span'); e.className = noStream ? 'wd' : 'wd off'; e.textContent = s; return e;
     })));
-    m.querySelectorAll('.cite').forEach(c => c.classList.add('wd'));
+    m.querySelectorAll('.cite').forEach(c => c.classList.add('wd', ...(noStream ? [] : ['off'])));
   });
   const stream = slide => slide.querySelectorAll('.msg.stream').forEach(m => {
     const ws = [...m.querySelectorAll('.wd')];
@@ -743,10 +855,44 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     ws.forEach(x => x.classList.add('off'));
     m.to = setTimeout(() => { let i = 0; m.iv = setInterval(() => i < ws.length ? ws[i++].classList.remove('off') : clearInterval(m.iv), 70); }, 600);
   });
-  if (!/print-pdf/.test(location.search)) {
+  if (!noStream) {
     Reveal.on('ready', e => stream(e.currentSlide));
     Reveal.on('slidechanged', e => stream(e.currentSlide));
   }
+
+  // síť neuronů: klik na vstup ho zapne, síla spojení je ručně zvolená, aby to dávalo smysl
+  document.querySelectorAll('svg.nn').forEach(svg => {
+    const IN = ['Mňouká', 'Štěká', 'Leze po stromech', 'Aportuje míček'], OUT = ['Kočka', 'Pes'];
+    const W1 = [[1.2, -0.8, 0.9, 0], [-0.8, 1.2, 0, 0.9], [0.4, 0.4, 0.3, 0.3]]; // skryté neurony × vstupy
+    const W2 = [[2, -1.5, 0.2], [-1.5, 2, 0.2]]; // výstupy × skryté neurony
+    const x = IN.map(() => 0);
+    const el = (tag, a, parent = svg) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in a) e.setAttribute(k, a[k]); parent.append(e); return e; };
+    const col = (n, cx) => Array.from({ length: n }, (_, i) => ({ x: cx, y: 225 + (i - (n - 1) / 2) * 100 }));
+    const P = [col(4, 215), col(3, 400), col(2, 580)];
+    [['Vstup', 215], ['Neurony', 400], ['Odpověď', 580]].forEach(([t, cx]) => el('text', { x: cx, y: 18, 'text-anchor': 'middle', class: 'lay' }).textContent = t.toUpperCase());
+    const edges = (W, A, B) => W.map((r, j) => r.map((w, i) => w && el('line', { x1: A[i].x, y1: A[i].y, x2: B[j].x, y2: B[j].y, 'stroke-width': 1.5 + 3 * Math.abs(w), class: w > 0 ? 'pos' : 'neg' })));
+    const E1 = edges(W1, P[0], P[1]), E2 = edges(W2, P[1], P[2]);
+    const inputs = P[0].map((p, i) => {
+      const g = el('g', { class: 'in', tabindex: 0, role: 'button', 'aria-pressed': 'false' });
+      el('circle', { cx: p.x, cy: p.y, r: 24 }, g);
+      el('text', { x: p.x - 38, y: p.y, 'text-anchor': 'end' }, g).textContent = IN[i];
+      const flip = () => { x[i] = 1 - x[i]; g.classList.toggle('on', !!x[i]); g.setAttribute('aria-pressed', !!x[i]); update(); };
+      g.addEventListener('click', flip);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); flip(); } });
+      return g;
+    });
+    const hid = P[1].map(p => el('circle', { cx: p.x, cy: p.y, r: 26 }));
+    const out = P[2].map((p, k) => { const g = el('g', { class: 'out' }); el('circle', { cx: p.x, cy: p.y, r: 30 }, g); return [g.firstChild, el('text', { x: p.x + 44, y: p.y }, g)]; });
+    const update = () => {
+      const h = W1.map(r => Math.max(0, r.reduce((s, w, i) => s + w * x[i], 0)));
+      const o = W2.map(r => r.reduce((s, w, j) => s + w * h[j], 0)), ex = o.map(Math.exp), sum = ex[0] + ex[1];
+      E1.forEach(r => r.forEach((l, i) => l && (l.classList.toggle('on', x[i] > 0), l.style.strokeOpacity = x[i] ? .9 : '')));
+      E2.forEach(r => r.forEach((l, j) => l && (l.classList.toggle('on', h[j] > 0), l.style.strokeOpacity = h[j] ? Math.min(1, .3 + h[j] * .6) : '')));
+      hid.forEach((c, j) => c.style.fillOpacity = Math.min(1, h[j] / 1.2));
+      out.forEach(([c, t], k) => { const p = ex[k] / sum; c.style.fillOpacity = p; t.textContent = `${OUT[k]} ${Math.round(p * 100)} %`; t.style.fontWeight = p > .6 ? 800 : 600; });
+    };
+    update();
+  });
 
   // časovač (minuty v data-min)
   document.querySelectorAll('.tmr').forEach(tm => {

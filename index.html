@@ -270,7 +270,14 @@
   .tmr button { font: 600 16px Inter, sans-serif; border: 2px solid var(--line); background: #fff; color: var(--ink); padding: 8px 16px; border-radius: 99px; cursor: pointer; }
   .tmr.done b { color: var(--coral); }
 
-  .qr { width: 170px; height: 170px; border-radius: 22px; border: 3px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .45em; color: var(--muted); flex: none; }
+  .qr { width: 170px; height: 170px; border-radius: 22px; border: 3px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .45em; color: var(--muted); flex: none; font-family: Inter, sans-serif; background: transparent; padding: 0; }
+  .qr:has(svg) { border: 0; background: #fff; padding: 12px; cursor: zoom-in; box-shadow: 0 10px 30px rgba(28,26,58,.12); }
+  .qr svg, .qr-zoom-code svg { width: 100%; height: 100%; display: block; }
+  /* zvětšený QR: mimo .reveal, jinak by ho škálování slajdu zmenšilo */
+  .qr-zoom { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 2vh; background: rgba(28,26,58,.85); cursor: zoom-out; }
+  .qr-zoom[hidden] { display: none; }
+  .qr-zoom-code { width: min(74vh, 90vw); aspect-ratio: 1; box-sizing: border-box; padding: 3vh; background: #fff; border-radius: 28px; }
+  .qr-zoom p { margin: 0; font: 600 clamp(18px, 3vh, 34px) Inter, sans-serif; color: #fff; }
 
   .reveal .slide-number { background: transparent; color: var(--muted); font-family: Inter, sans-serif; }
   /* logo školy: ztlumené vpravo dole vedle šipek, na barevných předělech bílé */
@@ -767,26 +774,45 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="shield-check"></i></span><h3>Chraň sebe i&nbsp;ostatní</h3><p>Žádná hesla, adresy ani cizí fotky bez souhlasu.</p></div>
   </div>
   <div class="row" style="margin-top:36px">
-    <div class="qr">sem QR kód<br>na dotazník</div>
+    <button class="qr" type="button" aria-label="Zvětšit QR kód na dotazník" data-url="https://forms.gle/oexvnrjHU18uReVD8">Dotazník:<br>forms.gle/<br>oexvnrjHU18uReVD8</button>
     <div>
       <p style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3em; margin:0">Díky!</p>
       <p class="small muted" style="margin:0">Jak se ti to líbilo?</p>
     </div>
     <div class="warn" style="margin-left:auto; max-width:560px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="life-buoy"></i><span>Trápí tě něco online? Zavolej na <b>Linku bezpečí 116&nbsp;111</b>, zdarma a&nbsp;nonstop. Nezákonný obsah, třeba intimní fotky nebo deepfaky dětí, můžeš nahlásit na <b>STOPonline.cz</b>.</span></div>
   </div>
-  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2-3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček. Vpravo dole je, kam se obrátit o pomoc: Linka bezpečí 116 111 (zdarma, nonstop, i chat a e-mail) a STOPonline.cz, kde se hlásí nezákonný obsah na internetu. STOPonline.cz provozuje CZ.NIC. Řekněte to nahlas, i když už nezbývá čas.</aside>
+  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2-3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód vede na dotazník (forms.gle/oexvnrjHU18uReVD8). Kliknutím se zvětší přes celou obrazovku, dalším kliknutím nebo Esc se zavře. Vpravo dole je, kam se obrátit o pomoc: Linka bezpečí 116 111 (zdarma, nonstop, i chat a e-mail) a STOPonline.cz, kde se hlásí nezákonný obsah na internetu. STOPonline.cz provozuje CZ.NIC. Řekněte to nahlas, i když už nezbývá čas.</aside>
 </section>
 </section>
 
 </div></div>
+<div class="qr-zoom" hidden><div class="qr-zoom-code"></div><p>forms.gle/oexvnrjHU18uReVD8</p></div>
 <img class="ssps-logo" src="img/ssps.svg" alt="Smíchovská střední">
 <button class="navtgl" type="button"><i class="m-lin" data-lucide="arrow-right"></i><i class="m-grid" data-lucide="layout-grid"></i><span></span></button>
 
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
   window.lucide?.createIcons(); // bez knihovny ikon se prezentace aspoň spustí
+  // QR na dotazník z data-url; klik zvětší, klik nebo Esc zavře. Bez knihovny zůstane v rámečku odkaz.
+  const qrBtn = document.querySelector('.qr'), qrZoom = document.querySelector('.qr-zoom');
+  if (window.qrcode && qrBtn) {
+    const q = qrcode(0, 'M'); q.addData(qrBtn.dataset.url); q.make();
+    const svg = q.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
+    qrBtn.innerHTML = qrZoom.firstElementChild.innerHTML = svg;
+    qrBtn.addEventListener('click', e => { e.stopPropagation(); qrZoom.hidden = false; });
+    qrZoom.addEventListener('click', () => qrZoom.hidden = true);
+    // capture: Esc zavře QR dřív, než ho reveal použije pro přehled slajdů
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !qrZoom.hidden) { qrZoom.hidden = true; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  }
+  // pozadí slajdů v kapitole = 20 % barvy jejího úvodního slajdu (.part) přes --bg
+  document.querySelectorAll('.slides > section').forEach(stack => {
+    const c = stack.querySelector(':scope > section.part[data-background-color]')?.dataset.backgroundColor;
+    if (c) stack.querySelectorAll(':scope > section:not([data-background-color])').forEach(s =>
+      s.dataset.backgroundColor = `color-mix(in srgb, ${c} 20%, var(--bg))`);
+  });
   Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
 
   // přepínač navigace (klik nebo klávesa G), volba se pamatuje v prohlížeči

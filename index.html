@@ -15,6 +15,7 @@
     --green: #0e8f6f; --amber: #b86e00; --pink: #d63f78;
     --sky: #e9edff; --peach: #ffe9e6; --lemon: #fff3d1; --leaf: #ddf6ee; --lilac: #efe8ff;
   }
+  aside.notes { display: none; }
   .reveal-viewport { background: var(--bg); }
   .reveal { font-family: Inter, system-ui, sans-serif; font-size: 34px; color: var(--ink); }
   .reveal .slides { text-align: left; }
@@ -697,13 +698,13 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   <h2>AI ve škole: ano, nebo ne?</h2>
   <div class="grid3">
     <div class="fact"><div class="n">1</div>Nechám si vysvětlit látku, které nerozumím.<p class="tip t fragment"><b>Klidně.</b></p></div>
-    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<p class="tip f fragment"><b>Radši ne.</b></p></div>
-    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Radši ne.</b></p></div>
+    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<p class="tip f fragment"><b>Ne.</b></p></div>
+    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Ne.</b></p></div>
     <div class="fact"><div class="n">4</div>Před testem se nechám vyzkoušet ve studijním režimu.<p class="tip t fragment"><b>Klidně.</b></p></div>
     <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<p class="tip m fragment"><b>Můžeš, ale…</b></p></div>
     <div class="fact"><div class="n">6</div>Opíšu do úkolu odpověď chatbota bez kontroly.<p class="tip f fragment"><b>Radši ne.</b></p></div>
   </div>
-  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (radši ne): nic se nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (radši ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš, ale…): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
+  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (ne): odevzdat cizí práci jako svoji je podvod a nic se nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. Kdo se s tím setká, může zavolat na Linku bezpečí 116 111 (zdarma, nonstop). 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš, ale…): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
 </section>
 </section>
 
@@ -721,7 +722,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     <div class="card pick"><span class="n" style="background:var(--green)"><i class="ic" data-lucide="gamepad-2"></i></span><div><h3>C · Vlastní hra</h3><p>Uprav zadání hry na svoje učivo, vyrob ji v Canvasu a pošli sousedovi.</p></div></div>
     <div class="card pick"><span class="n" style="background:var(--amber)"><i class="ic" data-lucide="graduation-cap"></i></span><div><h3>D · Parťák na učení</h3><p>Založ si Gem s pravidly z ukázky a nech se vyzkoušet z látky na nejbližší test.</p></div></div>
   </div>
-  <p class="small muted" style="margin-top:22px">Zadání ke hře a parťákovi najdeš v části 2.</p>
+  <p class="small muted" style="margin-top:22px">Zadání ke hře a parťákovi najdeš v části 3.</p>
   <aside class="notes">20 minut, spusťte časovač. Žáci pracují sami nebo ve dvojicích; kdo má hotovo, vezme další úkol. A je bez účtu (teachablemachine.withgoogle.com), hodí se pro ty, kdo nemají přihlášení. B a D potřebují školní Google účet. Prompty ke C a D si můžete pustit na projektoru zpátky nebo je poslat odkazem. Obcházejte a ptejte se: „Co ti to odpovědělo? Je to pravda? Pomohlo ti to, nebo to udělalo práci za tebe?“ U A: když model souseda splete, zeptejte se proč (jiné pozadí, světlo, málo příkladů).</aside>
 </section>
 <section>
@@ -738,8 +739,9 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       <p style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3em; margin:0">Díky!</p>
       <p class="small muted" style="margin:0">Jak se vám to líbilo?</p>
     </div>
+    <div class="warn" style="margin-left:auto; max-width:560px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="life-buoy"></i><span>Trápí tě něco online? Zavolej na <b>Linku bezpečí 116&nbsp;111</b>, zdarma a nonstop. Nezákonný obsah, třeba intimní fotky nebo deepfaky dětí, nahlas na <b>STOPonline.cz</b>.</span></div>
   </div>
-  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2–3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček.</aside>
+  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2–3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček. Vpravo dole je, kam se obrátit o pomoc: Linka bezpečí 116 111 (zdarma, nonstop, i chat a e-mail) a STOPonline.cz, kde se hlásí nezákonný obsah na internetu; provozuje ho CZ.NIC. Řekněte to nahlas, i když už nezbývá čas.</aside>
 </section>
 </section>
 
@@ -751,7 +753,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
   lucide.createIcons();
-  Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', plugins: [RevealNotes] });
+  Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
 
   // tlačítka Kopírovat
   document.querySelectorAll('.prompt .copy').forEach(b => b.addEventListener('click', e => {
@@ -769,7 +771,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     if (!f) return;
     const nodes = [], w = document.createTreeWalker(f.querySelector('.ptext'), NodeFilter.SHOW_TEXT);
     while (w.nextNode()) nodes.push(w.currentNode);
-    f.style.minHeight = f.offsetHeight + 'px'; // box se při psaní nezvětšuje
+    f.style.minHeight ||= getComputedStyle(f).height; // box se při psaní nezmenší ani při návratu nenaroste
     nodes.forEach(n => { n.full ??= n.textContent; n.textContent = ''; });
     clearInterval(f.iv);
     let i = 0, c = 0;
@@ -887,6 +889,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       el('text', { x: p.x - 38, y: p.y, 'text-anchor': 'end' }, g).textContent = IN[i];
       const flip = () => { x[i] = 1 - x[i]; g.classList.toggle('on', !!x[i]); g.setAttribute('aria-pressed', !!x[i]); update(); };
       g.addEventListener('click', flip);
+      g.addEventListener('mousedown', e => e.preventDefault());
       g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); flip(); } });
       return g;
     });

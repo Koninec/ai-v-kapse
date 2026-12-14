@@ -163,6 +163,15 @@
   .duo .ph small { font-weight: 500; }
   .duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .duo.fit { align-items: center; } .duo.fit .ph { height: auto; }
+  /* přiblížení fotek ve hře: klik otevře, kolečko nebo klik přiblíží, tažení posouvá */
+  .duo img { cursor: zoom-in; }
+  .zoom { position: fixed; inset: 0; z-index: 100; background: rgba(12,12,28,.94); overflow: hidden; cursor: zoom-in; touch-action: none; }
+  .zoom.max { cursor: zoom-out; } .zoom.drag { cursor: grabbing; }
+  .zoom img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; border-radius: 6px; }
+  .zoom .zl { position: fixed; left: 24px; top: 24px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 800 26px "Bricolage Grotesque", sans-serif; }
+  .zoom .zx { position: fixed; right: 24px; top: 24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font: 400 30px/1 Inter, sans-serif; cursor: pointer; }
+  .zoom .zx:hover { background: rgba(255,255,255,.26); }
+  .zoom .zh { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 14px Inter, sans-serif; white-space: nowrap; pointer-events: none; }
   .duo .lbl { position: absolute; left: 22px; top: 22px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 800 1.3em "Bricolage Grotesque", sans-serif; }
   /* oživení: slovo z grafu doletí do mezery ve větě */
   .blank { display: inline-grid; }
@@ -793,6 +802,63 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   Reveal.addKeyBinding({ keyCode: 71, key: 'G', description: 'Přepnout navigaci (popořadě / mřížka)' }, flipNav);
   let savedNav; try { savedNav = localStorage.navMode; } catch {}
   setNav(savedNav === 'default' ? 'default' : 'linear');
+
+  // přiblížení fotek ve hře: klik otevře, kolečko nebo klik přiblíží (max 6×), tažení posouvá, Esc nebo klik mimo zavře
+  (() => {
+    const z = document.createElement('div');
+    z.className = 'zoom'; z.hidden = true;
+    z.innerHTML = '<img alt=""><b class="zl"></b><button class="zx" type="button" aria-label="Zavřít">×</button><span class="zh">Kolečko nebo klik přiblíží · tažením posuneš · Esc zavře</span>';
+    document.body.append(z);
+    const im = z.querySelector('img'), lb = z.querySelector('.zl');
+    let s = 1, fit = 1, x = 0, y = 0, drag = null;
+    const clamp = () => {
+      const w = im.naturalWidth * s, h = im.naturalHeight * s;
+      x = w <= innerWidth ? (innerWidth - w) / 2 : Math.min(0, Math.max(innerWidth - w, x));
+      y = h <= innerHeight ? (innerHeight - h) / 2 : Math.min(0, Math.max(innerHeight - h, y));
+    };
+    const draw = () => { clamp(); im.style.transform = `translate(${x}px,${y}px) scale(${s})`; z.classList.toggle('max', s >= fit * 6 - 1e-6); };
+    const reset = () => { fit = Math.min(innerWidth * .94 / im.naturalWidth, innerHeight * .88 / im.naturalHeight); s = fit; draw(); };
+    const zoomAt = (k, cx, cy) => { const n = Math.min(fit * 6, Math.max(fit, s * k)); x = cx - (cx - x) * n / s; y = cy - (cy - y) * n / s; s = n; draw(); };
+    const open = (src, label) => {
+      z.hidden = false; lb.textContent = label; lb.hidden = !label;
+      im.onload = reset; im.src = src;
+      if (im.complete && im.naturalWidth) reset();
+      Reveal.configure({ keyboard: false });
+    };
+    const close = () => { z.hidden = true; Reveal.configure({ keyboard: true }); };
+    document.querySelectorAll('.duo img').forEach(i => i.addEventListener('click', () => open(i.src, i.parentElement.querySelector('.lbl')?.textContent || '')));
+    z.addEventListener('wheel', e => { e.preventDefault(); zoomAt(Math.pow(1.0015, -e.deltaY), e.clientX, e.clientY); }, { passive: false });
+    z.addEventListener('pointerdown', e => {
+      if (e.target.closest('.zx')) return;
+      drag = { px: e.clientX, py: e.clientY, x, y, moved: false };
+      z.setPointerCapture(e.pointerId);
+    });
+    z.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.px, dy = e.clientY - drag.py;
+      if (!drag.moved && Math.abs(dx) + Math.abs(dy) > 5) { drag.moved = true; z.classList.add('drag'); }
+      if (drag.moved) { x = drag.x + dx; y = drag.y + dy; draw(); }
+    });
+    z.addEventListener('pointerup', e => {
+      const d = drag; drag = null; z.classList.remove('drag');
+      if (!d || d.moved) return;
+      const r = im.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return close();
+      s >= fit * 6 - 1e-6 ? reset() : zoomAt(2, e.clientX, e.clientY);
+    });
+    z.querySelector('.zx').addEventListener('click', close);
+    addEventListener('keydown', e => {
+      if (z.hidden) return;
+      const c = [innerWidth / 2, innerHeight / 2];
+      if (e.key === 'Escape') close();
+      else if (e.key === '+' || e.key === '=') zoomAt(1.5, ...c);
+      else if (e.key === '-') zoomAt(1 / 1.5, ...c);
+      else if (e.key === '0') reset();
+      else return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+    addEventListener('resize', () => { if (!z.hidden) reset(); });
+  })();
 
   // tlačítka Kopírovat
   document.querySelectorAll('.prompt .copy').forEach(b => b.addEventListener('click', e => {

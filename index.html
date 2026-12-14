@@ -163,6 +163,7 @@
   .duo .ph small { font-weight: 500; }
   .duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .duo.fit { align-items: center; } .duo.fit .ph { height: auto; }
+  .credit { position: absolute; left: 0; bottom: 0; margin: 0; font-size: .4em; color: var(--muted); }
   /* přiblížení fotek ve hře: klik otevře, kolečko nebo klik přiblíží, tažení posouvá */
   .duo img { cursor: zoom-in; }
   .zoom { position: fixed; inset: 0; z-index: 100; background: rgba(12,12,28,.94); overflow: hidden; cursor: zoom-in; touch-action: none; }
@@ -646,18 +647,19 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       </ol>
     </div>
     <div class="grid2">
-      <div class="card center" data-id="foto-a" style="padding:10px 10px 16px"><img src="img/foto-a.jpg" alt="Fotka A" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka A</h3></div>
-      <div class="card center" data-id="foto-b" style="padding:10px 10px 16px"><img src="img/foto-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka B</h3></div>
+      <div class="card center" data-id="kolo1-a" style="padding:10px 10px 16px"><img src="img/kolo1-a.jpg" alt="Fotka A" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka A</h3></div>
+      <div class="card center" data-id="kolo1-b" style="padding:10px 10px 16px"><img src="img/kolo1-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka B</h3></div>
     </div>
   </div>
-  <aside class="notes">Asi 4 minuty, tři připravená kola: upravená fotka člověka v autě, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech Gemini upravil skutečný obrázek, nic nevymýšlel od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Použijte vlastní hlas nebo hotovou ukázku z důvěryhodného zdroje, nikdy hlas žáka nebo učitele bez jeho souhlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
+  <aside class="notes">Asi 4 minuty, tři připravená kola: fotka telefonu z bazarového inzerátu, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech AI upravila skutečný obrázek, nic nevymýšlela od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Použijte vlastní hlas nebo hotovou ukázku z důvěryhodného zdroje, nikdy hlas žáka nebo učitele bez jeho souhlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
 </section>
 <section data-auto-animate data-auto-animate-duration="0.9" data-auto-animate-easing="ease-in-out">
-  <div class="duo">
-    <div class="ph" data-id="foto-a"><span>sem fotka A<br><small>img/foto-a.jpg</small></span><img src="img/foto-a.jpg" alt="Fotka A" onerror="this.remove()"><b class="lbl">A</b></div>
-    <div class="ph" data-id="foto-b"><span>sem fotka B<br><small>img/foto-b.jpg</small></span><img src="img/foto-b.jpg" alt="Fotka B" onerror="this.remove()"><b class="lbl">B</b></div>
+  <div class="duo fit">
+    <div class="ph" data-id="kolo1-a" style="aspect-ratio:1248/832"><img src="img/kolo1-a.jpg" alt="Fotka A"><b class="lbl">A</b></div>
+    <div class="ph" data-id="kolo1-b" style="aspect-ratio:1248/832"><img src="img/kolo1-b.jpg" alt="Fotka B"><b class="lbl">B</b></div>
   </div>
-  <aside class="notes">Fotky přes celou plochu, ať je vidět každý detail. Nechte třídu chvíli dívat, pak hlasujte zvednutím ruky: kdo myslí A, kdo B. Teprve potom prozraďte, která je z AI, a zeptejte se, podle čeho to poznali. Připravené kolo: <b>B je z AI</b>, A je skutečná fotka z fotobanky. B vznikla v Gemini úpravou fotky A. Gemini vyměnil člověka a místo džínů dal kraťasy. Auto, vesta, košile, hodinky i póza zůstaly. Na co upozornit: příliš dokonalý, přesycený vzhled a hladká pleť, a hlavně pointa, že AI dnes umí nenápadně upravit skutečnou fotku, takže „vypadá to jako fotka“ nic nedokazuje. Fotky mají stejné rozlišení, ostrost je neprozradí. Další dvě kola jsou na následujících slajdech.</aside>
+  <p class="credit">Foto: Eavesdropper6735, Wikimedia Commons, CC BY 4.0, upraveno</p>
+  <aside class="notes">Fotky přes celou plochu, ať je vidět každý detail. Nechte třídu chvíli dívat, pak hlasujte zvednutím ruky: kdo myslí A, kdo B. Teprve potom prozraďte, která je z AI, a zeptejte se, podle čeho to poznali. Kolo 1, fotka telefonu z bazarového inzerátu: <b>A je z AI</b>, B je skutečná fotka (Eavesdropper6735, Wikimedia Commons, CC BY 4.0). Na B má telefon prasklý displej, AI (FLUX.1 Kontext) z fotky praskliny za minutu vymazala. Stopy: při zvětšení levého dolního rohu je na A rukáv svetru slitý a kůže na ruce hladká, protože AI překreslí celou fotku, ne jen displej. Odraz místnosti na displeji je na obou stejný, takže jde o jeden upravený snímek, ne o dva telefony. A kdo by měl důvod fotku upravit? Prodávající, aby telefon prodal dráž. Pointa: fotka z inzerátu nedokazuje, v jakém stavu věc je. Než zaplatíš, prohlédni si ji naživo nebo si nech poslat video. A obecně: AI dnes umí nenápadně upravit skutečnou fotku, takže „vypadá to jako fotka“ nic nedokazuje. Fotky mají stejné rozlišení a kompresi, kvalita souboru je neprozradí. Další dvě kola jsou na následujících slajdech.</aside>
 </section>
 <section>
   <div class="duo fit">

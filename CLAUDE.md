@@ -6,6 +6,7 @@ Všechno k projektu AI v kapse žije v tomto repu: `C:\Users\david\Desktop\proje
 - `index.html`: žákovská prezentace (reveal.js), hlavní věc projektu.
 - `prezentace-ucitele/index.html`: učitelská prezentace, obrázky v `prezentace-ucitele/img/`.
 - `metodika/metodika.html` + `metodika/metodika_lektori.pdf`: metodika a poznámky pro lektory.
+  `metodika/ai-v-kapse-ke-kopirovani.pdf`: interní texty ke kopírování (prompty, odkazy, texty pro Napkin).
   Poznámky pro lektory patří sem, ne do poznámek ve slajdech, pokud o to uživatel výslovně nežádá.
 - `psi-a-kocky/`: 30 psů a 30 koček pro Teachable Machine, licence a autoři v `ZDROJE.txt`.
 - `ai-v-kapse-zaloha.pdf`: záloha žákovské prezentace do PDF.

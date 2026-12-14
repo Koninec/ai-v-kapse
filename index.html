@@ -384,7 +384,7 @@
 
 <!-- ================= ČÁST 2 ================= -->
 <section>
-<section class="part" data-background-color="#d63f78">
+<section class="part" data-background-color="#d63f78" data-tint="20">
   <div class="num">2</div>
   <h1>Co AI umí a&nbsp;neumí</h1>
 </section>
@@ -815,11 +815,12 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     // capture: Esc zavře QR dřív, než ho reveal použije pro přehled slajdů
     window.addEventListener('keydown', e => { if (e.key === 'Escape' && !qrZoom.hidden) { qrZoom.hidden = true; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
-  // pozadí slajdů v kapitole = 30 % barvy jejího úvodního slajdu (.part) přes --bg
+  // pozadí slajdů v kapitole = 30 % (nebo data-tint) barvy jejího úvodního slajdu (.part) přes --bg
   document.querySelectorAll('.slides > section').forEach(stack => {
-    const c = stack.querySelector(':scope > section.part[data-background-color]')?.dataset.backgroundColor;
+    const part = stack.querySelector(':scope > section.part[data-background-color]');
+    const c = part?.dataset.backgroundColor, tint = part?.dataset.tint || 30;
     if (c) stack.querySelectorAll(':scope > section:not([data-background-color])').forEach(s =>
-      s.dataset.backgroundColor = `color-mix(in srgb, ${c} 30%, var(--bg))`);
+      s.dataset.backgroundColor = `color-mix(in srgb, ${c} ${tint}%, var(--bg))`);
   });
   Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
 

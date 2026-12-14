@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<title>AI v kapse – metodika pro lektory</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  body { font: 10.5pt/1.5 Inter, system-ui, sans-serif; color: #1d1c1a; margin: 0; }
+  h1 { font: 600 26pt/1.1 Fraunces, Georgia, serif; margin: 0 0 6pt; }
+  h2 { font: 600 15pt/1.2 Fraunces, Georgia, serif; margin: 20pt 0 6pt; padding-top: 6pt; border-top: 2px solid #d2452b; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 12pt 0 4pt; break-after: avoid; }
+  p { margin: 0 0 6pt; } ul, ol { margin: 0 0 8pt 16pt; padding: 0; } li { margin: 2pt 0; }
+  .lead { font-size: 12pt; color: #4a463f; }
+  .meta { color: #6b665e; font-size: 9.5pt; margin-bottom: 14pt; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 9.5pt; break-inside: avoid; }
+  th, td { text-align: left; vertical-align: top; padding: 5pt 7pt; border-bottom: 1px solid #ddd5c8; }
+  th { background: #f3eee6; font-weight: 700; }
+  .prompt { font: 8.8pt/1.45 "JetBrains Mono", monospace; background: #f6f2ea; border-left: 3px solid #d2452b; padding: 7pt 10pt; white-space: pre-wrap; margin: 4pt 0 8pt; break-inside: avoid; }
+  .box { border: 1px solid #ddd5c8; border-radius: 6px; padding: 8pt 11pt; margin: 6pt 0 10pt; break-inside: avoid; }
+  .warn { border-color: #d2452b; background: #fff6f2; }
+  .tip { border-color: #2f6b55; background: #f2f8f5; }
+  .check li { list-style: "☐  "; }
+  .page-break { break-before: page; }
+  .muted { color: #6b665e; }
+  code { font: 9pt "JetBrains Mono", monospace; background: #f3eee6; padding: 0 3px; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<h1>AI v kapse</h1>
+<p class="lead">Metodika pro lektory: chatboty a chytré nástroje pro učitele a žáky ZŠ</p>
+<p class="meta">Verze prosinec 2026 · délka 60 min (lze zkrátit na 45) · max. 25 účastníků, ideálně do 15 · SSPŠ: David Ždimera, Jakub Pokorný</p>
+
+<h2>1. O kurzu</h2>
+<h3>Anotace (aktualizovaná)</h3>
+<p>Interaktivní workshop, který učitele i žáky 2. stupně ZŠ provede tím, k čemu je dnes AI opravdu užitečná. Od jednoduchých věcí, jako je hledání slev a psaní dobrých zadání, přes paměť a projekty v chatbotech až po nové nástroje: Gemini Notebook, Napkin, Canvas, Gamma nebo Suno. Hodina je postavená na praxi: 10 minut teorie, 10 minut živé ukázky a 40 minut samostatné práce s úkoly ve třech úrovních. Bezpečnost (ochrana dat, halucinace, deepfaky) je součástí každé části. Žáci mají vlastní prezentaci (kapitola 7).</p>
+
+<h3>Cílová skupina</h3>
+<ul>
+  <li><b>Učitelé ZŠ</b> (hlavní varianta: úkoly jsou psané pro ně).</li>
+  <li><b>Žáci 8.–9. ročníku</b> (samostatná prezentace s vlastními úkoly, viz kapitola 7).</li>
+</ul>
+
+<h3>Co si účastníci odnesou</h3>
+<ul>
+  <li>Umí napsat dobré zadání (vzorec <b>RKÚF</b>: role, kontext a cíl, úkol, formát), umí dát chatbotu podklad a vzor a vědí, že se má doptat.</li>
+  <li>Vědí, co je paměť chatbota, kde ji zkontrolovat a smazat, a kdy použít dočasný chat.</li>
+  <li>Mají založený vlastní projekt (nebo Gem) pro svůj předmět a třídu.</li>
+  <li>Vyzkoušeli aspoň jeden nástroj „nad“ chatboty (Gemini Notebook, Canvas, Napkin…).</li>
+  <li>Vědí, co do AI nevkládat a jak ověřit fakta a ceny.</li>
+</ul>
+
+<h3>Vztah k původnímu kurzu „AI v kapse: nástroje a prevence“</h3>
+<p>Původní kurz (deepfakes, ověřování obsahu, halucinace, bias) je stále aktuální, jen se posunuly nástroje. Tato verze přesouvá těžiště z <i>prevence</i> na <i>praktické použití</i> a prevenci zkracuje na jeden slajd a průběžné připomínky. Pokud objednatel chce důraz na deepfakes, doporučujeme navazující hodinu podle původní osnovy (Turingova hra, 5kroková kontrola obsahu).</p>
+
+<h2>2. Příprava před hodinou</h2>
+<h3>Den předem</h3>
+<ul class="check">
+  <li>Ověřit s organizátorem: projektor (HDMI/USB-C), Wi-Fi pro všechny, počet účastníků, zda mají vlastní zařízení.</li>
+  <li>Zjistit, jaké účty škola/organizace používá (Google Workspace → Gemini a Gemini Notebook). Poslat účastníkům prosbu: „Přijďte přihlášení do jednoho chatbota.“ U žáků ověřit se správcem, že školní účty mají Gemini, Gemy a Gemini Notebook.</li>
+  <li>Lektorský účet: ChatGPT a Gemini přihlášené v prohlížeči, <b>vypnutá historie / vymazaná paměť</b> z osobního používání (promítá se!).</li>
+  <li>V Gemini Notebooku předem vytvořit notebook s 1 kapitolou (např. koloběh vody) a <b>vygenerovat audio přehled</b>. Generování trvá několik minut.</li>
+  <li>Připravit PDF tematického plánu (vymyšlený, bez jmen) pro ukázku projektu.</li>
+  <li>Doplnit chybějící screenshoty do učitelské prezentace (kapitola 9).</li>
+  <li>Dotazník zpětné vazby je hotový: forms.gle/oexvnrjHU18uReVD8. QR kód je na posledním slajdu obou prezentací (klik ho zvětší, Esc zavře).</li>
+</ul>
+
+<h3>Technika</h3>
+<ul>
+  <li>Prezentace: učitelé <code>prezentace-ucitele/index.html</code>, žáci <code>index.html</code> v kořeni repa, v Chrome/Edge. <b>Potřebuje internet</b> (reveal.js, písma, ikony a QR kód se načítají z CDN).</li>
+  <li>Prezentace je ve 2D mřížce: každá sekce je jeden sloupec. <b>Šipka doprava</b> = další sekce, <b>šipka dolů</b> = další slajd v sekci. <b>Mezerník</b> projde všechny slajdy popořadě. Šipka doprava nejdřív odkryje zbylé bloky slajdu, „Další nástroje“ tak přeskočíte dvěma stisky. Žákovská prezentace jde popořadě, klávesa <b>G</b> přepne na mřížku.</li>
+  <li>Klávesa <b>S</b> = řečnický pohled s poznámkami a časem. <b>F</b> = celá obrazovka. <b>Esc</b> = přehled všech sekcí a slajdů.</li>
+  <li>Bloky na slajdech se odkrývají postupně: šipka, mezerník, ovladač nebo šipky vpravo dole (klik do slajdu nefunguje). Pořadí kliků je v poznámkách (S).</li>
+  <li>Tlačítka <b>Kopírovat</b> u zadání zkopírují prompt do schránky, takže ho při ukázce stačí vložit.</li>
+  <li>Slajd s časovačem: Start spustí odpočet (učitelé 40 min, žáci 20 min).</li>
+</ul>
+
+<div class="box warn"><b>Záložní plán bez internetu:</b> prezentaci vyexportujte předem do PDF (v Chrome přidejte za adresu <code>?print-pdf</code> a vytiskněte do PDF). Ukázky pak předveďte z mobilních dat přes hotspot; samostatnou práci lze dělat na mobilech účastníků.</div>
+
+<h2>3. Harmonogram (60 min)</h2>
+<table>
+  <tr><th style="width:14%">Čas</th><th style="width:24%">Sekce</th><th>Co se děje</th></tr>
+  <tr><td>0–2</td><td>1 · Úvod</td><td>Představení, plán hodiny, pravidlo „žádná skutečná data žáků“. Kontrola přihlášení.</td></tr>
+  <tr><td>2–12</td><td>2 · Teorie</td><td>Jak chatbot funguje, přehled chatbotů, RKÚF, 4 triky a ukázka s podkladem, paměť, projekty, bezpečnost.</td></tr>
+  <tr><td>12–22</td><td>3 · Ukázka, 4 · Další nástroje</td><td>Živě: hledání slev (3 min), projekt pro třídu (3 min), Gemini Notebook (3 min), 1 další nástroj (1 min).</td></tr>
+  <tr><td>22–58</td><td>5 · Samostatná práce</td><td>Volba úrovně, práce s časovačem (40:00, končí se dřív). V 35. minutě časovače 2–3 účastníci ukážou výsledek.</td></tr>
+  <tr><td>58–60</td><td>6 · Shrnutí</td><td>3 hlavní body, dotazník.</td></tr>
+</table>
+<p class="muted">Verze 45 min: úvod 1 min, teorie 6 min (slajd „Další postupy při zadávání“ jen ústně), ukázka 8 min (bez Notebooku a Dalších nástrojů), práce 25 min (časovač ukončete při 15:00), závěr 5 min.</p>
+
+<h2 class="page-break">4. Scénář po slajdech</h2>
+<p class="muted">Podrobné poznámky jsou i v prezentaci (klávesa S). Zde je to hlavní, co říct.</p>
+<table>
+  <tr><th style="width:26%">Slajd</th><th>Hlavní sdělení / co udělat</th></tr>
+  <tr><td>Jak chatbot funguje</td><td>Model píše slovo po slově podle vzorců naučených z textů (ve skutečnosti i plánuje dopředu, „hádá další slovo“ je zjednodušení). Proto je skvělý na formu a slabší na fakta. Halucinace = sebevědomě napsaný nesmysl. Režim přemýšlení a hledání na webu je snižují, ale neodstraní. Řešení: chtít zdroje a ověřit.<br><b>Zkreslení (bias):</b> zmiňte, že když jsme připravovali naše ukázky obrázků, bylo zkreslení u nového Nano Banana 3 menší než u starších generátorů. Firmy na tom pracují, ale bias úplně nezmizel.</td></tr>
+  <tr><td>Přehled chatbotů</td><td>Na značce moc nezáleží, víc na tom, jaký účet má škola. Gemini a Gemini Notebook jsou ve všech edicích Google Workspace for Education zdarma.</td></tr>
+  <tr><td>Struktura zadání</td><td>Přečtěte oba prompty. Zeptejte se: „Co v tom prvním chybí?“ Nechte odpovědět publikum. Zdůrazněte <b>cíl</b> (k čemu výstup použijete) a <b>podklad</b>. Role není povinná: nezlepšuje přesnost faktů (Wharton GAIL, 2025), může ale pomoci s tónem. Roli ale nezakazujte, doporučuje ji i NPI.</td></tr>
+  <tr><td>Další postupy při zadávání</td><td>Nejdůležitější je trik 1, „ať se doptá“ („Pokud ze zadání není jasné, co přesně chci, polož mi nejdřív upřesňující otázky.“): začátečník nemusí umět psát perfektní zadání. Pod tímto slajdem (šipka dolů) je ukázka zadání s podkladem: zdůrazněte věty „používej jen informace z textu“ a „uveď, odkud to je“. Trik 4 „ukažte vzor“ (příklad výstupu) je podle Anthropicu i Googlu jedna z nejspolehlivějších technik. Ústně: složitý úkol rozdělit na kroky; u těžkých úloh zapnout režim přemýšlení.</td></tr>
+  <tr><td>Paměť</td><td>Ukažte živě, kde paměť je (ChatGPT: Nastavení › Personalizace; Claude: Nastavení › Paměť; Gemini: Nastavení › Osobní kontext). Doporučte vypnout přepínač „zlepšovat model“. Pozor: paměť v Gemini nefunguje na školních účtech a pod 18 let.</td></tr>
+  <tr><td>Projekty a Gemy</td><td>Jeden projekt = jeden předmět a ročník. Instrukce + soubory. V ChatGPT jde zvolit paměť jen pro projekt.</td></tr>
+  <tr><td>Bezpečnost a ochrana dat</td><td>Žádná jména se známkami, diagnózy, IVP. Anonymizovat. Odkaz na doporučení NPI (digitalizace.rvp.cz). AI nezakazovat, nastavit pravidla.</td></tr>
+</table>
+
+<h2>5. Ukázky krok za krokem</h2>
+<h3>Ukázka 1: Hledání slev (3 min)</h3>
+<ol>
+  <li>Otevřete ChatGPT (nebo Perplexity / Gemini), vložte prompt:</li>
+</ol>
+<div class="prompt">Hledám dárek: bezdrátová sluchátka pro 13letého syna, rozpočet do 1 500 Kč, doručení v Česku do 20. 12.
+Najdi 3 nejlepší možnosti z českých e-shopů. U každé uveď: cenu, odkaz, jestli je to opravdu sleva (jaká byla cena dřív) a hlavní nevýhodu.
+Nakonec doporuč jednu a zdůvodni to.</div>
+<ol start="2">
+  <li>ChatGPT může nabídnout <b>Nákupní průzkum</b> a doptat se na upřesnění. Odpovězte nahlas, ať publikum vidí, že se ptá on.</li>
+  <li>Otevřete jeden odkaz a porovnejte cenu. Najdete-li rozdíl, je to nejlepší možná pointa: <b>„proto vždy ověřujeme“</b>.</li>
+</ol>
+<div class="box tip"><b>Pozor:</b> nákupní funkce AI jsou nejrozvinutější v USA; v Česku fungují hlavně přes vyhledávání na webu. Vyzkoušejte prompt den předem, ať víte, jak dopadne.</div>
+
+<h3>Ukázka 2: Projekt pro třídu (3 min)</h3>
+<ol>
+  <li>ChatGPT › Projekty › Nový projekt „Matematika 6.A“ (v Gemini: Gemy › Nový Gem; v Claude: Projekty).</li>
+  <li>Do instrukcí vložte:</li>
+</ol>
+<div class="prompt">Jsi můj asistent pro výuku matematiky v 6. třídě ZŠ (11–12 let).
+- Piš česky, jednoduše, krátce.
+- Vycházej z nahraného tematického plánu.
+- U každého materiálu přidej verzi pro slabší a pro rychlejší žáky.
+- Když ti něco chybí, nejdřív se zeptej.
+- Nikdy nepracuj se skutečnými jmény žáků.</div>
+<ol start="3">
+  <li>Nahrajte připravené PDF tematického plánu.</li>
+  <li>Nový chat v projektu: <i>„Příští týden zlomky. Navrhni 3 hodiny.“</i> Pak: <i>„Ke 2. hodině pracovní list ve 2 obtížnostech.“</i></li>
+  <li>Bonus: zeptejte se „Co si o mně pamatuješ?“ a ukažte, kde paměť smazat.</li>
+</ol>
+
+<h3>Ukázka 3: Gemini Notebook (3 min)</h3>
+<ol>
+  <li>Otevřete předpřipravený notebook na <code>notebook.google.com</code> (dříve NotebookLM, od července 2026 přejmenováno).</li>
+  <li>Pusťte 30 s audio přehledu. Pak ukažte kvíz nebo kartičky.</li>
+  <li>Položte otázku k textu a ukažte, že odpověď odkazuje na konkrétní místo ve zdroji.</li>
+</ol>
+
+<h3>Ukázka 4 (volitelně, 1 min): Canvas kvíz</h3>
+<div class="prompt">Vytvoř v Canvasu interaktivní kvíz pro 4. třídu: vyjmenovaná slova po B.
+- 10 vět s doplňováním i/y
+- po kliknutí ukaž, jestli je to správně, a krátké vysvětlení
+- na konci skóre a tlačítko „Hrát znovu“
+- velká písmena, veselé barvy, funguje na mobilu</div>
+
+<h2 class="page-break">6. Samostatná práce (40 min)</h2>
+<p>Účastníci si vyberou úroveň. Kdo dokončí, pokračuje o úroveň výš. Lektoři obcházejí, 1 lektor na cca 8 lidí.</p>
+
+<h3>Úroveň Start</h3>
+<table>
+  <tr><th style="width:28%">Úkol</th><th>Očekávaný výsledek / na co se ptát</th></tr>
+  <tr><td>1 · Sleva na dárek do 1 000 Kč</td><td>3 možnosti s odkazy; účastník otevřel aspoň 1 odkaz a ověřil cenu. Otázka: „Seděla cena? Existoval ten produkt?“</td></tr>
+  <tr><td>2 · Špatné → dobré zadání</td><td>Dvě verze diktátu. Účastník umí říct, co přesně se zlepšilo (délka, ročník, slova).</td></tr>
+  <tr><td>3 · Překladač do dětštiny</td><td>Odstavec přepsaný pro 9leté dítě. Ověřit, že se nezměnil věcný obsah.</td></tr>
+</table>
+
+<h3>Úroveň Pokročilý</h3>
+<table>
+  <tr><th style="width:28%">Úkol</th><th>Očekávaný výsledek / na co se ptát</th></tr>
+  <tr><td>1 · Paměť</td><td>Chatbot si v novém chatu vybavil předmět a ročník. Účastník našel paměť v Nastavení a umí ji smazat. Na školním účtu Gemini místo paměti použijte Gem.</td></tr>
+  <tr><td>2 · Projekt pro třídu</td><td>Založený projekt/Gem s instrukcemi a 1 souborem.</td></tr>
+  <tr><td>3 · Materiál ve 2 obtížnostech</td><td>Pracovní list A/B + řešení. Ověřit správnost aspoň 2 řešení (chatboty chybují i v jednoduché matematice).</td></tr>
+</table>
+
+<h3>Úroveň Experimentátor</h3>
+<table>
+  <tr><th style="width:28%">Úkol</th><th>Očekávaný výsledek / na co se ptát</th></tr>
+  <tr><td>Gemini Notebook</td><td>Notebook s vlastním zdrojem, kvíz a spuštěný audio přehled (generuje se několik minut, spustit hned). Odpověď odkazuje na místo ve zdroji.</td></tr>
+  <tr><td>Canvas hra</td><td>Funkční kvíz/pexeso, upravené 2 dalšími zprávami. Sdílený odkaz.</td></tr>
+  <tr><td>Napkin</td><td>Schéma z odstavce učebnice, stažené jako obrázek.</td></tr>
+  <tr><td>Suno</td><td>Písnička k učivu. Kontrola: je text věcně správně? (Často není, a to je dobrá diskuse.)</td></tr>
+</table>
+
+<div class="box tip"><b>Rychlíci:</b> stejný úkol ve dvou chatbotech a porovnání. Nebo: „Převeď svůj pracovní list do Gemini Notebooku a udělej z něj kvíz.“<br>
+<b>Zaseknutí:</b> nejčastěji chybí účet nebo došel limit zdarma. Řešení: přepnout na jiný chatbot (ChatGPT/Gemini/Claude), nebo pracovat ve dvojici.</div>
+
+<h2>7. Varianta pro žáky (8.–9. třída)</h2>
+<ul>
+  <li><b>Prezentace:</b> samostatná, <code>index.html</code> v kořeni repa. Asi 40 min výkladu a ukázek v 6 částech, 20 min samostatné práce. Minutáž a pointy jsou v poznámkách (S).</li>
+  <li><b>Ukázky:</b> Teachable Machine (model si všimne pozadí, ne předmětu), zkreslení (bias), halucinace při hledání nejlevnější ceny, dobrý prompt (kdo jsi, k čemu to je, co chceš, jak to má vypadat), Gem „parťák“, Gemini Notebook, kvíz v Canvasu, paměť.</li>
+  <li><b>Prevence:</b> 3 kola hry „Pravá, nebo z AI?“, stopy manipulace, 5 kroků ověřování, Co je fér. Na konci Linka bezpečí 116 111 a STOPonline.cz.</li>
+  <li><b>Úkoly A–D</b> (časovač 20 min): A Teachable Machine (bez účtu, počítač s webkamerou, na mobilu nefunguje; bez kamery fotky z <code>psi-a-kocky/</code>), B Gemini Notebook, C kvíz v Canvasu, D Gem parťák.</li>
+  <li><b>Účty:</b> ChatGPT od 13 let se souhlasem rodiče, osobní účet Google v Česku od 15 let, Claude až od 18 let. U žáků používejte školní účty (Gemini ve Workspace for Education je dostupný pro všechny věkové kategorie dle nastavení školy). Bez účtu: dvojice nebo úkol A.</li>
+  <li><b>Režim učení:</b> Studijní režim v ChatGPT, Učení s vedením v Gemini. Odpovědi neprozradí hned, vede otázkami.</li>
+</ul>
+
+<h2>8. Časté dotazy</h2>
+<table>
+  <tr><th style="width:34%">Dotaz</th><th>Odpověď</th></tr>
+  <tr><td>Je legální používat AI ve výuce?</td><td>Ano. Platí GDPR, AI Act a školský zákon. NPI ČR vydalo doporučení a šablonu pravidel pro školy (digitalizace.rvp.cz).</td></tr>
+  <tr><td>Který chatbot je nejlepší?</td><td>Pro běžnou práci jsou rozdíly malé. Rozhoduje dostupnost (školní účet) a ochrana dat.</td></tr>
+  <tr><td>Učí se AI z toho, co do ní napíšu?</td><td>U osobních účtů zdarma to často jde vypnout v Nastavení (přepínač zlepšování modelu). Školní účty Google Workspace for Education data na trénink nepoužívají.</td></tr>
+  <tr><td>Jak poznám, že žák použil AI?</td><td>Spolehlivě nijak, detektory chybují. Lepší je měnit zadání: postup, ústní obhajoba, práce v hodině, reflexe „jak jsi AI použil“.</td></tr>
+  <tr><td>Fungují triky jako VELKÁ PÍSMENA, výhrůžky, „dám ti dýško“, „přemýšlej krok za krokem“?</td><td>Výhrůžky a dýško nepomáhají (Wharton, 2025). „Krok za krokem“ dnes přidá málo, lepší je zapnout režim přemýšlení. Nejvíc pomůže jasný kontext, cíl a příklad.</td></tr>
+  <tr><td>Kolik to stojí?</td><td>Vše v kurzu funguje zdarma s limity (Suno zdarma jen pár stažení, písničku sdílejte odkazem). Placené verze (cca 20 USD/měsíc) mají vyšší limity a silnější modely.</td></tr>
+  <tr><td>Došel mi limit.</td><td>Přepněte na jiný chatbot nebo počkejte. Proto doporučujeme mít 2 účty.</td></tr>
+</table>
+
+<h2>9. Kam doplnit screenshoty</h2>
+<p>Většina screenshotů je v <code>prezentace-ucitele/img/</code>. Týká se jen učitelské prezentace. U prvních čtyř je na slajdu <b>čárkovaný rámeček „SEM SCREENSHOT“</b>. Uložte snímek pod uvedeným názvem a v <code>index.html</code> nahraďte <code>&lt;div class="ph"&gt;…&lt;/div&gt;</code> za <code>&lt;img class="shot" src="img/NAZEV.png"&gt;</code>.</p>
+<table>
+  <tr><th style="width:24%">Soubor</th><th style="width:28%">Slajd</th><th>Co nafotit</th></tr>
+  <tr><td><code>img/projekt.png</code></td><td>Projekty a Gemy</td><td>Otevřený projekt v ChatGPT/Claude s instrukcemi a 2 soubory.</td></tr>
+  <tr><td><code>img/gamma.png</code></td><td>Gamma a Suno</td><td>Vygenerovaná prezentace v Gamma.</td></tr>
+  <tr><td><code>img/suno.png</code></td><td>Gamma a Suno</td><td>Hotová písnička v Suno (např. vyjmenovaná slova po B).</td></tr>
+  <tr><td><code>img/canvas.png</code></td><td>Canvas</td><td>Hotový kvíz v Canvasu (ChatGPT nebo Gemini).</td></tr>
+  <tr><td><code>img/pamet.png</code> <span class="muted">(volitelné)</span></td><td>Paměť</td><td>Nastavení paměti ve vašem chatbotu; nahradí schéma.</td></tr>
+  <tr><td><code>img/slevy.png</code> <span class="muted">(volitelné)</span></td><td>Hledání slev</td><td>Výsledek promptu na slevy; nahradí screenshot Perplexity.</td></tr>
+</table>
+<div class="box warn">Na screenshotech z vlastního účtu zkontrolujte, že není vidět historie chatů, e-mail ani jména.</div>
+
+<h2>10. Zdroje</h2>
+<ul>
+  <li>NPI ČR: Doporučení pro využívání AI na ZŠ a SŠ, FAQ „AI a právo ve škole“: digitalizace.rvp.cz</li>
+  <li>Základka.ai: online kurzy AI pro učitele ZŠ (pořádá ČAUI, partneři MŠMT, MPO, NPI)</li>
+  <li>Google for Education: Gemini a Gemini Notebook ve Workspace for Education: edu.google.com</li>
+  <li>Gemini Notebook (dříve NotebookLM): notebook.google.com</li>
+  <li>Prompting: návody Anthropic (platform.claude.com/docs › prompt engineering), Google (workspace.google.com › writing effective prompts), OpenAI (help.openai.com); Wharton GAIL Prompting Science Reports (arxiv.org/abs/2508.00614, 2512.05858)</li>
+  <li>Nástroje: perplexity.ai · napkin.ai · gamma.app · canva.com/education · magicschool.ai · suno.com</li>
+</ul>
+<p class="muted">Stav funkcí ověřen k prosinci 2026. AI nástroje se mění rychle; před každým kurzem proklikněte ukázky (cca 15 min).</p>
+
+</body>
+</html>

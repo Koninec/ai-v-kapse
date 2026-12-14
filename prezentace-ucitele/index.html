@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI v kapse</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f5f1ea; --ink: #1d1c1a; --muted: #6b665e; --line: #d9d2c5;
+    --accent: #d2452b; --green: #2f6b55; --amber: #c98a12; --card: #fffdf9;
+  }
+  .reveal-viewport { background: var(--paper); }
+  .reveal { font-family: Inter, system-ui, sans-serif; font-size: 36px; color: var(--ink); }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section { padding: 8px 0; }
+  .reveal b { font-weight: 700; }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: Fraunces, Georgia, serif; color: var(--ink); text-transform: none; letter-spacing: -0.01em; line-height: 1.08; margin: 0 0 .5em; }
+  .reveal h1 { font-size: 2.6em; } .reveal h2 { font-size: 1.65em; } .reveal h3 { font-size: 1.05em; margin-bottom: .3em; }
+  .reveal p, .reveal li { line-height: 1.4; }
+  .reveal p { margin: 0 0 .7em; } .reveal ol { margin: 0 0 0 1.2em; }
+  .reveal ul { margin: 0 0 0 1em; } .reveal li { margin: .25em 0; }
+  .reveal strong { color: var(--ink); font-weight: 700; }
+  .reveal a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  .small { font-size: .72em; } .tiny { font-size: .58em; }
+  .kicker { font-size: .6em; font-weight: 600; color: var(--accent); margin-bottom: .6em; letter-spacing: .02em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+  .cols.wide-left { grid-template-columns: 1.25fr 1fr; } .cols.wide-right { grid-template-columns: 1fr 1.35fr; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); padding: 18px 20px; font-size: .78em; }
+  .card h3 { font-family: Inter, sans-serif; font-size: 1.05em; font-weight: 700; }
+  .card p { margin: 0; }
+  .shot { width: 100%; max-height: 430px; object-fit: cover; object-position: top; border: 1px solid var(--line); display: block; }
+  .shot-sm { max-height: 230px; }
+  .ph { border: 2px dashed var(--accent); background: repeating-linear-gradient(-45deg, #fff8f3, #fff8f3 12px, #fbefe6 12px, #fbefe6 24px);
+        color: var(--accent); font-size: .6em; font-weight: 600; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; min-height: 300px; }
+  .ph span { color: var(--muted); font-weight: 400; margin-top: 6px; }
+  .prompt { font-family: "JetBrains Mono", monospace; font-size: .56em; line-height: 1.5; background: #1f1e1b; color: #f3eee4; padding: 38px 22px 18px; white-space: pre-wrap; position: relative; }
+  .prompt b { color: #ffb59f; font-weight: 600; }
+  .prompt .copy { position: absolute; top: 8px; right: 8px; font: 600 12px Inter, sans-serif; background: #3a3833; color: #f3eee4; border: 0; padding: 4px 8px; cursor: pointer; }
+  .label { font-size: .5em; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .tag { display: inline-block; font-family: Inter, sans-serif; font-size: .55em; font-weight: 600; padding: 3px 10px; background: #ece6db; color: var(--ink); margin-right: 6px; vertical-align: middle; }
+  .dot { display: inline-block; width: .7em; height: .7em; border-radius: 50%; margin-right: .35em; vertical-align: .02em; }
+  .d1 { background: var(--green); } .d2 { background: var(--amber); } .d3 { background: var(--accent); }
+  .part { background: var(--ink); }
+  .part h1, .part h2, .part p { color: var(--paper) !important; }
+  .part .kicker { color: #ffb59f; }
+  .timeline { display: flex; height: 64px; overflow: hidden; font-size: .62em; font-weight: 600; margin: 24px 0 14px; }
+  .timeline div { display: flex; align-items: center; padding: 0 16px; color: #fff; }
+  .formula { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+  .formula div { border-top: 2px solid var(--ink); padding: 12px 4px 0; font-size: .62em; line-height: 1.4; }
+  .formula b { display: block; font-size: 1.45em; font-family: Fraunces, serif; margin-bottom: 4px; }
+  .sentence { font-family: Fraunces, Georgia, serif; font-size: 1.2em; white-space: nowrap; line-height: 1.2; margin-bottom: .8em; }
+  .blank { display: inline-block; min-width: 2.6em; border-bottom: 4px solid var(--accent); color: var(--accent); text-align: center; }
+  .bars { margin-bottom: 16px; }
+  .bar { display: grid; grid-template-columns: 4.5em 1fr 3.2em; align-items: center; gap: 14px; font-size: .75em; margin: 10px 0; }
+  .bar i { display: block; height: 22px; background: var(--accent); min-width: 6px; }
+  .bar:not(:first-child) i { background: #c9bfb0; }
+  .bar em { font-style: normal; color: var(--muted); text-align: right; }
+  .file { display: inline-block; font-size: .5em; font-weight: 600; border: 1px solid var(--ink); padding: 6px 12px; margin-bottom: 10px; background: var(--card); }
+  .reveal .fragment { transition-duration: .35s; }
+  .mock { background: var(--card); border: 1px solid var(--line); padding: 16px; font-size: .58em; }
+  .mock .row { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-bottom: 1px solid #eee7dc; }
+  .mock .row:last-child { border-bottom: 0; }
+  .mock .sw { width: 34px; height: 18px; border-radius: 99px; background: var(--green); position: relative; flex: none; }
+  .mock .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .mock .sw.off { background: #bdb5a7; } .mock .sw.off::after { right: auto; left: 2px; }
+  .mock .title { font-weight: 700; font-size: 1.15em; margin-bottom: 8px; }
+  .timer { font-family: Inter, sans-serif; font-size: 5.2em; font-weight: 700; text-align: center; margin: 10px 0 0; color: var(--paper); }
+  .timer-btns { text-align: center; } .timer-btns button { font: 600 18px Inter, sans-serif; margin: 0 6px; padding: 8px 18px; border: 0; cursor: pointer; }
+  .reveal .slide-number { background: transparent; color: var(--muted); font-family: Inter, sans-serif; }
+  .reveal .controls { color: var(--accent); } .reveal .progress { color: var(--accent); }
+  .footer-note { position: absolute; bottom: 0; left: 0; font-size: .5em; color: var(--muted); }
+  .fb { display: flex; gap: 22px; align-items: center; }
+  .qr { width: 150px; height: 150px; flex: none; display: grid; place-items: center; text-align: center; font: .45em/1.3 Inter, sans-serif; color: var(--muted); border: 2px dashed var(--line); background: none; padding: 0; }
+  .qr:has(svg) { background: #fff; padding: 10px; cursor: zoom-in; border: 1px solid var(--line); }
+  .qr svg, .qr-zoom-code svg { width: 100%; height: 100%; display: block; }
+  /* zvětšený QR: mimo .reveal, jinak by ho škálování slajdu zmenšilo */
+  .qr-zoom { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 2vh; background: rgba(29,28,26,.85); cursor: zoom-out; }
+  .qr-zoom[hidden] { display: none; }
+  .qr-zoom-code { width: min(74vh, 90vw); aspect-ratio: 1; box-sizing: border-box; padding: 3vh; background: #fff; }
+  .qr-zoom p { margin: 0; font: 600 clamp(18px, 3vh, 34px) Inter, sans-serif; color: #fff; }
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ================= ÚVOD ================= -->
+<section>
+<section>
+  <h1>AI v kapse</h1>
+  <p class="muted small" style="margin-top:1em">David Ždimera &amp; Jakub Pokorný · SSPŠ</p>
+  <aside class="notes">Krátké představení (30 s). Řekněte, že hodina je hlavně praktická: 10 minut teorie, 10 minut ukázky, 40 minut si každý zkouší sám. Zeptejte se: „Kdo z vás už dnes AI použil? Na co?“ Odpovědi si zapamatujte a vracejte se k nim.</aside>
+</section>
+
+<section>
+  <h2>Program hodiny</h2>
+  <div class="timeline">
+    <div style="flex:10; background: var(--ink)">10 min teorie</div>
+    <div style="flex:10; background: var(--green)">10 min ukázka</div>
+    <div style="flex:40; background: var(--accent)">40 min zkoušíte sami – úkoly ve třech úrovních</div>
+  </div>
+  <p class="small" style="margin-top:28px"><b>Potřebujete:</b> notebook nebo mobil, přihlášení do jednoho chatbota (ChatGPT, Gemini nebo Claude).</p>
+  <aside class="notes">Ukažte časový plán a hned zdůrazněte pravidlo o osobních údajích, později na něj navážete. Ověřte, že se všichni dokážou přihlásit; kdo nemá účet, ať ho založí teď (Gemini funguje s jakýmkoli Google účtem).</aside>
+</section>
+</section>
+
+<!-- ================= ČÁST 1: TEORIE ================= -->
+<section>
+<section class="part" data-background-color="#1d1c1a">
+  <div class="kicker">Část 1 · 10 minut</div>
+  <h1>Teorie</h1>
+</section>
+
+<section>
+  <h2>Jak chatbot funguje</h2>
+  <div class="cols wide-left" style="align-items:center">
+    <div>
+      <p class="sentence">Hlavní město Česka je <span class="blank">&nbsp;?&nbsp;</span></p>
+      <div class="fragment">
+        <div class="bars">
+          <div class="bar"><span>Praha</span><i style="width:90%"></i><em>90 %</em></div>
+          <div class="bar"><span>Brno</span><i style="width:4%"></i><em>4 %</em></div>
+          <div class="bar"><span>krásné</span><i style="width:3%"></i><em>3 %</em></div>
+        </div>
+        <p class="tiny muted">Model píše slovo po slově podle vzorců naučených z textů. Čísla jsou ilustrační.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card fragment" style="margin-bottom:18px"><h3>Umí</h3><p>psát, přeformulovat, zjednodušit, shrnout, překládat</p></div>
+      <div class="card fragment"><h3>Někdy si vymýšlí</h3><p>Když neví, napíše něco, co jen <i>zní</i> správně (<b>halucinace</b>). Fakta a zdroje ověřte.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Kliky: 1) pravděpodobnosti, 2) Umí, 3) Vymýšlí si. Jedna věta: model tvoří odpověď slovo po slově podle vzorců naučených z obrovského množství textu (výzkum Anthropicu ukazuje, že přitom i plánuje dopředu, takže „jen hádá další slovo“ je zjednodušení). Proto je skvělý na formu (text, styl, struktura) a slabší na fakta. Režim přemýšlení a hledání na webu halucinace snižují, ale neodstraní (OpenAI, 2025). Proto vždy ověřovat.</aside>
+</section>
+
+<section>
+  <h2>Přehled chatbotů</h2>
+  <div class="grid3">
+    <div><img class="shot shot-sm" src="img/chatgpt.png" alt="ChatGPT"><p class="small"><b>ChatGPT</b></p></div>
+    <div><img class="shot shot-sm" src="img/gemini.png" alt="Gemini"><p class="small"><b>Gemini</b><br><span class="muted">zdarma ve školním Google účtu</span></p></div>
+    <div><img class="shot shot-sm" src="img/claude.png" alt="Claude"><p class="small"><b>Claude</b></p></div>
+  </div>
+  <p class="small" style="margin-top:22px"><b>Tip pro školy:</b> máte Google Workspace for Education? Gemini a Gemini Notebook máte <b>bez poplatku a se smluvní ochranou dat</b>.</p>
+  <aside class="notes">Neřešte, který je „nejlepší“, rozdíly jsou pro běžnou práci malé. Důležitější je, jaký účet škola má: školní účty mají lepší podmínky ochrany dat než soukromé. Gemini a Gemini Notebook (dříve NotebookLM) jsou ve všech edicích Workspace for Education zdarma.</aside>
+</section>
+
+<section>
+  <h2>Struktura zadání</h2>
+  <div class="formula">
+    <div class="fragment"><b>1 · Role</b>Kdo má odpovídat?<br><span class="muted">„Jsi učitel dějepisu…“</span></div>
+    <div class="fragment"><b>2 · Kontext a cíl</b>Pro koho a k čemu?<br><span class="muted">„…slabší 7. třída, před písemkou“</span></div>
+    <div class="fragment"><b>3 · Úkol</b>Co přesně chcete?<br><span class="muted">„Připrav 8 otázek…“</span></div>
+    <div class="fragment"><b>4 · Formát</b>Jak to má vypadat?<br><span class="muted">„…jako tabulka s řešením“</span></div>
+  </div>
+  <div class="cols" style="margin-top:26px">
+    <div class="fragment"><div class="label">Takhle ne</div><div class="prompt" style="padding-top:18px">Udělej test o Karlu IV.</div></div>
+    <div class="fragment"><div class="label">Takhle ano</div><div class="prompt" style="padding-top:18px"><b>Jsi</b> učitel dějepisu na ZŠ. <b>Připravuji</b> opakování pro 7. třídu (12–13 let), třída je spíš slabší. <b>Cíl:</b> zopakovat základní fakta před písemkou. <b>Vytvoř</b> 8 otázek k Karlu IV. z přiloženého textu z učebnice: 5 s výběrem ze 4 možností, 3 otevřené. <b>Výstup</b> dej jako tabulku: otázka | možnosti | správná odpověď.</div></div>
+  </div>
+  <aside class="notes">Kliky: 4 části postupně, pak „Takhle ne“, pak „Takhle ano“. Ukažte rozdíl nahlas. Vlevo dostanete obecný test pro kohokoli, vpravo test pro konkrétní třídu, s cílem a z vašeho podkladu. Zkratka pro zapamatování: RKÚF. Nemusí být v tomto pořadí a role není povinná: pomáhá s tónem a úrovní textu, ne s přesností faktů (Wharton, 2025). Nejvíc pomáhá napsat, k čemu výstup použijete. Neučte triky typu VELKÁ PÍSMENA, výhrůžky nebo „dám ti dýško“: podle výzkumu spolehlivě nefungují.</aside>
+</section>
+
+<section>
+  <h2>Další postupy při zadávání</h2>
+  <div class="grid4">
+    <div class="card fragment"><h3>1 · Ať se doptá</h3><p>„Pokud ze zadání není jasné, co přesně chci, polož mi nejdřív upřesňující otázky.“</p></div>
+    <div class="card fragment"><h3>2 · Pokračujte</h3><p>„Kratší.“ „Jednodušší.“ „Přidej příklad.“ První verze je návrh.</p></div>
+    <div class="card fragment"><h3>3 · Dejte podklad</h3><p>Text, fotka nebo PDF. Odpovídá podle <b>vašich</b> materiálů.</p></div>
+    <div class="card fragment"><h3>4 · Ukažte vzor</h3><p>Jedna hotová otázka a: „Další v tomhle stylu.“</p></div>
+  </div>
+  <aside class="notes">Kliky: karty postupně. Trik č. 1 je nejsilnější pro začátečníky: nemusí vymýšlet perfektní zadání, chatbot se doptá jen tehdy, když opravdu něco chybí (tak to doporučuje i OpenAI). Trik č. 3 má pod sebou ukázku (šipka dolů). Trik č. 4 (příklad výstupu) označují Anthropic i Google za jednu z nejspolehlivějších technik. Ústně dodejte: složitý úkol rozdělte na kroky (nejdřív osnova, pak text). U těžkých úloh zapněte režim přemýšlení, psát „přemýšlej krok za krokem“ už není potřeba.</aside>
+</section>
+
+<section>
+  <h2>Ukázka: zadání s podkladem</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="file">kolobeh_vody_ucebnice.pdf <span class="muted">· 2 strany</span></div>
+      <div class="prompt" style="padding-top:18px">Z přiloženého textu vytvoř 5 otázek pro 6. třídu.
+Používej jen informace z textu a u každé otázky uveď, ze kterého odstavce je.
+Když něco v textu chybí, napiš to.</div>
+      <div class="mock fragment" style="margin-top:16px">
+        <div class="title">Odpověď (schéma)</div>
+        <div class="row"><span>1. Co se děje s vodou při výparu?</span><span class="muted">odst. 1</span></div>
+        <div class="row"><span>2. Proč vzniká oblačnost?</span><span class="muted">odst. 2</span></div>
+        <div class="row"><span>3. Jaké jsou druhy srážek?</span><span class="muted">odst. 3</span></div>
+        <div class="row"><span class="muted">Otázku na podzemní vodu jsem nevytvořil: text o ní nic neříká.</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="card fragment" style="margin-bottom:18px"><h3>Bez podkladu</h3><p>Obecné otázky z čehokoli, co model zná. Nevíte, odkud jsou.</p></div>
+      <div class="card fragment"><h3>S podkladem</h3><p>Jen vaše učivo, s odkazem na místo v textu. Snadno ověříte.</p></div>
+    </div>
+  </div>
+  <aside class="notes">Kliky: 1) odpověď, 2) bez podkladu, 3) s podkladem. Klíčové jsou dvě věty v zadání: „používej jen informace z textu“ a „uveď, odkud to je“. Díky nim jde výstup rychle zkontrolovat. Gemini Notebook tohle dělá automaticky (ukážeme v části Ukázka). Ukázku můžete předvést živě s libovolnou kapitolou z učebnice nebo fotkou stránky.</aside>
+</section>
+
+<section>
+  <h2>Paměť</h2>
+  <div class="cols wide-right">
+    <ul class="small">
+      <li class="fragment">Ukládá si fakta o vás: „učím 7.B“, „nemám rád odrážky“.</li>
+      <li class="fragment"><b>Zdarma</b> v ChatGPT, Claude i Gemini.</li>
+      <li class="fragment">„<b>Zapamatuj si, že…</b>“ / „<b>Co si o mně pamatuješ?</b>“</li>
+      <li class="fragment"><b>Dočasný chat</b>: nic se neukládá.</li>
+    </ul>
+    <div class="mock fragment">
+      <div class="title">Nastavení › Personalizace (schéma)</div>
+      <div class="row"><span>Odkazovat na uložené vzpomínky</span><span class="sw"></span></div>
+      <div class="row"><span>Odkazovat na historii chatů</span><span class="sw"></span></div>
+      <div class="row"><span>Používat moje data ke zlepšování modelu</span><span class="sw off"></span></div>
+      <div class="row"><span class="muted">„Učím matematiku a fyziku na 2. stupni ZŠ“</span><span class="muted">smazat</span></div>
+      <div class="row"><span class="muted">„Preferuje krátké odpovědi bez emoji“</span><span class="muted">smazat</span></div>
+    </div>
+  </div>
+  <aside class="notes">Kliky: 4 body postupně, pak schéma nastavení. Ukažte, kde se paměť zapíná (v ChatGPT: Nastavení › Personalizace; v Claude: Nastavení › Funkce/Paměť; v Gemini: Nastavení › Osobní kontext). Zdůrazněte dvě věci: 1) paměť jde prohlížet, mazat a vypnout, 2) přepínač „zlepšovat model“ doporučujeme vypnout. Dočasný chat se hodí na citlivější věci. Schéma je obecné, přesné názvy se mezi chatboty liší; volitelně ho nahraďte screenshotem img/pamet.png.</aside>
+</section>
+
+<section>
+  <h2>Projekty a Gemy</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Projekt (ChatGPT, Claude) nebo Gem (Gemini) = místo, kde má chatbot <b>trvalé instrukce</b> a <b>vaše soubory</b>. Každý nový chat v projektu je zná.</p>
+      <div class="mock fragment" style="margin-top:12px">
+        <div class="title">Projekt: Přírodopis 7.B (schéma)</div>
+        <div class="row"><span><b>Instrukce:</b> Jsi můj asistent pro přírodopis v 7. třídě. Piš jednoduše, vždy přidej úlohu na procvičení.</span></div>
+        <div class="row"><span>ŠVP_prirodopis_7.pdf</span><span class="muted">soubor</span></div>
+        <div class="row"><span>tematicky_plan_2026.docx</span><span class="muted">soubor</span></div>
+        <div class="row"><span>Opakování – obratlovci</span><span class="muted">chat</span></div>
+        <div class="row"><span>Pracovní list – ptáci</span><span class="muted">chat</span></div>
+      </div>
+    </div>
+    <div class="fragment">
+      <div class="ph">SEM SCREENSHOT: otevřený projekt v ChatGPT nebo Claude<span>img/projekt.png – udělejte ze svého účtu, s instrukcemi a 2 soubory</span></div>
+      <p class="tiny muted">Zdarma: ChatGPT (5 souborů na projekt), Claude, Gemini Gems.</p>
+    </div>
+  </div>
+  <aside class="notes">Projekt je nejpraktičtější funkce pro učitele: jednou nastavíte, pak už jen zadáváte krátké úkoly. Ideálně jeden projekt na předmět a ročník. V ChatGPT jde u projektu nastavit i paměť jen pro projekt, aby se informace nemíchaly.</aside>
+</section>
+
+<section>
+  <h2>Bezpečnost a ochrana dat</h2>
+  <div class="grid3">
+    <div class="card fragment"><h3>Nikdy nevkládejte</h3><p>Jména žáků spolu se známkami, diagnózy, IVP, rodná čísla, kontakty na rodiče. Anonymizujte: „žák A“.</p></div>
+    <div class="card fragment"><h3>Vždy ověřte</h3><p>Fakta, data, čísla, citace a ceny. Chtějte zdroje a otevřete je.</p></div>
+    <div class="card fragment"><h3>Deepfakes</h3><p>Obrázek, hlas i video jde vyrobit za minutu. Kdo to zveřejnil, kdy, kde dál? Pomůže zpětné vyhledávání obrázku.</p></div>
+  </div>
+  <p class="small fragment" style="margin-top:26px">Použití AI ve škole je legální; platí <b>GDPR, AI Act</b> a školský zákon. Návody a šablonu pravidel pro školu najdete na <b>digitalizace.rvp.cz</b> (NPI ČR).</p>
+  <aside class="notes">Navazuje na náš kurz „AI v kapse“ o prevenci a deepfakes; tady jen krátce. Pokud se někdo ptá na zákaz AI pro žáky: doporučení NPI je AI nezakazovat, ale nastavit pravidla. Věkové limity služeb bývají 13+ se souhlasem rodiče; pro žáky jsou nejbezpečnější školní účty.</aside>
+</section>
+</section>
+
+<!-- ================= ČÁST 2: UKÁZKA ================= -->
+<section>
+<section class="part" data-background-color="#1d1c1a">
+  <div class="kicker">Část 2 · 10 minut</div>
+  <h1>Ukázka</h1>
+</section>
+
+<section>
+  <h2>Hledání slev</h2>
+  <div class="cols wide-left">
+    <div>
+      <div class="prompt"><button class="copy">Kopírovat</button>Hledám dárek: bezdrátová sluchátka pro 13letého syna, rozpočet do 1 500 Kč, doručení v Česku do 20. 12.
+Najdi 3 nejlepší možnosti z českých e-shopů. U každé uveď: cenu, odkaz, jestli je to opravdu sleva (jaká byla cena dřív) a hlavní nevýhodu.
+Nakonec doporuč jednu a zdůvodni to.</div>
+      <p class="small" style="margin-top:14px">V ChatGPT nabídne <b>Nákupní průzkum</b>, v Gemini/Perplexity funguje přímo vyhledávání s odkazy.</p>
+    </div>
+    <div>
+      <img class="shot" src="img/perplexity.png" alt="Perplexity">
+      <p class="tiny muted">Pozor: ceny se mění. Vždy otevřete odkaz a ověřte v e-shopu nebo na srovnávači cen.</p>
+    </div>
+  </div>
+  <aside class="notes">Spusťte prompt živě v ChatGPT (nebo Perplexity, pokud ChatGPT nehledá). Ukažte, že odpověď obsahuje odkazy, a jeden otevřete: sedí cena? Typicky najdete aspoň jednu nepřesnost, a to je skvělá ukázka, proč ověřovat. Volitelně nahraďte obrázek screenshotem výsledku: img/slevy.png.</aside>
+</section>
+
+<section>
+  <h2>Založení projektu pro třídu</h2>
+  <div class="cols">
+    <div>
+      <ol class="small">
+        <li>Nový projekt: <b>„Matematika 6.A“</b></li>
+        <li>Do instrukcí vložte text vpravo.</li>
+        <li>Nahrajte tematický plán (PDF).</li>
+        <li>Nový chat v projektu: <i>„Příští týden zlomky. Navrhni 3 hodiny.“</i></li>
+        <li>Pak: <i>„Ke 2. hodině pracovní list ve 2 obtížnostech.“</i></li>
+      </ol>
+    </div>
+    <div class="prompt"><button class="copy">Kopírovat</button>Jsi můj asistent pro výuku matematiky v 6. třídě ZŠ (11–12 let).
+- Piš česky, jednoduše, krátce.
+- Vycházej z nahraného tematického plánu.
+- U každého materiálu přidej verzi pro slabší a pro rychlejší žáky.
+- Když ti něco chybí, nejdřív se zeptej.
+- Nikdy nepracuj se skutečnými jmény žáků.</div>
+  </div>
+  <aside class="notes">Ukažte, že druhý chat v projektu už „ví“, o jakou třídu jde, a nemusíte nic opakovat. Pak se zeptejte chatbota „Co si o mně pamatuješ?“ a ukažte, kde paměť smazat. Pokud nemáte připravený tematický plán, použijte libovolné PDF z webu (např. kapitolu z otevřené učebnice).</aside>
+</section>
+
+<section>
+  <h2>Gemini Notebook <span class="tag">dříve NotebookLM</span></h2>
+  <div class="cols wide-right">
+    <div class="small">
+      <p>Nahrajete <b>své</b> zdroje (PDF, web, video z YouTube) a AI pracuje <b>jen s nimi</b>, s odkazy na konkrétní místo.</p>
+      <ul>
+        <li>Audio přehled = „podcast“ o látce</li>
+        <li>Video přehled, myšlenková mapa</li>
+        <li>Kartičky a kvíz pro žáky</li>
+        <li>Zdarma, ve školním Google účtu</li>
+      </ul>
+    </div>
+    <img class="shot" src="img/notebook.png" alt="Gemini Notebook">
+  </div>
+  <aside class="notes">Nejsilnější „wow“ ukázka. Nahrajte předem 1 kapitolu (např. o koloběhu vody) a vygenerujte audio přehled ještě před hodinou: generování trvá několik minut. Na hodině pusťte 30 s audia a ukažte kvíz. Adresa: notebook.google.com (staré odkazy notebooklm.google.com přesměrují).</aside>
+</section>
+</section>
+
+<section>
+<section>
+  <h2>Další nástroje</h2>
+  <div class="grid4">
+    <div class="card"><h3>Perplexity</h3><p>Vyhledávač, který odpovídá větou a vždy ukáže zdroje.</p></div>
+    <div class="card"><h3>Napkin</h3><p>Z textu udělá schéma nebo infografiku.</p></div>
+    <div class="card"><h3>Gamma</h3><p>Prezentace z jednoho zadání, kterou pak upravíte.</p></div>
+    <div class="card"><h3>Canva</h3><p>Magic Studio; pro učitele zdarma po ověření.</p></div>
+    <div class="card"><h3>MagicSchool</h3><p>Desítky hotových šablon: rubriky, pracovní listy, e-maily rodičům.</p></div>
+    <div class="card"><h3>Suno</h3><p>Písnička z textu.</p></div>
+    <div class="card"><h3>Canvas</h3><p>V ChatGPT i Gemini: chatbot naprogramuje kvíz nebo hru, kterou hned spustíte.</p></div>
+    <div class="card"><h3>Gemini v Classroom</h3><p>AI přímo v Google Classroom, zdarma pro školní účty.</p></div>
+  </div>
+  <aside class="notes">Nemusíte ukazovat všechno, vyberte 2 podle publika. Pro učitele 1. stupně: Suno a Napkin. Pro 2. stupeň: Canvas (kvíz za minutu) a MagicSchool. Ke každému je níže slajd se screenshotem, slajdy můžete přeskočit.</aside>
+</section>
+
+<section>
+  <h2>Napkin</h2>
+  <div class="cols wide-right">
+    <div class="small">
+      <p>Vložte odstavec z učebnice, Napkin nabídne několik vizuálů: myšlenkovou mapu, vývojový diagram, srovnání.</p>
+      <p class="muted">napkin.ai · zdarma se základním limitem</p>
+    </div>
+    <img class="shot" src="img/napkin.png" alt="Napkin">
+  </div>
+</section>
+
+<section>
+  <h2>MagicSchool a Canva</h2>
+  <div class="cols">
+    <div><img class="shot" src="img/magicschool.png" alt="MagicSchool"><p class="small"><b>MagicSchool</b> · šablony pro učitele, funguje i v češtině</p></div>
+    <div><img class="shot" src="img/canva.png" alt="Canva for Education"><p class="small"><b>Canva pro vzdělávání</b> · zdarma pro učitele po ověření</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Gamma a Suno</h2>
+  <div class="cols">
+    <div><div class="ph">SEM SCREENSHOT: Gamma – vygenerovaná prezentace<span>img/gamma.png – web blokuje automatické snímky, udělejte ručně po přihlášení</span></div><p class="small"><b>Gamma</b> · gamma.app</p></div>
+    <div><div class="ph">SEM SCREENSHOT: Suno – hotová písnička<span>img/suno.png – např. písnička o vyjmenovaných slovech po B</span></div><p class="small"><b>Suno</b> · suno.com</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Canvas</h2>
+  <div class="cols wide-left">
+    <div class="prompt"><button class="copy">Kopírovat</button>Vytvoř v Canvasu interaktivní kvíz pro 4. třídu: vyjmenovaná slova po B.
+- 10 vět s doplňováním i/y
+- po kliknutí ukaž, jestli je to správně, a krátké vysvětlení
+- na konci skóre a tlačítko „Hrát znovu“
+- velká písmena, veselé barvy, funguje na mobilu</div>
+    <div class="ph" style="min-height:260px">SEM SCREENSHOT: hotový kvíz v Canvasu<span>img/canvas.png – ChatGPT nebo Gemini, režim Canvas</span></div>
+  </div>
+  <aside class="notes">Tohle bývá nejpřekvapivější: za minutu máte funkční hru. Odkaz se dá sdílet se žáky. Ukažte i úpravu: „Přidej časomíru 30 sekund.“</aside>
+</section>
+</section>
+
+<!-- ================= ČÁST 3: SAMOSTATNÁ PRÁCE ================= -->
+<section>
+<section class="part" data-background-color="#1d1c1a">
+  <div class="kicker">Část 3 · 40 minut</div>
+  <h1>Samostatná práce</h1>
+</section>
+
+<section>
+  <h2>Úrovně úkolů</h2>
+  <div class="grid3">
+    <div class="card fragment"><h3><span class="dot d1"></span>Start</h3><p>Používám AI málo nebo vůbec. Hledání slev, první dobré zadání, přepis textu.</p></div>
+    <div class="card fragment"><h3><span class="dot d2"></span>Pokročilý</h3><p>Chatbota znám. Paměť, vlastní projekt pro třídu, materiály ve 2 obtížnostech.</p></div>
+    <div class="card fragment"><h3><span class="dot d3"></span>Experimentátor</h3><p>Chci něco nového. Gemini Notebook, Canvas hra, Napkin, Suno.</p></div>
+  </div>
+  <p class="small muted" style="margin-top:26px">Lektoři chodí mezi vámi. Zasekli jste se? Zvedněte ruku, nebo se zeptejte chatbota: „Jak v tobě udělám…?“</p>
+</section>
+
+<section>
+  <h2><span class="dot d1"></span>Start</h2>
+  <div class="cols">
+    <div class="small">
+      <p><b>1 · Sleva na dárek</b><br>Najděte dárek do 1 000 Kč pro někoho z rodiny. Chtějte 3 možnosti s odkazy. <b>Ověřte</b> aspoň jednu cenu na webu.</p>
+      <p><b>2 · Špatné → dobré zadání</b><br>Napište „Udělej diktát.“ Pak totéž podle RKÚF. Porovnejte výsledky.</p>
+      <p><b>3 · Překladač do dětštiny</b><br>Vložte odstavec z učebnice: „Přepiš pro 9leté dítě, max. 5 vět.“</p>
+    </div>
+    <div class="prompt"><button class="copy">Kopírovat</button>Jsi učitel češtiny na 1. stupni ZŠ.
+Připravuji diktát pro 3. třídu na vyjmenovaná slova po L.
+Napiš souvislý text o zimě, 8–10 vět, aspoň 12 vyjmenovaných nebo příbuzných slov.
+Pod text dej seznam použitých slov tučně.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot d2"></span>Pokročilý</h2>
+  <div class="cols">
+    <div class="small">
+      <p><b>1 · Paměť</b><br>Napište: „Zapamatuj si: učím [předmět] v [ročník]. třídě.“ Otevřete nový chat a zeptejte se „Co víš o mé výuce?“ Pak paměť najděte v Nastavení.</p>
+      <p><b>2 · Projekt pro třídu</b><br>Založte projekt (nebo Gem), vložte instrukce ze slajdu ukázky, nahrajte libovolný podklad.</p>
+      <p><b>3 · Materiál ve 2 obtížnostech</b><br>V projektu: pracovní list na příští hodinu, verze A (základ) a B (výzva) + řešení.</p>
+    </div>
+    <div class="prompt"><button class="copy">Kopírovat</button>Na příští hodinu probíráme [téma].
+Pokud ti něco chybí, nejdřív se mě doptej.
+Pak připrav pracovní list:
+- verze A pro slabší žáky (5 úloh)
+- verze B pro rychlejší (5 úloh + 1 bonus)
+- řešení zvlášť na konec
+Formát: připravené k tisku na 1 stranu A4.</div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="dot d3"></span>Experimentátor</h2>
+  <div class="grid4">
+    <div class="card"><h3>Gemini Notebook</h3><p>Nahrajte kapitolu nebo video z YouTube. Vytvořte audio přehled a kvíz. Ptejte se: „Na které straně to je?“</p></div>
+    <div class="card"><h3>Canvas hra</h3><p>Nechte si vytvořit kvíz nebo pexeso k vašemu tématu. Pak ho upravte 2 dalšími zprávami.</p></div>
+    <div class="card"><h3>Napkin</h3><p>Vložte odstavec z učebnice a vyberte schéma, které byste dali na tabuli.</p></div>
+    <div class="card"><h3>Suno</h3><p>Písnička na učivo: „pop písnička pro děti o násobilce 7“. Je text správně?</p></div>
+  </div>
+  <p class="small" style="margin-top:24px"><b>Bonus:</b> zkuste totéž zadání ve dvou chatbotech a porovnejte. Který byl lepší a proč?</p>
+</section>
+
+<section class="part" data-background-color="#1d1c1a" id="timer-slide">
+  <div class="kicker">Samostatná práce</div>
+  <div class="timer" id="timer" style="font-variant-numeric: lining-nums tabular-nums">40:00</div>
+  <div class="timer-btns">
+    <button id="t-start">Start / pauza</button>
+    <button id="t-reset">Reset</button>
+  </div>
+  <p style="text-align:center; margin-top:30px" class="small">Za 35 minut: 2–3 dobrovolníci ukážou, co vytvořili.</p>
+  <aside class="notes">Spusťte časovač a nechte slajd promítat. Obcházejte. V polovině (20 min) řekněte nahlas jeden „trik“, který jste viděli u někoho z účastníků. 5 minut před koncem vyzvěte 2–3 lidi ke sdílení.</aside>
+</section>
+</section>
+
+<!-- ================= ZÁVĚR ================= -->
+<section>
+  <h2>Shrnutí</h2>
+  <div class="grid3">
+    <div class="card fragment"><h3>1 · Zadání</h3><p>Role, kontext a cíl, úkol, formát. Podklad a vzor výstupu.</p></div>
+    <div class="card fragment"><h3>2 · Projekty</h3><p>Jeden projekt na předmět a ročník, s instrukcemi a soubory.</p></div>
+    <div class="card fragment"><h3>3 · Ověřování a data</h3><p>Fakta a ceny ověřit, osobní údaje žáků nevkládat.</p></div>
+  </div>
+  <div class="cols" style="margin-top:30px">
+    <div class="small"><b>Zdroje</b><br>digitalizace.rvp.cz: AI ve škole (NPI ČR)<br>zakladka.ai: kurzy pro učitele ZŠ<br>notebook.google.com · napkin.ai · gamma.app</div>
+    <div class="fb"><button class="qr" type="button" aria-label="Zvětšit QR kód na dotazník" data-url="https://forms.gle/oexvnrjHU18uReVD8">Dotazník:<br>forms.gle/<br>oexvnrjHU18uReVD8</button><div class="small"><b>Zpětná vazba</b><br>Co vám dnes nejvíc pomohlo? Co bylo navíc?<br><span class="muted">forms.gle/oexvnrjHU18uReVD8</span></div></div>
+  </div>
+  <aside class="notes">Shrňte 3 body, poděkujte, nechte vyplnit dotazník. QR kód vede na forms.gle/oexvnrjHU18uReVD8: kliknutím ho zvětšíte, klik nebo Esc ho zavře.</aside>
+</section>
+
+</div></div>
+<div class="qr-zoom" hidden><div class="qr-zoom-code"></div><p>forms.gle/oexvnrjHU18uReVD8</p></div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script>
+  Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', plugins: [RevealNotes] });
+
+  // QR na dotazník z data-url; klik zvětší, klik nebo Esc zavře. Bez knihovny zůstane v rámečku odkaz.
+  const qrBtn = document.querySelector('.qr'), qrZoom = document.querySelector('.qr-zoom');
+  if (window.qrcode && qrBtn) {
+    const q = qrcode(0, 'M'); q.addData(qrBtn.dataset.url); q.make();
+    const svg = q.createSvgTag({ cellSize: 1, margin: 0, scalable: true });
+    qrBtn.innerHTML = qrZoom.firstElementChild.innerHTML = svg;
+    qrBtn.addEventListener('click', e => { e.stopPropagation(); qrZoom.hidden = false; });
+    qrZoom.addEventListener('click', () => qrZoom.hidden = true);
+    // capture: Esc zavře QR dřív, než ho reveal použije pro přehled slajdů
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !qrZoom.hidden) { qrZoom.hidden = true; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
+  }
+
+  // copy buttons on prompt boxes
+  document.querySelectorAll('.prompt .copy').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(b.parentElement.innerText.replace(/^Kopírovat\s*/, ''));
+    b.textContent = 'Zkopírováno'; setTimeout(() => b.textContent = 'Kopírovat', 1500);
+  }));
+
+  // 40-min countdown
+  let left = 40 * 60, iv = null;
+  const el = document.getElementById('timer');
+  const draw = () => el.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`;
+  document.getElementById('t-start').onclick = () => {
+    if (iv) { clearInterval(iv); iv = null; return; }
+    iv = setInterval(() => { if (left > 0) { left--; draw(); } else { clearInterval(iv); iv = null; } }, 1000);
+  };
+  document.getElementById('t-reset').onclick = () => { clearInterval(iv); iv = null; left = 40 * 60; draw(); };
+</script>
+</body>
+</html>

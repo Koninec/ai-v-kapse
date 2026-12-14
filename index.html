@@ -162,6 +162,7 @@
   .duo .ph { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: var(--line); display: grid; place-items: center; text-align: center; color: var(--muted); font-weight: 700; font-size: .7em; }
   .duo .ph small { font-weight: 500; }
   .duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .duo.fit { align-items: center; } .duo.fit .ph { height: auto; }
   .duo .lbl { position: absolute; left: 22px; top: 22px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 800 1.3em "Bricolage Grotesque", sans-serif; }
   /* oživení: slovo z grafu doletí do mezery ve větě */
   .blank { display: inline-grid; }
@@ -639,14 +640,28 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       <div class="card center" data-id="foto-b" style="padding:10px 10px 16px"><img src="img/foto-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka B</h3></div>
     </div>
   </div>
-  <aside class="notes">Asi 3 minuty, dvě až tři kola. Připravte si vlastní dvojice: jedna skutečná fotka a jedna vygenerovaná v Gemini nebo ChatGPT, ideálně bez lidí (jídlo, krajina, zvíře). Vlastní dvojice jsou lepší než starší ukázky na webu, dnešní generátory jsou mnohem přesvědčivější. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
+  <aside class="notes">Asi 4 minuty, tři připravená kola: upravená fotka člověka v autě, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech Gemini upravil skutečný obrázek, nic nevymýšlel od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
 </section>
 <section data-auto-animate data-auto-animate-duration="0.9" data-auto-animate-easing="ease-in-out">
   <div class="duo">
     <div class="ph" data-id="foto-a"><span>sem fotka A<br><small>img/foto-a.jpg</small></span><img src="img/foto-a.jpg" alt="Fotka A" onerror="this.remove()"><b class="lbl">A</b></div>
     <div class="ph" data-id="foto-b"><span>sem fotka B<br><small>img/foto-b.jpg</small></span><img src="img/foto-b.jpg" alt="Fotka B" onerror="this.remove()"><b class="lbl">B</b></div>
   </div>
-  <aside class="notes">Fotky přes celou plochu, ať je vidět každý detail. Nechte třídu chvíli dívat, pak hlasujte zvednutím ruky: kdo myslí A, kdo B. Teprve potom prozraďte, která je z AI, a zeptejte se, podle čeho to poznali. Připravené kolo: <b>B je z AI</b>, A je skutečná fotka z fotobanky. B vznikla v Gemini úpravou fotky A: vyměnil člověka a džíny za kraťasy, auto, vesta, košile, hodinky i póza zůstaly. Na co upozornit: příliš dokonalý, přesycený vzhled a hladká pleť, a hlavně pointa, že AI dnes umí nenápadně upravit skutečnou fotku, takže „vypadá to jako fotka“ nic nedokazuje. Fotky mají stejné rozlišení, ostrost je neprozradí. Další kola: přepište img/foto-a.jpg a foto-b.jpg, slajd si je načte sám.</aside>
+  <aside class="notes">Fotky přes celou plochu, ať je vidět každý detail. Nechte třídu chvíli dívat, pak hlasujte zvednutím ruky: kdo myslí A, kdo B. Teprve potom prozraďte, která je z AI, a zeptejte se, podle čeho to poznali. Připravené kolo: <b>B je z AI</b>, A je skutečná fotka z fotobanky. B vznikla v Gemini úpravou fotky A: vyměnil člověka a džíny za kraťasy, auto, vesta, košile, hodinky i póza zůstaly. Na co upozornit: příliš dokonalý, přesycený vzhled a hladká pleť, a hlavně pointa, že AI dnes umí nenápadně upravit skutečnou fotku, takže „vypadá to jako fotka“ nic nedokazuje. Fotky mají stejné rozlišení, ostrost je neprozradí. Další dvě kola jsou na následujících slajdech.</aside>
+</section>
+<section>
+  <div class="duo fit">
+    <div class="ph" style="aspect-ratio:760/802"><img src="img/kolo2-a.jpg" alt="Screenshot A"><b class="lbl">A</b></div>
+    <div class="ph" style="aspect-ratio:760/802"><img src="img/kolo2-b.jpg" alt="Screenshot B"><b class="lbl">B</b></div>
+  </div>
+  <aside class="notes">Kolo 2, screenshot výsledků: který je upravený? <b>A je z AI.</b> Ve skutečnosti Slavia prohrála s Libercem 1:2 (B), Gemini z toho udělal výhru Slavie 4:0 a přesunul tučné písmo k novému vítězi. Prozradit to můžou jen drobnosti: loga u Slovácka a Liberce se od originálu trochu liší. Pointa: screenshot není důkaz. Změnit v něm číslo dnes zvládne kdokoli za minutu, výsledek si ověř přímo v aplikaci nebo na webu soutěže.</aside>
+</section>
+<section>
+  <div class="duo fit">
+    <div class="ph" style="aspect-ratio:1024/684"><img src="img/kolo3-a.jpg" alt="Fotka A"><b class="lbl">A</b></div>
+    <div class="ph" style="aspect-ratio:1024/684"><img src="img/kolo3-b.jpg" alt="Fotka B"><b class="lbl">B</b></div>
+  </div>
+  <aside class="notes">Kolo 3, kdo do koho strčil? <b>B je z AI.</b> Na skutečné fotce A strká muž v kostkované košili do muže ve vestě. Gemini role prohodil, takže na B to vypadá, že útočí ten ve vestě. AI zkopírovala i vodoznak fotobanky: vodoznak ani to, že to vypadá jako fotka, nedokazují, že je pravá. Pointa: takhle se dá snadno zfalšovat, kdo co komu udělal, třeba po hádce ve třídě. Když taková fotka koluje, hledej původní zdroj: Google Lens najde originál ve fotobance.</aside>
 </section>
 <section>
   <h2>Stopy manipulace</h2>

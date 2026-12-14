@@ -117,7 +117,7 @@
   .fact { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 26px 24px 24px; font-size: .74em; font-weight: 600; position: relative; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
   .fact .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.8em; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 0; }
   .fact .tip { margin: auto 0 0; padding-top: 14px; border-top: 2px solid var(--line); font-size: .95em; font-weight: 700; line-height: 1.35; }
-  .fact .tip.t b { color: var(--green); } .fact .tip.f b { color: var(--coral); } .fact .tip.m b { color: var(--violet); }
+  .fact .tip.t b { color: var(--green); } .fact .tip.f b { color: #c8372b; } .fact .tip.m b { color: var(--violet); }
 
   /* prompt recipe: each part gets its underline together with its legend block */
   .legend .k1, .big-bubble .k1 { --c: var(--blue); --t: rgba(59,91,253,.14); }
@@ -178,7 +178,7 @@
   .blank > span { grid-area: 1 / 1; }
   .blank .q { transition: opacity .3s; }
   .blank:has(.fill.visible) .q { opacity: 0; }
-  .blank .fill { color: var(--blue); transform-origin: 0 0; }
+  .blank .fill { color: var(--blue); transform-origin: 0 0; position: relative; z-index: 5; } /* letí nad grafem, ne za ním */
   /* oživení: trénink se naplní, výsledky narostou */
   .tm-bar { width: 80%; height: 10px; background: var(--line); border-radius: 9px; overflow: hidden; }
   .tm-bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width 1.6s ease-in-out .3s; }
@@ -241,7 +241,7 @@
   .nb-out small { color: var(--muted); font-size: .9em; }
 
   /* screenshots */
-  .shot { width: 100%; max-height: 420px; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 2px solid var(--line); box-shadow: 0 14px 36px rgba(28,26,58,.12); }
+  .shot { box-sizing: border-box; width: 100%; max-height: 420px; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 2px solid var(--line); box-shadow: 0 14px 36px rgba(28,26,58,.12); }
   .cap { font-size: .62em; font-weight: 700; margin-top: 12px; }
 
   /* quiz mock */
@@ -251,7 +251,8 @@
   .quiz .q { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.7em; line-height: 1.1; margin-bottom: 20px; }
   .quiz .ans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .quiz .ans div { background: rgba(255,255,255,.16); border-radius: 16px; padding: 14px; font-weight: 700; font-size: 1.2em; text-align: center; }
-  .quiz .ans .ok { background: var(--mint); }
+  .quiz .ans .ok { background: var(--green); }
+  .quiz .fb i { font-style: italic; }
   .quiz .fb { margin-top: 16px; background: rgba(255,255,255,.14); border-radius: 14px; padding: 10px 14px; }
 
   /* practice */
@@ -294,8 +295,8 @@
 <section>
   <div class="cols l">
     <div>
-      <h1>AI <span class="hl">v kapse</span></h1>
-      <p class="small muted" style="margin-top:1.4em">David Ždimera a Jakub Pokorný, SSPŠ</p>
+      <h1>AI <span class="hl">v&nbsp;kapse</span></h1>
+      <p class="small muted" style="margin-top:1.4em">David Ždimera a&nbsp;Jakub Pokorný, SSPŠ</p>
     </div>
     <div class="fan">
       <img src="img/chatgpt.png" alt="ChatGPT">
@@ -308,18 +309,18 @@
 <section>
   <h2>Co nás dnes čeká</h2>
   <div class="agenda">
-    <div class="span" style="grid-column: 1 / 7"><b>40 minut</b> · výklad a ukázky</div>
+    <div class="span" style="grid-column: 1 / 7"><b>40 minut</b> · výklad a&nbsp;ukázky</div>
     <div class="span"><b>20 minut</b> · samostatná práce</div>
-    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co je to AI?</div><div class="d">Síť neuronů, kde ji potkáš</div></div>
-    <div class="stop fragment" style="--c: var(--pink)"><span class="n">2</span><div class="t">Co AI umí a neumí</div><div class="d">Teachable Machine, chatbot</div></div>
-    <div class="stop fragment" style="--c: var(--violet)"><span class="n">3</span><div class="t">Tvořím zodpovědně</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
-    <div class="stop fragment" style="--c: var(--green)"><span class="n">4</span><div class="t">Deepfakes</div><div class="d">Pravé, nebo z AI?</div></div>
+    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co je to AI?</div><div class="d">Síť neuronů, kde AI potkáš</div></div>
+    <div class="stop fragment" style="--c: var(--pink)"><span class="n">2</span><div class="t">Co AI umí a&nbsp;neumí</div><div class="d">Teachable Machine, chatbot</div></div>
+    <div class="stop fragment" style="--c: var(--violet)"><span class="n">3</span><div class="t">Jak AI dobře používat</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
+    <div class="stop fragment" style="--c: var(--green)"><span class="n">4</span><div class="t">Deepfaky</div><div class="d">Pravá, nebo z&nbsp;AI?</div></div>
     <div class="stop fragment" style="--c: var(--amber)"><span class="n">5</span><div class="t">Jak ověřovat</div><div class="d">5 kroků</div></div>
-    <div class="stop fragment" style="--c: var(--ink)"><span class="n">6</span><div class="t">Reflexe</div><div class="d">AI ve škole</div></div>
-    <div class="stop prac fragment" style="--c: var(--coral)"><span class="n">7</span><div class="t">Vyzkoušej si</div><div class="d">Vybereš si jeden úkol a zkusíš ho sám nebo ve dvojici</div></div>
+    <div class="stop fragment" style="--c: var(--ink)"><span class="n">6</span><div class="t">Co je fér</div><div class="d">AI ve škole</div></div>
+    <div class="stop prac fragment" style="--c: var(--coral)"><span class="n">7</span><div class="t">Vyzkoušej si</div><div class="d">Vybereš si jeden úkol a&nbsp;zkusíš ho sám nebo ve dvojici</div></div>
   </div>
-  <p class="small fragment">Budete potřebovat mobil nebo počítač a přihlášení do chatbota. Nejlepší je <b>školní Google účet</b> a v něm Gemini: vaše data jsou tam líp chráněná.</p>
-  <aside class="notes">Každý klik posune osu k dalšímu tématu. Hodina má 60 minut: asi 40 minut výklad s živými ukázkami (témata 1 až 6), pak 20 minut samostatná práce, kde si každý vybere úkol. Kdo nemá účet, pracuje ve dvojici se spolužákem; nikoho nenuťte zakládat účet na hodině. Teachable Machine žádný účet nepotřebuje. Pozor na věk: ChatGPT je od 13 let a do 18 potřebuje souhlas rodičů, Claude je od 18 let. Gemini ve školním účtu nastavuje škola, proto je pro žáky nejjistější volba (podmínky si před hodinou ověřte, mění se). Rovnou řekněte jedno pravidlo: do chatbota nepíšeme nic osobního o sobě ani o ostatních.</aside>
+  <p class="small fragment">Budeš potřebovat počítač nebo mobil a <b>školní Google účet</b> s&nbsp;Gemini, tvoje data jsou v&nbsp;něm líp chráněná. Kdo ho nemá, pracuje ve dvojici. Nový účet si kvůli hodině nezakládej.</p>
+  <aside class="notes">Každý klik posune osu k dalšímu tématu. Hodina má 60 minut: asi 40 minut výklad s živými ukázkami (témata 1 až 6), pak 20 minut samostatná práce, kde si každý vybere úkol. Kdo nemá účet, pracuje ve dvojici se spolužákem; nikoho nenuťte zakládat účet na hodině. Teachable Machine žádný účet nepotřebuje. Pozor na věk: ChatGPT je od 13 let (nebo od vyššího věku, který vyžaduje místní právo) a do 18 let jen se svolením rodiče. Claude je od 18 let. Vlastní účet Google si dítě v Česku spravuje až od 15 let. Mladší má účet pod dohledem rodiče a na tom Gemini v EU nefunguje. Pro žáky 8. a 9. třídy je proto jediná schůdná cesta školní účet. Gemini a Gemini Notebook v něm zapíná správce školy, den předem si ověřte, že je žáci opravdu mají (podmínky se mění). Pokud škola nemá Google Workspace, ale Microsoft 365, domluvte předem, jestli mají žáci zapnutý Copilot Chat. Úkoly B, C a D pak upravte, nebo dejte všem úkol A. Rovnou řekněte jedno pravidlo: do chatbota nepíšeme nic, podle čeho by šlo poznat nebo ohrozit tebe nebo ostatní: celé jméno, adresu, telefon, hesla, fotky lidí. Napsat, do které třídy chodíš a co se učíš, je v pořádku.</aside>
 </section>
 </section>
 
@@ -331,37 +332,37 @@
 </section>
 <section>
   <h2>Co je vlastně AI?</h2>
-  <p style="font-size:.82em">Umělá inteligence (AI) je program, který se <b>naučil z příkladů</b>. Nikdo mu nenapsal přesná pravidla, vzor si našel sám.</p>
+  <p style="font-size:.82em">Umělá inteligence (AI) je dnes většinou program, který se <b>učil z&nbsp;příkladů</b>. Pravidla mu nikdo nenapsal, přišel na ně sám.</p>
   <div class="grid2" style="margin-top:30px">
-    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="calculator"></i></span><h3>Obyčejný program</h3><p>Pravidla mu napíše člověk. Kalkulačka spočítá 2 + 2 vždycky stejně.</p></div>
-    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="sparkles"></i></span><h3>AI</h3><p>Ukážeš jí tisíce fotek koček. Kočku pak pozná i na fotce, kterou nikdy neviděla.</p></div>
+    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="calculator"></i></span><h3>Obyčejný program</h3><p>Pravidla mu napíše člověk. Kalkulačka spočítá 2&nbsp;+&nbsp;2 vždycky stejně.</p></div>
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="sparkles"></i></span><h3>AI</h3><p>Ukážeš jí tisíce fotek koček. Kočku pak pozná i&nbsp;na fotce, kterou nikdy neviděla.</p></div>
   </div>
   <aside class="notes">Asi 1 minuta. Zeptejte se nejdřív třídy: co je podle vás AI? Pak klik: obyčejný program dělá přesně to, co mu člověk napsal. Klik: AI dostane hodně příkladů a pravidla si najde sama. Proto se umí splést, když jsou příklady špatné, což za chvíli uvidíme v Teachable Machine.</aside>
 </section>
 <section>
   <h2>Uvnitř AI: síť neuronů</h2>
   <div class="cols l">
-    <svg class="nn" viewBox="0 0 760 420" role="group" aria-label="Neuronová síť, která hádá, jestli jde o kočku, nebo psa"></svg>
+    <svg class="nn" viewBox="-24 0 784 420" role="group" aria-label="Neuronová síť, která hádá, jestli jde o kočku, nebo psa"></svg>
     <div style="font-size:.7em">
-      <p>Každý neuron sečte signály, které do něj přitečou, a pošle dál výsledek.</p>
+      <p>Každý neuron sečte signály, které do něj přitečou, a&nbsp;výsledek pošle dál.</p>
       <p><b style="color:var(--blue)">Modrá</b> spojení signál posílí, <b style="color:var(--coral)">červená</b> zeslabí. Čím tlustší čára, tím silnější spojení.</p>
-      <p class="fragment"><b>Učení</b> znamená, že AI sílu spojení ladí tak dlouho, dokud netrefuje správné odpovědi.</p>
-      <p class="fragment">Velké chatboty mají takových spojení <b>stovky miliard i víc</b>.</p>
+      <p class="fragment"><b>Učení</b> znamená, že AI sílu spojení ladí tak dlouho, dokud nezačne odpovídat správně.</p>
+      <p class="fragment">Velcí chatboti mají takových spojení <b>stovky miliard i&nbsp;víc</b>.</p>
     </div>
   </div>
-  <aside class="notes">Asi 2 minuty, interaktivní: klikáním na vstupy vlevo je zapínáte a vypínáte. Začněte „Mňouká“: síť řekne kočka. Pak přidejte „Štěká“: síť je zmatená, 50 na 50, protože dostala protichůdné signály. Nechte žáky radit, co zapnout. Bez zapnutého vstupu je to 50 na 50, síť nic neví. Zjednodušení: skutečné sítě mají miliony až miliardy neuronů v mnoha vrstvách, neurony nemají žádná jména a sílu spojení nikdo nenastavuje ručně, síť si ji najde sama z příkladů. Přesně to za chvíli uvidíme v Teachable Machine.</aside>
+  <aside class="notes">Asi 2 minuty, interaktivní: klikáním na vstupy vlevo je zapínáte a vypínáte. Začněte vstupem „Mňouká“: síť řekne „kočka“. Pak přidejte „Štěká“: síť je zmatená, 50 na 50, protože dostala protichůdné signály. Nechte žáky radit, co zapnout. Bez zapnutého vstupu je to 50 na 50, síť nic neví. Zjednodušení: skutečné sítě mají miliony neuronů a miliardy spojení v mnoha vrstvách, neurony nemají žádná jména a sílu spojení nikdo nenastavuje ručně, síť si ji najde sama z příkladů. Přesně to za chvíli uvidíme v Teachable Machine.</aside>
 </section>
 <section>
   <h2>AI už dávno používáš</h2>
   <div class="grid3">
     <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="scan-face"></i></span><h3>Odemknutí obličejem</h3><p>Mobil pozná, že jsi to ty.</p></div>
-    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="clapperboard"></i></span><h3>Doporučená videa</h3><p>YouTube a TikTok předpovídají, co tě bude bavit.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="languages"></i></span><h3>Překladač</h3><p>Přeloží text i nápis z fotky.</p></div>
-    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="map"></i></span><h3>Navigace</h3><p>Odhadne zácpy a kdy dorazíš.</p></div>
+    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="clapperboard"></i></span><h3>Doporučená videa</h3><p>YouTube a&nbsp;TikTok předpovídají, co tě bude bavit.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="languages"></i></span><h3>Překladač</h3><p>Přeloží text i&nbsp;nápis z&nbsp;fotky.</p></div>
+    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="map"></i></span><h3>Navigace</h3><p>Odhadne zácpy i&nbsp;čas příjezdu.</p></div>
     <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="keyboard"></i></span><h3>Klávesnice</h3><p>Napovídá ti další slovo.</p></div>
     <div class="card fragment"><span class="badge"><i class="ic" data-lucide="bot"></i></span><h3>Chatboti</h3><p>Gemini, ChatGPT, Claude.</p></div>
   </div>
-  <aside class="notes">Asi 1 minuta. Než kliknete, zeptejte se: kde jste dnes už potkali AI? Nechte pár odpovědí, pak každým klikem přidejte jeden příklad. Většinu z toho nikdo AI nenazývá, prostě to funguje.</aside>
+  <aside class="notes">Asi 1 minuta. Než kliknete, zeptejte se: kde jste dnes už potkali AI? Nechte pár odpovědí, pak každým klikem přidejte jeden příklad. Většině z toho nikdo neříká AI, prostě to funguje.</aside>
 </section>
 </section>
 
@@ -369,20 +370,20 @@
 <section>
 <section class="part" data-background-color="#d63f78">
   <div class="num">2</div>
-  <h1>Co AI umí a neumí</h1>
+  <h1>Co AI umí a&nbsp;neumí</h1>
 </section>
 <section>
   <h2>Co AI umí</h2>
   <div class="grid3">
     <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="scan-eye"></i></span><h3>Rozpoznat</h3><p>Co je na fotce, kdo mluví, jaká hraje písnička.</p></div>
     <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="trending-up"></i></span><h3>Odhadnout</h3><p>Které video tě bude bavit, jak dlouho pojede autobus.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="wand-sparkles"></i></span><h3>Vytvořit</h3><p>Text, obrázek, hudbu i video.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="wand-sparkles"></i></span><h3>Vytvořit</h3><p>Text, obrázek, hudbu i&nbsp;video.</p></div>
   </div>
-  <p class="fragment" style="font-size:.78em; margin-top:34px">Dvě z toho si dnes vyzkoušíš: v Teachable Machine naučíš AI <b>rozpoznávat</b>, s chatbotem budeš <b>tvořit</b>.</p>
+  <p class="fragment" style="font-size:.78em; margin-top:34px">Dvě z&nbsp;těch věcí si dnes vyzkoušíš: v&nbsp;Teachable Machine naučíš AI něco <b>rozpoznat</b>, s&nbsp;chatbotem budeš <b>tvořit</b>.</p>
   <aside class="notes">Asi 1 minuta. Tři věci, které AI dělá: rozpozná, odhadne, vytvoří. Ke každé nechte třídu přiřadit příklad z předchozího slajdu (odemknutí obličejem je rozpoznání, doporučená videa odhad, chatbot tvoření). Poslední klik je most k Teachable Machine.</aside>
 </section>
 <section>
-  <h2>AI se učí z příkladů</h2>
+  <h2>AI se učí z&nbsp;příkladů</h2>
   <div class="tm">
     <div class="fragment">
       <p class="tm-h"><span>1</span>Ukážeš příklady</p>
@@ -391,7 +392,7 @@
     </div>
     <div class="fragment">
       <p class="tm-h"><span>2</span>Natrénuješ</p>
-      <div class="tm-train"><span class="btn">Natrénovat model</span><div class="tm-bar"><i></i></div>Hledá, čím se skupiny liší.</div>
+      <div class="tm-train"><span class="btn">Natrénovat model</span><div class="tm-bar"><i></i></div>Model hledá, čím se skupiny liší.</div>
     </div>
     <div class="fragment">
       <p class="tm-h"><span>3</span>Vyzkoušíš</p>
@@ -401,8 +402,8 @@
       <div class="tm-res b"><span>Banán</span><i style="--w:80%"></i><em data-n="80">80 %</em></div></div>
     </div>
   </div>
-  <p class="fragment" style="font-size:.74em; margin-top:24px">Jablka byla vždycky na bílém stole, banány na dřevěném. <b class="hl">Model se naučil stůl, ne ovoce.</b></p>
-  <aside class="notes">Ukažte živě na teachablemachine.withgoogle.com › Get Started › Image Project. Bez účtu, běží v prohlížeči, fotky z webkamery neopouští počítač, dokud model neuložíte. Asi 3 minuty. Klik po kliku: 1) dvě skupiny, třeba propiska vždy na bílém papíře a guma vždy na tmavém sešitu; do každé skupiny podržte tlačítko webkamery pár sekund; 2) Train Model, trvá chvilku; 3) v Preview ukažte propisku na papíře (trefí), pak propisku na sešitu (často řekne guma). Model si všiml hlavně pozadí, protože to skupiny odlišovalo nejvíc. Pointa: AI nic „neví“, jen najde vzor v příkladech. Když jsou příklady jednostranné, je jednostranný i výsledek. To je zkreslení (bias), ke kterému se vrátíme u chatbotu. Do Teachable Machine se vrací úkol A v samostatné práci.</aside>
+  <p class="fragment" style="font-size:.74em; margin-top:24px">Jablka byla vždycky na bílém stole, banány na dřevěném. <b class="hl">Model si všiml stolu, ne ovoce.</b></p>
+  <aside class="notes">Ukažte živě na teachablemachine.withgoogle.com › Get Started › Image Project. Bez účtu, běží v prohlížeči, fotky z webkamery neopouští počítač, dokud projekt neuložíte na Google Disk. Asi 3 minuty. Klik po kliku: 1) dvě skupiny, třeba propiska vždy na bílém papíře a guma vždy na tmavém sešitu; do každé skupiny nahrajte pár sekund z webkamery (držte tlačítko nahrávání); 2) Train Model, trvá chvilku; 3) v Preview ukažte propisku na papíře (trefí), pak propisku na sešitu (často řekne guma). Model si všiml hlavně pozadí, protože to skupiny odlišovalo nejvíc. Pointa: AI nic „neví“, jen najde vzor v příkladech. Když jsou příklady jednostranné, je jednostranný i výsledek. To je zkreslení (bias), ke kterému se vrátíme u chatbota. Do Teachable Machine se vrací úkol A v samostatné práci.</aside>
 </section>
 <section>
   <h2>Natrénuj si vlastní AI</h2>
@@ -416,10 +417,10 @@
       </ul>
     </div>
     <div class="fragment">
-      <p class="small muted" style="font-weight:700; margin:0 0 18px">Aby se naučil to správné:</p>
+      <p class="small muted" style="font-weight:700; margin:0 0 18px">Aby se model naučil to správné:</p>
       <ol class="steps">
-        <li>Do každé skupiny aspoň 30 příkladů.</li>
-        <li>Měň pozadí, světlo i úhel.</li>
+        <li>Do každé skupiny dej aspoň 30 příkladů.</li>
+        <li>Měň pozadí, světlo i&nbsp;úhel.</li>
         <li>Přidej skupinu „nic“ pro prázdný záběr.</li>
         <li>Pak ho zkus schválně oklamat.</li>
       </ol>
@@ -434,21 +435,21 @@
       <p class="sentence">Na Vánoce si dáme <span class="blank"><span class="q">?</span><span class="fill fragment" data-fragment-index="2">kapra</span></span></p>
       <div class="fragment" data-fragment-index="1">
         <div class="colchart">
-          <div><em>54 %</em><i style="--h:1"></i></div>
-          <div><em>21 %</em><i style="--h:.39"></i></div>
-          <div><em>9 %</em><i style="--h:.17"></i></div>
+          <div><em>48 %</em><i style="--h:1"></i></div>
+          <div><em>30 %</em><i style="--h:.63"></i></div>
+          <div><em>12 %</em><i style="--h:.25"></i></div>
           <div><em>0,1 %</em><i style="--h:.025"></i></div>
         </div>
-        <div class="collabels"><span>kapra</span><span>cukroví</span><span>dárky</span><span>řízek</span></div>
+        <div class="collabels"><span>kapra</span><span>řízek</span><span>cukroví</span><span>pizzu</span></div>
       </div>
     </div>
     <div style="font-size:.82em">
-      <p class="fragment" data-fragment-index="3">Chatbot se učil z obrovského množství textů z internetu a knih. Zjistil z nich, <b>která slova k sobě patří</b>.</p>
-      <p class="fragment" data-fragment-index="4">Odpověď pak skládá kousek po kousku, podobně jako když ti mobil napovídá další slovo, jen s mnohem větším přehledem.</p>
-      <p class="fragment" data-fragment-index="5"><b>Bias (zkreslení):</b> z textů a obrázků převzal i předsudky lidí, kteří je vytvořili. Řekni si o obrázek osoby, která opravuje auta, a často dostaneš muže.</p>
+      <p class="fragment" data-fragment-index="3">Chatbot se učil z&nbsp;obrovského množství textů z&nbsp;internetu a&nbsp;knih. Zjistil z&nbsp;nich, <b>která slova k&nbsp;sobě patří</b>.</p>
+      <p class="fragment" data-fragment-index="4">Odpověď pak skládá kousek po kousku, podobně jako když ti mobil napovídá další slovo, jen s&nbsp;mnohem větším přehledem.</p>
+      <p class="fragment" data-fragment-index="5"><b>Zkreslení (bias):</b> z&nbsp;textů a&nbsp;obrázků převzal i&nbsp;předsudky lidí, kteří je vytvořili. Řekni si o&nbsp;obrázek osoby, která opravuje auta, a&nbsp;často na něm bude muž.</p>
     </div>
   </div>
-  <aside class="notes">Asi 2 minuty. Nejdřív nechte třídu doplnit větu nahlas. Klik: sloupce, jak pravděpodobné je které slovo (čísla jsou ilustrační). Další klik: nejpravděpodobnější slovo doletí do mezery. Sloupec 0,1 % pro „řízek“ ukazuje, že model zvažuje i další slova, každé má nějakou šanci. Přesně tohle dělá chatbot, jen s miliardami textů. Další kliky: vysvětlení a bias. Pro zvídavé: ve skutečnosti model plánuje i dopředu, takže „jen hádá další slovo“ je zjednodušení. Pointa: chatbot vždycky něco odpoví. Když mu chybí informace, doplní je tím, co je nejpravděpodobnější, a to vede k dalšímu slajdu. Bias můžete ukázat živě: „Nakresli osobu, která opravuje auta.“ a „Nakresli osobu, která se stará o miminko.“ Kdo je muž a kdo žena? Nové generátory postavy záměrně střídají, takže to nemusí vyjít; den předem si to zkuste. (Záměrně „osoba“: u slov jako lékař nebo učitelka rozhoduje o pohlaví už čeština, ne model.) Zkreslení není zlý úmysl, chatbot jen zrcadlí data, ze kterých se učil, stejně jako Teachable Machine.</aside>
+  <aside class="notes">Asi 2 minuty. Nejdřív nechte třídu doplnit větu nahlas. Klik: sloupce, jak pravděpodobné je které slovo (čísla jsou ilustrační). Další klik: nejpravděpodobnější slovo doletí do mezery. Sloupec 0,1 % pro „pizzu“ ukazuje, že model zvažuje i další slova, každé má nějakou šanci. Chatbot přitom nebere vždycky to nejpravděpodobnější slovo, trochu losuje. Proto na stejnou otázku odpoví pokaždé trochu jinak. Přesně tohle dělá chatbot, jen s miliardami textů. Další kliky: vysvětlení a bias. Pro zvídavé: ve skutečnosti model plánuje i dopředu, takže „jen hádá další slovo“ je zjednodušení. Pointa: chatbot vždycky něco odpoví. Když mu chybí informace, doplní je tím, co je nejpravděpodobnější, a to vede k dalšímu slajdu. Bias můžete ukázat živě: „Nakresli osobu, která opravuje auta.“ a „Nakresli osobu, která se stará o miminko.“ Kdo je muž a kdo žena? Nové generátory postavy záměrně střídají, takže to nemusí vyjít; den předem si to zkuste. (Záměrně „osoba“: u slov jako lékař nebo učitelka rozhoduje o pohlaví už čeština, ne model.) Zkreslení není zlý úmysl, chatbot jen zrcadlí data, ze kterých se učil, stejně jako Teachable Machine.</aside>
 </section>
 <section>
   <h2>Co neví, si domyslí</h2>
@@ -456,16 +457,16 @@
     <div>
       <div class="chat">
         <div class="head"><i class="ic" data-lucide="bot"></i>Chatbot</div>
-        <div class="msg me">Udělej mi plán, jak se do pátku naučit na test z dějepisu.</div>
-        <div class="msg ai stream">Tady je tvůj plán:<br>Po: pravěk a starověk<br>Út: Karel IV.<br>St: 1. světová válka<br>Čt: opakování</div>
+        <div class="msg me">Udělej mi plán, jak se do pátku naučit na test z&nbsp;dějepisu.</div>
+        <div class="msg ai stream">Tady je tvůj plán:<br>Po: pravěk a&nbsp;starověk<br>Út: Karel IV.<br>St: 1. světová válka<br>Čt: opakování</div>
       </div>
       <div class="warn fragment" style="margin-top:20px"><i class="ic" data-lucide="circle-alert"></i><span>Neví, co probíráte. Plán vypadá hotově, ale může být úplně na jinou látku.</span></div>
     </div>
     <div style="font-size:.78em">
-      <p class="fragment">Když chatbot nemá dost informací, <b>nedoptá se a domyslí si je.</b> Výsledek pak podá tak, jako by to věděl jistě.</p>
+      <p class="fragment">Když chatbot nemá dost informací, <b>často se nedoptá a&nbsp;domyslí si je.</b> Výsledek pak podá tak, jako by to věděl jistě.</p>
       <ul class="ilist" style="margin-top:22px">
-        <li class="fragment"><span class="badge mint"><i class="ic" data-lucide="user"></i></span><span><b>Napiš mu, co probíráte</b>Téma, kdy je test a co už umíš.</span></li>
-        <li class="fragment"><span class="badge mint"><i class="ic" data-lucide="search"></i></span><span><b>Fakta, na kterých záleží, si ověř</b>I dnešní chatboty se pořád pletou.</span></li>
+        <li class="fragment"><span class="badge mint"><i class="ic" data-lucide="user"></i></span><span><b>Napiš mu, co probíráte</b>Téma, kdy je test a&nbsp;co už umíš.</span></li>
+        <li class="fragment"><span class="badge mint"><i class="ic" data-lucide="search"></i></span><span><b>Fakta, na kterých záleží, si ověř</b>I&nbsp;dnešní chatboti se pořád pletou.</span></li>
       </ul>
     </div>
   </div>
@@ -475,12 +476,12 @@
   <h2>Kde je to nejlevnější?</h2>
   <div class="cols l">
     <div>
-      <div class="prompt"><span class="tag">Zkopíruj a vlož</span><button class="copy">Kopírovat</button><span class="ptext">Chci si koupit <mark>sluchátka JBL Tune 520BT</mark>.
+      <div class="prompt"><span class="tag">Zkopíruj a&nbsp;vlož</span><button class="copy">Kopírovat</button><span class="ptext">Chci si koupit <mark>sluchátka JBL Tune 520BT</mark>.
 Najdi, kde jsou teď v českých e-shopech nejlevnější, a zjisti, jestli na ně neběží sleva.
 Napiš 3 obchody s cenou a odkazem.</span></div>
-      <div class="warn fragment" data-fragment-index="2" style="margin-top:20px"><i class="ic" data-lucide="search"></i><span>Ceny se mění každý den. Vždycky otevři odkaz a zkontroluj to přímo v e-shopu.</span></div>
+      <div class="warn fragment" data-fragment-index="2" style="margin-top:20px"><i class="ic" data-lucide="search"></i><span>Když si AI vymyslí cenu, obchod nebo odkaz, říká se tomu <b>halucinace</b>. Vždycky otevři odkaz a&nbsp;zkontroluj to přímo v&nbsp;e-shopu.</span></div>
     </div>
-    <div class="fragment" data-fragment-index="1"><img class="shot" src="img/gemini.png" alt="Gemini"><p class="cap">Funguje v Gemini i ChatGPT</p></div>
+    <div class="fragment" data-fragment-index="1"><img class="shot" src="img/gemini.png" alt="Gemini"><p class="cap">Funguje v&nbsp;Gemini i&nbsp;ChatGPT</p></div>
   </div>
   <aside class="notes">Živé demo, asi 2 minuty. Spusťte prompt v Gemini nebo ChatGPT s hledáním na webu; zvýrazněnou věc nechte vybrat třídu. Otevřete jeden odkaz a porovnejte cenu. Když něco nesedí (cena, dostupnost, produkt neexistuje), je to ta nejlepší pointa: AI umí hodně, ale ověřujeme. Vymyšleným faktům (produkt, odkaz, citace, kniha, která neexistuje) se říká halucinace. U současných modelů s hledáním na webu jsou vzácnější než dřív, ale nezmizely. Vyzkoušejte si prompt den předem.</aside>
 </section>
@@ -490,23 +491,23 @@ Napiš 3 obchody s cenou a odkazem.</span></div>
 <section>
 <section class="part" data-background-color="#8a5cf6">
   <div class="num">3</div>
-  <h1>Tvořím zodpovědně</h1>
+  <h1>Jak AI dobře používat</h1>
 </section>
 <section>
   <h2>Jak napsat dobrý prompt <span class="muted" style="font-size:.5em">(zadání pro AI)</span></h2>
   <div class="cols" style="grid-template-columns: .8fr 1.6fr; align-items:start">
     <div>
-      <p class="small muted" style="font-weight:700; margin:0 0 8px">Takhle dostaneš obecný výklad:</p>
+      <p class="small muted" style="font-weight:700; margin:0 0 8px">Takhle dostaneš běžný výklad:</p>
       <div class="big-bubble" style="display:inline-block">Vysvětli Pythagorovu větu.</div>
     </div>
     <div class="fragment" data-fragment-index="1">
       <p class="small muted" style="font-weight:700; margin:0 0 8px">Takhle dostaneš výklad přímo pro sebe:</p>
-      <div class="big-bubble"><span class="k1 fragment" data-fragment-index="2">Jsem v 8. třídě</span> <span class="k2 fragment" data-fragment-index="3">a zítra píšu test z Pythagorovy věty.</span> <span class="k3 fragment" data-fragment-index="4">Nechápu, kdy ji mám použít.</span> <span class="k4 fragment" data-fragment-index="5">Vysvětli mi to na příkladu se žebříkem opřeným o zeď a pak mi dej 3 příklady na procvičení. Výsledky mi řekni, až je spočítám.</span></div>
+      <div class="big-bubble"><span class="k1 fragment" data-fragment-index="2">Jsem v&nbsp;8. třídě</span> <span class="k2 fragment" data-fragment-index="3">a&nbsp;zítra píšu test z&nbsp;Pythagorovy věty.</span> <span class="k3 fragment" data-fragment-index="4">Nechápu, kdy ji mám použít.</span> <span class="k4 fragment" data-fragment-index="5">Vysvětli mi to na příkladu se žebříkem opřeným o&nbsp;zeď a&nbsp;pak mi dej 3 příklady na procvičení. Výsledky mi řekni, až je spočítám.</span></div>
     </div>
   </div>
   <div class="legend">
     <div class="k1 fragment" data-fragment-index="2">Kdo jsi<small>třída, co už umíš</small></div>
-    <div class="k2 fragment" data-fragment-index="3">K čemu to je<small>test, referát, zvědavost</small></div>
+    <div class="k2 fragment" data-fragment-index="3">K&nbsp;čemu to je<small>test, referát, zvědavost</small></div>
     <div class="k3 fragment" data-fragment-index="4">Co přesně chceš<small>čemu nerozumíš</small></div>
     <div class="k4 fragment" data-fragment-index="5">Jak to má vypadat<small>příklad, délka, kvíz</small></div>
   </div>
@@ -515,9 +516,9 @@ Napiš 3 obchody s cenou a odkazem.</span></div>
 <section>
   <h2>Tři triky navíc</h2>
   <div class="grid3">
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="circle-help"></i></span><h3>Ať se doptá</h3><p>„Když z mého zadání není jasné, co chci, nejdřív se mě doptej.“</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="circle-help"></i></span><h3>Ať se doptá</h3><p>„Když z&nbsp;mého zadání není jasné, co chci, nejdřív se mě doptej.“</p></div>
     <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="refresh-cw"></i></span><h3>Ptej se dál</h3><p>Pokračuj třeba: „Můžeš to zkrátit?“ „Vysvětli to jednodušeji.“ „Dej mi jiný příklad.“</p></div>
-    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="camera"></i></span><h3>Ukaž mu podklady</h3><p>Vyfoť stránku z učebnice nebo sešitu a napiš: „Vycházej jen z téhle fotky.“</p></div>
+    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="camera"></i></span><h3>Ukaž mu učebnici</h3><p>Vyfoť stránku z&nbsp;učebnice nebo sešitu a&nbsp;napiš: „Vycházej jen z&nbsp;téhle fotky.“</p></div>
   </div>
   <aside class="notes">Karty se objevují postupně. První trik: chatbot se doptá jen tehdy, když mu něco chybí, takže žák nemusí umět napsat dokonalé zadání. Třetí trik: když chatbot pracuje s vaší učebnicí, vymýšlí si mnohem méně a odpovídá podle toho, co budete mít v testu. Na tom stojí Gemini Notebook o dva slajdy dál.</aside>
 </section>
@@ -526,43 +527,43 @@ Napiš 3 obchody s cenou a odkazem.</span></div>
   <div class="cols">
     <div>
       <ol class="steps" style="font-size:.9em">
-        <li class="fragment" data-fragment-index="1">V Gemini otevři Gemy a dej Nový Gem</li>
-        <li class="fragment" data-fragment-index="2">Vlož pravidla, která vidíš vpravo</li>
-        <li class="fragment" data-fragment-index="3">Pojmenuj ho třeba „Zeměpisný parťák“</li>
+        <li class="fragment" data-fragment-index="1">V&nbsp;Gemini otevři Gemy a&nbsp;klikni na Nový Gem.</li>
+        <li class="fragment" data-fragment-index="2">Vlož pravidla, která vidíš vpravo.</li>
+        <li class="fragment" data-fragment-index="3">Pojmenuj ho třeba „Zeměpisný parťák“.</li>
       </ol>
-      <p class="small muted fragment" data-fragment-index="4">V ChatGPT najdeš totéž pod názvem Projekty. Bez zakládání to jde i v běžném chatu: v ChatGPT zapni Studijní režim, v Gemini Řízené učení.</p>
+      <p class="small muted fragment" data-fragment-index="4">V&nbsp;ChatGPT najdeš totéž pod názvem Projekty. Bez zakládání to jde i&nbsp;v&nbsp;běžném chatu: v&nbsp;ChatGPT zapni Studijní režim, v&nbsp;Gemini Učení s&nbsp;vedením.</p>
     </div>
     <div class="prompt fragment typing" data-fragment-index="2"><span class="tag">Pravidla pro parťáka</span><button class="copy">Kopírovat</button><span class="ptext">Jsi můj parťák na <mark>zeměpis</mark> v <mark>8.</mark> třídě.
 Neříkej mi hned správnou odpověď, naveď mě otázkami.
 Když se spletu, vysvětli mi proč.
 Piš krátce a srozumitelně.
-Na konci mě vyzkoušej ze 3 otázek.</span></div>
+Na konci mě vyzkoušej 3 otázkami.</span></div>
   </div>
-  <aside class="notes">Živé demo, asi 2 minuty. Kliky: 1) otevřít Gemy, 2) pravidla se vpravo postupně napíšou, 3) pojmenování, 4) varianta pro ChatGPT. Gem (v ChatGPT projekt) je chat, který si pamatuje svoje pravidla. Založte ho před třídou a položte mu otázku: místo výsledku se zeptá. Ověřte předem, že školní účty žáků Gemy mají zapnuté; pokud ne, ať pravidla vloží jako první zprávu do normálního chatu. Žáci si parťáka můžou založit v samostatné práci (úkol D).</aside>
+  <aside class="notes">Živé demo, asi 2 minuty. Kliky: 1) otevřít Gemy, 2) pravidla se vpravo postupně napíšou, 3) pojmenování, 4) varianta pro ChatGPT. Gem (v ChatGPT projekt) je chat, který si pamatuje svoje pravidla. Založte ho před třídou a položte mu otázku: místo výsledku se zeptá. Gem se zakládá na webu gemini.google.com (v mobilu přes prohlížeč). Ověřte předem, že školní účty žáků Gemy mají zapnuté; pokud ne, ať pravidla vloží jako první zprávu do normálního chatu. Žáci si parťáka můžou založit v samostatné práci (úkol D).</aside>
 </section>
 <section>
   <h2>Gemini Notebook <span class="muted" style="font-size:.5em">(dříve NotebookLM)</span></h2>
   <div class="nb">
-    <div class="nb-src"><i class="ic" data-lucide="book-open"></i><b>Tvoje učebnice</b>Kapitola v PDF, fotka stránky nebo video z YouTube</div>
+    <div class="nb-src"><i class="ic" data-lucide="book-open"></i><b>Tvoje učebnice</b>Kapitola v&nbsp;PDF, fotka stránky nebo video z&nbsp;YouTube</div>
     <i class="ic nb-arrow" data-lucide="arrow-right"></i>
     <div class="nb-out">
-      <div class="fragment" style="background:var(--lilac)"><i class="ic" style="color:var(--violet)" data-lucide="headphones"></i><b>Audio přehled</b><small>podcast o tvém učivu</small></div>
-      <div class="fragment" style="background:var(--lemon)"><i class="ic" style="color:var(--amber)" data-lucide="list-checks"></i><b>Kvíz</b><small>vyzkouší tě z kapitoly</small></div>
+      <div class="fragment" style="background:var(--lilac)"><i class="ic" style="color:var(--violet)" data-lucide="headphones"></i><b>Audio přehled</b><small>podcast o&nbsp;tvém učivu</small></div>
+      <div class="fragment" style="background:var(--lemon)"><i class="ic" style="color:var(--amber)" data-lucide="list-checks"></i><b>Kvíz</b><small>vyzkouší tě z&nbsp;kapitoly</small></div>
       <div class="fragment" style="background:var(--leaf)"><i class="ic" style="color:var(--green)" data-lucide="network"></i><b>Myšlenková mapa</b><small>celé téma na jednom obrázku</small></div>
       <div class="fragment" style="background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="layers"></i><b>Kartičky</b><small>pojmy na opakování</small></div>
     </div>
   </div>
-  <p class="fragment" style="font-size:.74em; margin-top:34px">Odpovídá jen z toho, co nahraješ, <b>a ukáže, kde to v textu je.</b></p>
-  <aside class="notes">Nejsilnější „wow“ ukázka, asi 3 minuty. Adresa notebook.google.com (staré odkazy na NotebookLM přesměrují). Předem nahrajte jednu kapitolu (třeba koloběh vody) a vygenerujte audio přehled ještě před hodinou, generování trvá několik minut. Na hodině pusťte 30 sekund audia, ukažte kvíz a položte otázku k textu: u odpovědi jsou čísla, která ukážou přesné místo ve zdroji. To je trik „Ukaž mu podklady“ v praxi. Ověřte, že ho školní účty žáků mají zapnutý.</aside>
+  <p class="fragment" style="font-size:.74em; margin-top:34px">Odpovídá jen z&nbsp;toho, co nahraješ, <b>a&nbsp;ukáže, kde to v&nbsp;textu je.</b></p>
+  <aside class="notes">Nejsilnější „wow“ ukázka, asi 3 minuty. Adresa notebook.google.com (staré odkazy na NotebookLM přesměrují). Předem nahrajte jednu kapitolu (třeba koloběh vody) a vygenerujte audio přehled ještě před hodinou, generování trvá několik minut. Na hodině pusťte 30 sekund audia, ukažte kvíz a položte otázku k textu: u odpovědi jsou čísla, která ukážou přesné místo ve zdroji. To je trik „Ukaž mu učebnici“ v praxi. Ověřte, že školní účty žáků mají Gemini Notebook zapnutý.</aside>
 </section>
 <section>
-  <h2>Ptej se svých podkladů</h2>
+  <h2>Ptej se své učebnice</h2>
   <div class="cols" style="align-items:start">
     <div>
       <div class="chat">
-        <div class="head"><i></i>Gemini Notebook</div>
-        <div class="msg me">Proč se v létě voda vypařuje rychleji?</div>
-        <div class="msg ai stream">Teplo dodává vodě energii, takže se víc molekul dostane do vzduchu <span class="cite">1</span>. Proto louže v létě zmizí dřív než v zimě <span class="cite">2</span>.</div>
+        <div class="head"><i class="ic" data-lucide="book-open"></i>Gemini Notebook</div>
+        <div class="msg me">Proč se v&nbsp;létě voda vypařuje rychleji?</div>
+        <div class="msg ai stream">Čím je voda teplejší, tím rychleji se vypařuje <span class="cite">1</span>. Proto louže v&nbsp;létě zmizí dřív než v&nbsp;zimě <span class="cite">2</span>.</div>
       </div>
       <div class="card fragment" style="margin-top:16px"><p><span class="cite">1</span> <span class="muted">Učebnice, str. 42:</span> „<span class="hl">Čím je voda teplejší, tím rychleji se vypařuje.</span>“</p></div>
     </div>
@@ -570,12 +571,12 @@ Na konci mě vyzkoušej ze 3 otázek.</span></div>
       <ol class="steps">
         <li>Na notebook.google.com založ nový notebook.</li>
         <li>Přidej zdroje: PDF, fotku, odkaz nebo YouTube.</li>
-        <li>Ptej se v chatu. Číslo u věty ukáže zdroj.</li>
+        <li>Ptej se v&nbsp;chatu. Číslo u&nbsp;věty ukáže zdroj.</li>
         <li>Nech si vyrobit audio, kvíz nebo mapu.</li>
       </ol>
     </div>
   </div>
-  <aside class="notes">Druhá část ukázky, asi 2 minuty. V připraveném notebooku položte otázku ke kapitole a klikněte na číslo u odpovědi: otevře se přesné místo ve zdroji. To je rozdíl proti obyčejnému chatbotu, který odpovídá z celého internetu a zdroj neukáže. Když se zeptáte na něco, co v podkladech není, Notebook to řekne, místo aby si vymýšlel. Vpravo jsou kroky, ať si to žáci zkusí v samostatné práci.</aside>
+  <aside class="notes">Druhá část ukázky, asi 2 minuty. V připraveném notebooku položte otázku ke kapitole a klikněte na číslo u odpovědi: otevře se přesné místo ve zdroji. To je rozdíl proti obyčejnému chatbotu, který odpovídá z celého internetu a zdroj neukáže. Když se zeptáte na něco, co v podkladech není, Notebook to většinou řekne, místo aby si vymýšlel. Vpravo jsou kroky, ať si to žáci zkusí v samostatné práci.</aside>
 </section>
 <section>
   <h2>Vyrob si kvíz za minutu</h2>
@@ -583,17 +584,17 @@ Na konci mě vyzkoušej ze 3 otázek.</span></div>
     <div>
     <div class="prompt"><span class="tag">Zkopíruj do Gemini</span><button class="copy">Kopírovat</button><span class="ptext">Vytvoř v Canvasu kvíz na <mark>chemické značky prvků</mark> pro spolužáky z 8. třídy.
 10 otázek se 4 možnostmi.
-Po kliknutí ukaž, jestli je to správně, a krátce vysvětli proč.
+Po kliknutí na odpověď ukaž, jestli je správná, a krátce vysvětli proč.
 Na konci ukaž skóre a tlačítko Hrát znovu.
 Ať to vypadá jako hra a funguje to na mobilu.</span></div>
-    <p class="small" style="margin-top:18px">V Gemini dej <b>Nástroje › Canvas</b>. <span class="muted">Jde to i v ChatGPT.</span></p>
+    <p class="small" style="margin-top:18px">V&nbsp;Gemini zvol <b>Nástroje › Canvas</b>. <span class="muted">Jde to i&nbsp;v&nbsp;ChatGPT.</span></p>
     </div>
     <div class="quiz fragment">
-      <div style="display:flex; justify-content:space-between; font-weight:700"><span>Otázka 3 z 10</span><span>Skóre: 2</span></div>
+      <div style="display:flex; justify-content:space-between; font-weight:700"><span>Otázka 3 z&nbsp;10</span><span>Skóre: 2</span></div>
       <div class="bar2"><i></i></div>
       <div class="q">Jakou značku má železo?</div>
       <div class="ans"><div>Zn</div><div class="ok">Fe</div><div>Ir</div><div>Že</div></div>
-      <div class="fb">Správně! Fe je z latinského <i>ferrum</i>.</div>
+      <div class="fb">Správně! Fe je z&nbsp;latinského <i>ferrum</i>.</div>
     </div>
   </div>
   <aside class="notes">Živé demo, asi 2 minuty. Chatbot napíše malou aplikaci a hned ji spustí. Úpravy další zprávou, třeba „Přidej časomíru 20 sekund na otázku.“ Hotový kvíz jde sdílet odkazem. V samostatné práci je to úkol C.</aside>
@@ -601,12 +602,12 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
   <h2>Co do AI nepatří</h2>
   <div class="grid4">
-    <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="lock"></i></span><h3>Hesla a PINy</h3><p class="muted">Nikdy a nikam.</p></div>
-    <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="house"></i></span><h3>Adresa a telefon</h3><p class="muted">Tvoje ani cizí.</p></div>
+    <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="lock"></i></span><h3>Hesla a&nbsp;PINy</h3><p class="muted">Do žádné AI, nikdy.</p></div>
+    <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="house"></i></span><h3>Adresa a&nbsp;telefon</h3><p class="muted">Tvoje ani cizí.</p></div>
     <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="users"></i></span><h3>Fotky kamarádů</h3><p class="muted">Bez jejich souhlasu ne.</p></div>
     <div class="card nogo fragment"><span class="badge coral"><i class="ic" data-lucide="messages-square"></i></span><h3>Cizí tajemství</h3><p class="muted">Co ti někdo svěřil.</p></div>
   </div>
-  <p style="margin-top:36px; font-size:.78em" class="center fragment">Co jednou odešleš, už často <span class="hl">nevrátíš</span>.</p>
+  <p style="margin-top:36px; font-size:.78em" class="center fragment">Co jednou odešleš, často už <span class="hl">nevrátíš</span>.</p>
   <aside class="notes">Minuta, krátce a jasně. Fotky kamarádů jsou častá věc: „udělej z mojí kamarádky ufona“ je legrace jen do chvíle, kdy to kamarádka nechce. Navazuje na to část o deepfacích.</aside>
 </section>
 <section>
@@ -614,16 +615,16 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   <div class="cols">
     <div class="chat">
       <div class="head"><i class="ic" data-lucide="bot"></i>Chatbot</div>
-      <div class="msg me">Co si o mně pamatuješ?</div>
-      <div class="msg ai stream">Vím, že chodíš do 8. třídy, hraješ florbal, baví tě zeměpis a v pátek píšeš test z chemie.</div>
+      <div class="msg me">Co si o&nbsp;mně pamatuješ?</div>
+      <div class="msg ai stream">Vím, že chodíš do 8. třídy, hraješ florbal, baví tě zeměpis a&nbsp;v&nbsp;pátek píšeš test z&nbsp;chemie.</div>
     </div>
     <ul class="ilist" style="font-size:.95em">
-      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="brain"></i></span><span><b>Má paměť</b>Ukládá si, co mu o sobě napíšeš.</span></li>
-      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="eye"></i></span><span><b>Můžeš ji zkontrolovat</b>V Nastavení ji projdeš a smažeš.</span></li>
-      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="eye-off"></i></span><span><b>Dočasný chat</b>Ten si nepamatuje nic.</span></li>
+      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="brain"></i></span><span><b>Pamatuje si</b>Ukládá si, co mu o&nbsp;sobě napíšeš.</span></li>
+      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="eye"></i></span><span><b>Můžeš ji zkontrolovat</b>V&nbsp;Nastavení ji projdeš a&nbsp;smažeš, co nechceš.</span></li>
+      <li class="fragment"><span class="badge violet"><i class="ic" data-lucide="eye-off"></i></span><span><b>Dočasný chat</b>Nezůstane v&nbsp;historii ani v&nbsp;paměti. Firma ho ale ještě pár dní uchovává.</span></li>
     </ul>
   </div>
-  <aside class="notes">Minuta. Paměť pomáhá: nemusíte pořád opakovat, do jaké třídy chodíte. Ale je dobré vědět, co o vás chatbot ví. Kde ji najít: ChatGPT: Nastavení › Personalizace; Gemini: Nastavení › Osobní kontext. Ukažte to živě na svém účtu. Doporučte vypnout přepínač „zlepšovat model pro všechny“, pokud ho účet má.</aside>
+  <aside class="notes">Minuta. Paměť pomáhá: nemusíte pořád opakovat, do jaké třídy chodíte. Ale je dobré vědět, co o vás chatbot ví. Kde ji najít: ChatGPT: Nastavení › Personalizace; Gemini: Nastavení › Osobní kontext. Ukažte to živě na ukázkovém účtu, ne na osobním: na projektoru by se ukázala paměť o vás. Dočasný chat firma ještě uchovává, ChatGPT až 30 dní, Gemini 72 hodin. Doporučte vypnout přepínač „zlepšovat model pro všechny“, pokud ho účet má.</aside>
 </section>
 </section>
 
@@ -631,17 +632,17 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
 <section class="part" data-background-color="#0e8f6f">
   <div class="num">4</div>
-  <h1>Deepfakes v praxi</h1>
+  <h1>Deepfaky v&nbsp;praxi</h1>
 </section>
 <section data-auto-animate data-auto-animate-duration="0.9" data-auto-animate-easing="ease-in-out">
-  <h2>Pravá, nebo z AI?</h2>
+  <h2>Pravá, nebo z&nbsp;AI?</h2>
   <div class="cols">
     <div>
-      <p style="font-size:.76em"><b>Deepfake</b> je fotka, video nebo nahrávka hlasu, kterou vyrobila AI tak, aby působila jako skutečná. Dnes to zvládne kdokoli za minutu.</p>
+      <p style="font-size:.76em"><b>Deepfake</b> je fotka, video nebo nahrávka hlasu, kterou vyrobila nebo upravila AI tak, aby působila jako skutečná. Dnes to zvládne kdokoli za minutu.</p>
       <ol class="steps">
-        <li class="fragment">Ukážeme dvě fotky</li>
+        <li class="fragment">Ukážeme dvě fotky.</li>
         <li class="fragment">Zvedni ruku: která je skutečná?</li>
-        <li class="fragment">Řekni, podle čeho to poznáváš</li>
+        <li class="fragment">Řekni, podle čeho to poznáváš.</li>
       </ol>
     </div>
     <div class="grid2">
@@ -649,7 +650,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       <div class="card center" data-id="foto-b" style="padding:10px 10px 16px"><img src="img/foto-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka B</h3></div>
     </div>
   </div>
-  <aside class="notes">Asi 4 minuty, tři připravená kola: upravená fotka člověka v autě, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech Gemini upravil skutečný obrázek, nic nevymýšlel od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
+  <aside class="notes">Asi 4 minuty, tři připravená kola: upravená fotka člověka v autě, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech Gemini upravil skutečný obrázek, nic nevymýšlel od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu: jen vlastního, nebo hotovou ukázku z důvěryhodného zdroje, nikdy hlas žáka nebo učitele bez souhlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
 </section>
 <section data-auto-animate data-auto-animate-duration="0.9" data-auto-animate-easing="ease-in-out">
   <div class="duo">
@@ -675,12 +676,12 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
   <h2>Stopy manipulace</h2>
   <div class="grid3">
-    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="image"></i></span><h3>Fotka</h3><p>Ruce a prsty, nápisy v pozadí, stíny a odlesky, až moc hladká kůže, rozteklé pozadí.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="video"></i></span><h3>Video</h3><p>Rty nesedí na zvuk, divné mrkání, okraje obličeje a vlasů se vlní.</p></div>
-    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="audio-lines"></i></span><h3>Hlas</h3><p>Monotónní, bez nádechů, divné pauzy. Nepřirozená intonace a místy kovový nebo šumivý zvuk.</p></div>
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="image"></i></span><h3>Fotka</h3><p>Ruce a&nbsp;prsty, nápisy v&nbsp;pozadí, stíny a&nbsp;odlesky, až moc hladká kůže, rozteklé pozadí.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="video"></i></span><h3>Video</h3><p>Rty nesedí na zvuk, divné mrkání, okraje obličeje a&nbsp;vlasů se vlní.</p></div>
+    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="audio-lines"></i></span><h3>Hlas</h3><p>Monotónní, bez nádechů, divné pauzy. Nepřirozená intonace a&nbsp;místy kovový zvuk nebo šum.</p></div>
   </div>
-  <div class="warn fragment" style="margin-top:26px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="stamp"></i><span>Nové generátory už tyhle chyby skoro nedělají. Pomáhá <b>vodoznak (watermark)</b>: Google dává do svých AI obrázků neviditelný SynthID a Gemini ho umí najít. Když vodoznak chybí, ještě to neznamená, že je to pravé.</span></div>
-  <aside class="notes">Asi 3 minuty. Porovnejte se stopami, které třída našla při hádání. Klik: vodoznak. Ukažte živě: v aplikaci Gemini nahrajte obrázek a zeptejte se, jestli ho vytvořila AI od Googlu; pozná to jen u obrázků z Googlu. Jiné firmy používají označení Content Credentials (C2PA), sociální sítě ho ale při nahrání často smažou.</aside>
+  <div class="warn fragment" style="margin-top:26px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="stamp"></i><span>Nové generátory už tyhle chyby skoro nedělají. Pomáhá <b>vodoznak</b>: Google dává do obrázků ze své AI neviditelný SynthID a&nbsp;Gemini ho umí najít. Když vodoznak chybí, ještě to neznamená, že je to pravé.</span></div>
+  <aside class="notes">Asi 3 minuty. Porovnejte karty se stopami, které třída našla při hádání. Klik: vodoznak. Ukažte živě: v aplikaci Gemini nahrajte obrázek a zeptejte se, jestli ho vytvořila AI od Googlu; pozná to jen u obrázků, videí a zvuku z nástrojů Googlu. Jiné firmy používají označení Content Credentials (C2PA), sociální sítě ho ale při nahrání často smažou.</aside>
 </section>
 </section>
 
@@ -691,22 +692,22 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   <h1>Jak ověřovat</h1>
 </section>
 <section>
-  <h2>5 kroků, než tomu uvěříš</h2>
+  <h2>5 kroků, než něčemu uvěříš</h2>
   <div class="cols l">
     <ol class="steps" style="font-size:1em">
       <li class="fragment"><span>Zastav se<br><span class="muted" style="font-weight:500; font-size:.78em">Cítím vztek nebo strach? Chci to hned poslat dál?</span></span></li>
       <li class="fragment"><span>Kdo to zveřejnil?<br><span class="muted" style="font-weight:500; font-size:.78em">Známý zdroj, nebo účet bez historie?</span></span></li>
-      <li class="fragment"><span>Kdy a kde se to stalo?<br><span class="muted" style="font-weight:500; font-size:.78em">Sedí datum, místo, počasí, kontext?</span></span></li>
-      <li class="fragment"><span>Píše o tom ještě někdo?<br><span class="muted" style="font-weight:500; font-size:.78em">Ověřené zprávy, ne jen přeposílání.</span></span></li>
+      <li class="fragment"><span>Kdy a&nbsp;kde se to stalo?<br><span class="muted" style="font-weight:500; font-size:.78em">Sedí datum, místo, počasí, kontext?</span></span></li>
+      <li class="fragment"><span>Píše o&nbsp;tom ještě někdo?<br><span class="muted" style="font-weight:500; font-size:.78em">Ověřené zprávy, ne jen přeposílání.</span></span></li>
       <li class="fragment"><span>Najdi původ<br><span class="muted" style="font-weight:500; font-size:.78em">Google Lens nebo TinEye: kde se to objevilo poprvé?</span></span></li>
     </ol>
     <div class="fragment">
-      <div class="warn" style="font-size:.74em; padding:28px; background:var(--sky)"><i class="ic" style="width:48px;height:48px; color:var(--blue)" data-lucide="eye"></i><span>Dřív falešnou fotku prozradily divné ruce nebo rozmazaný text. Dnes už ne. Nesuď podle vzhledu, <b class="hl">ověř si původ a kdo další o tom píše</b>.</span></div>
-      <p class="small" style="margin-top:24px"><i class="ic" style="color:var(--blue)" data-lucide="scan-search"></i> Nevíš, jestli to není z AI? Nahraj to do <b>Gemini</b> a na <b>openai.com/verify</b>. Každá AI pozná svoje.</p>
-      <p class="small" style="margin-top:14px"><i class="ic" data-lucide="camera"></i> Vyfoť si tenhle slajd. Je to tvůj check-list.</p>
+      <div class="warn" style="font-size:.74em; padding:28px; background:var(--sky)"><i class="ic" style="width:48px;height:48px; color:var(--blue)" data-lucide="eye"></i><span>Dřív falešnou fotku prozradily divné ruce nebo rozmazaný text. Dnes už ne. Nesuď podle vzhledu, <b class="hl">ověř si, odkud to je a&nbsp;kdo další o&nbsp;tom píše</b>.</span></div>
+      <p class="small" style="margin-top:24px"><i class="ic" style="color:var(--blue)" data-lucide="scan-search"></i> Nevíš, jestli to není z&nbsp;AI? <b>Gemini</b> pozná obsah od Googlu, <b>openai.com/verify</b> obsah od OpenAI. Jiné AI takhle neodhalíš, a&nbsp;když nic nenajdou, ještě to neznamená, že je to pravé.</p>
+      <p class="small" style="margin-top:14px"><i class="ic" data-lucide="camera"></i> Vyfoť si tenhle slajd, ať ho máš po ruce.</p>
     </div>
   </div>
-  <aside class="notes">Asi 4 minuty. Projděte kroky na jednom příkladu, třeba stará fotka povodní vydávaná za dnešní. Krok 5 ukažte živě: fotku nahrajte do Google Lens (v aplikaci Google nebo na images.google.com) a otevřete přesné shody. Reverzní vyhledávání najde, kde se fotka objevila dřív. Na openai.com/verify (stránka OpenAI, zdarma) nahrajete obrázek, zvuk nebo PDF a zjistíte, jestli nese značku od OpenAI: metadata C2PA nebo neviditelný vodoznak SynthID. Pozná jen obsah z ChatGPT a dalších nástrojů OpenAI, video zatím ne. Když značku nenajde, neznamená to, že je obsah pravý: metadata zmizí třeba po snímku obrazovky. Obrázky z Googlu ověří Gemini, viz vodoznak na slajdu Stopy manipulace.</aside>
+  <aside class="notes">Asi 4 minuty. Projděte kroky na jednom příkladu, třeba stará fotka povodní vydávaná za dnešní. Krok 5 ukažte živě: fotku nahrajte do Google Lens (v aplikaci Google nebo na images.google.com) a otevřete přesné shody. Reverzní vyhledávání najde, kde se fotka objevila dřív. Na openai.com/verify (stránka OpenAI, zdarma) nahrajete obrázek, zvuk nebo PDF a zjistíte, jestli nese značku od OpenAI: metadata C2PA nebo neviditelný vodoznak SynthID. Pozná jen obsah z ChatGPT a dalších nástrojů OpenAI, video zatím ne. Když značku nenajde, neznamená to, že je obsah pravý: metadata zmizí třeba po snímku obrazovky. Obrázky z Googlu ověří Gemini, viz vodoznak na slajdu Stopy manipulace. Fotky lidí, které žáci znají, do AI nenahrávejte. Když jde o fotku spolužáka, řešte to s dospělým, ne s chatbotem.</aside>
 </section>
 </section>
 
@@ -714,65 +715,65 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
 <section class="part" data-background-color="#1c1a3a">
   <div class="num">6</div>
-  <h1>Reflexe</h1>
+  <h1>Co je fér</h1>
 </section>
 <section>
   <h2>Co po sobě necháváš</h2>
   <div class="grid3">
-    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="hand"></i></span><h3>Souhlas (consent)</h3><p>Fotku, video ani hlas jiného člověka bez jeho souhlasu neupravuj ani nesdílej.</p></div>
-    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="copyright"></i></span><h3>Autorská práva</h3><p>Nápady a fakta jsou volné. Cizí text, kód nebo obrázek se ale tvým nestane jen tím, že ho AI přepíše.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="footprints"></i></span><h3>Digitální stopa</h3><p>Co nahraješ do chatbota nebo na sociální sítě, už tam může zůstat. Sdílený odkaz na chat otevře každý, kdo ho dostane, a může ho poslat dál.</p></div>
+    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="hand"></i></span><h3>Souhlas</h3><p>Fotku, video ani hlas jiného člověka bez jeho souhlasu neupravuj ani nesdílej.</p></div>
+    <div class="card fragment"><span class="badge"><i class="ic" data-lucide="copyright"></i></span><h3>Autorská práva</h3><p>Nápady a&nbsp;fakta smí použít každý. Cizí text, kód nebo obrázek se ale tvým nestane jen tím, že ho AI předělá.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="footprints"></i></span><h3>Digitální stopa</h3><p>Co nahraješ do chatbota nebo na sociální sítě, může tam zůstat napořád. Sdílený odkaz na chat otevře každý, kdo ho dostane, a&nbsp;může ho poslat dál.</p></div>
   </div>
-  <aside class="notes">Minuta. Zeptejte se: kdo z vás někdy viděl upravenou fotku spolužáka? Nehledejte viníky, jde o to, aby si uvědomili, že druhá strana to vidí jinak. K autorským právům: když AI přeloží cizí kód do jiného jazyka a zachová jeho strukturu a logiku, je to právně pořád překlad nebo úprava programu a potřebuješ souhlas nebo licenci. Volné je jen to, co program dělá: napsat stejnou funkci znovu jen podle popisu je v pořádku (SAS Institute, C-406/10). Že se na něco nepřijde, neznamená, že je to legální. Obrázek, který vytvoří AI sama, většinou není ničí autorské dílo (Městský soud v Praze, 10 C 13/2023). Přiznat použití AI není zákonná povinnost žáka, ale pravidlo školy a poctivosti.</aside>
+  <aside class="notes">Minuta. Zeptejte se: kdo z vás někdy viděl upravenou fotku spolužáka? Nehledejte viníky, jde o to, aby si uvědomili, že druhá strana to vidí jinak. K autorským právům: když AI přeloží cizí kód do jiného jazyka a zachová jeho strukturu a logiku, je to právně pořád překlad nebo úprava programu a je potřeba souhlas nebo licence. Volné je jen to, co program dělá: napsat stejnou funkci znovu jen podle popisu je v pořádku (SAS Institute, C-406/10). Že se na něco nepřijde, neznamená, že je to legální. Obrázek, který vytvoří AI sama, většinou není ničí autorské dílo (Městský soud v Praze, 10 C 13/2023). Přiznat použití AI není zákonná povinnost žáka, ale otázka školních pravidel a poctivosti.</aside>
 </section>
 <section>
   <h2>AI ve škole: ano, nebo ne?</h2>
   <div class="grid3">
     <div class="fact"><div class="n">1</div>Nechám si vysvětlit látku, které nerozumím.<p class="tip t fragment"><b>Klidně.</b></p></div>
-    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a odevzdám ji jako svoji.<p class="tip f fragment"><b>Ne.</b></p></div>
-    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Ne.</b></p></div>
-    <div class="fact"><div class="n">4</div>Před testem se nechám vyzkoušet ve studijním režimu.<p class="tip t fragment"><b>Klidně.</b></p></div>
+    <div class="fact"><div class="n">2</div>Nechám AI napsat slohovku a&nbsp;odevzdám ji jako svoji.<p class="tip f fragment"><b>Ne.</b></p></div>
+    <div class="fact"><div class="n">3</div>Vyrobím vtipnou fotku spolužáka a&nbsp;bez ptaní ji pošlu do třídní skupiny.<p class="tip f fragment"><b>Ne.</b></p></div>
+    <div class="fact"><div class="n">4</div>Před testem se nechám od AI vyzkoušet.<p class="tip t fragment"><b>Klidně.</b></p></div>
     <div class="fact"><div class="n">5</div>Dám do referátu obrázek, který mi vyrobila AI.<p class="tip m fragment"><b>Můžeš, ale…</b></p></div>
     <div class="fact"><div class="n">6</div>Opíšu do úkolu odpověď chatbota bez kontroly.<p class="tip f fragment"><b>Radši ne.</b></p></div>
   </div>
-  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (ne): odevzdat cizí práci jako svoji je podvod a nic se nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. Kdo se s tím setká, může zavolat na Linku bezpečí 116 111 (zdarma, nonstop). 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš, ale…): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
+  <aside class="notes">Asi 3 minuty. Čtěte situace jednu po druhé, třída hlasuje palcem nahoru nebo dolů, pak klik na doporučení a vysvětlete proč. 1 (klidně): ať jim AI vysvětlí látku jinak nebo na příkladu, pak to zkusí sami. 2 (ne): odevzdat cizí práci jako svoji je podvod, nic se tím nenaučí a učitel to často pozná. Ušetří deset minut, ale co se nenaučí, bude jim chybět u testu. Ať jim AI pomůže s osnovou, psát budou sami. Jak smí AI používat, určuje škola a učitel, je dobré se zeptat. 3 (ne): nejdřív se zeptat. Co je pro jednoho vtip, může být pro druhého trapas, a bez souhlasu je to šikana. Kdo se s tím setká, může zavolat na Linku bezpečí 116 111 (zdarma, nonstop). 4 (klidně): ať chatbotu dají svoje poznámky, aby se ptal na to, co opravdu probírají. 5 (můžeš, ale…): pod obrázek napsat, že je z AI, a zkontrolovat, jestli neukazuje nesmysl. 6 (radši ne): chatbot se plete. Fakta si ověřit a napsat to vlastními slovy.</aside>
 </section>
 </section>
 
 <!-- ================= ČÁST 7: SAMOSTATNÁ PRÁCE ================= -->
 <section>
-<section class="part" data-background-color="#ff5a4e">
+<section class="part" data-background-color="#d93f33">
   <div class="num">7</div>
   <h1>Vyzkoušej si</h1>
 </section>
 <section>
   <div class="lvl-title"><h2>Vyber si jeden úkol</h2><div class="tmr" data-min="20"><b>20:00</b><button>Start</button><button>Reset</button></div></div>
   <div class="grid2">
-    <div class="card pick"><span class="n" style="background:var(--blue)"><i class="ic" data-lucide="scan-eye"></i></span><div><h3>A · Natrénuj si AI</h3><p>V Teachable Machine nauč model rozeznat dvě věci z penálu. Pak mu ukaž stejné věci od souseda. Pozná je?</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--violet)"><i class="ic" data-lucide="book-open"></i></span><div><h3>B · Tvoje učebnice</h3><p>Nahraj do Gemini Notebooku fotku stránky z učebnice. Nech si udělat kvíz a zeptej se na něco, co nechápeš.</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--green)"><i class="ic" data-lucide="gamepad-2"></i></span><div><h3>C · Vlastní hra</h3><p>Uprav zadání hry na svoje učivo, vyrob ji v Canvasu a pošli sousedovi.</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--amber)"><i class="ic" data-lucide="graduation-cap"></i></span><div><h3>D · Parťák na učení</h3><p>Založ si Gem s pravidly z ukázky a nech se vyzkoušet z látky na nejbližší test.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--blue)"><i class="ic" data-lucide="scan-eye"></i></span><div><h3>A&nbsp;· Natrénuj si AI</h3><p>V&nbsp;Teachable Machine nauč model rozeznat dvě věci z&nbsp;penálu. Pak mu ukaž stejné věci od souseda. Pozná je? Potřebuješ počítač s&nbsp;webkamerou.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--violet)"><i class="ic" data-lucide="book-open"></i></span><div><h3>B · Tvoje učebnice</h3><p>Nahraj do Gemini Notebooku fotku stránky z&nbsp;učebnice. Nech si udělat kvíz a&nbsp;zeptej se na něco, co nechápeš.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--green)"><i class="ic" data-lucide="gamepad-2"></i></span><div><h3>C · Vlastní kvíz</h3><p>Uprav zadání kvízu na svoje učivo, vyrob ho v&nbsp;Canvasu a&nbsp;ukaž ho sousedovi.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--amber)"><i class="ic" data-lucide="graduation-cap"></i></span><div><h3>D · Parťák na učení</h3><p>Založ si Gem s&nbsp;pravidly z&nbsp;ukázky a&nbsp;nech se vyzkoušet z&nbsp;látky na nejbližší test.</p></div></div>
   </div>
-  <p class="small muted" style="margin-top:22px">Zadání ke hře a parťákovi najdeš v části 3.</p>
-  <aside class="notes">20 minut, spusťte časovač. Žáci pracují sami nebo ve dvojicích; kdo má hotovo, vezme další úkol. A je bez účtu (teachablemachine.withgoogle.com), hodí se pro ty, kdo nemají přihlášení. B a D potřebují školní Google účet. Prompty ke C a D si můžete pustit na projektoru zpátky nebo je poslat odkazem. Obcházejte a ptejte se: „Co ti to odpovědělo? Je to pravda? Pomohlo ti to, nebo to udělalo práci za tebe?“ U A: když model souseda splete, zeptejte se proč (jiné pozadí, světlo, málo příkladů).</aside>
+  <p class="small muted" style="margin-top:22px">Zadání ke kvízu a&nbsp;parťákovi najdeš v&nbsp;části 3.</p>
+  <aside class="notes">20 minut, spusťte časovač. Žáci pracují sami nebo ve dvojicích; kdo má hotovo, vezme další úkol. A je bez účtu (teachablemachine.withgoogle.com), ale jen na počítači s webkamerou, na mobilu Teachable Machine nefunguje. Hodí se pro ty, kdo nemají přihlášení. B, C a D potřebují účet, ideálně školní Google účet. Prompty k úkolům C a D můžete znovu ukázat na projektoru nebo je žákům poslat odkazem. Obcházejte a ptejte se: „Co ti to odpovědělo? Je to pravda? Pomohlo ti to, nebo to udělalo práci za tebe?“ U A: když se model u sousedových věcí splete, zeptejte se proč (jiné pozadí, světlo, málo příkladů).</aside>
 </section>
 <section>
-  <h2>Co si z dneška odnést</h2>
+  <h2>Co si z&nbsp;dneška odnést</h2>
   <div class="grid4">
-    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="message-square-text"></i></span><h3>Ptej se pořádně</h3><p>Kdo jsi, k čemu to je, co chceš a jak to má vypadat.</p></div>
-    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="search"></i></span><h3>Ověřuj</h3><p>Zastav se a najdi původ. Věř tomu, odkud to je, ne jak to vypadá.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="book-open"></i></span><h3>Ať tě učí</h3><p>Parťák, Notebook, studijní režim. Test za tebe AI nenapíše.</p></div>
-    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="shield-check"></i></span><h3>Chraň sebe i ostatní</h3><p>Žádná hesla, adresy ani cizí fotky bez souhlasu.</p></div>
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="message-square-text"></i></span><h3>Ptej se pořádně</h3><p>Kdo jsi, k&nbsp;čemu to je, co chceš a&nbsp;jak to má vypadat.</p></div>
+    <div class="card fragment"><span class="badge mint"><i class="ic" data-lucide="search"></i></span><h3>Ověřuj</h3><p>Zastav se a&nbsp;najdi původ. Rozhoduje, odkud to je, ne jak to vypadá.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="book-open"></i></span><h3>Ať tě AI učí</h3><p>Parťák, Gemini Notebook, studijní režim. Test za tebe AI nenapíše.</p></div>
+    <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="shield-check"></i></span><h3>Chraň sebe i&nbsp;ostatní</h3><p>Žádná hesla, adresy ani cizí fotky bez souhlasu.</p></div>
   </div>
   <div class="row" style="margin-top:36px">
     <div class="qr">sem QR kód<br>na dotazník</div>
     <div>
       <p style="font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:1.3em; margin:0">Díky!</p>
-      <p class="small muted" style="margin:0">Jak se vám to líbilo?</p>
+      <p class="small muted" style="margin:0">Jak se ti to líbilo?</p>
     </div>
-    <div class="warn" style="margin-left:auto; max-width:560px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="life-buoy"></i><span>Trápí tě něco online? Zavolej na <b>Linku bezpečí 116&nbsp;111</b>, zdarma a nonstop. Nezákonný obsah, třeba intimní fotky nebo deepfaky dětí, nahlas na <b>STOPonline.cz</b>.</span></div>
+    <div class="warn" style="margin-left:auto; max-width:560px; background:var(--sky)"><i class="ic" style="color:var(--blue)" data-lucide="life-buoy"></i><span>Trápí tě něco online? Zavolej na <b>Linku bezpečí 116&nbsp;111</b>, zdarma a&nbsp;nonstop. Nezákonný obsah, třeba intimní fotky nebo deepfaky dětí, můžeš nahlásit na <b>STOPonline.cz</b>.</span></div>
   </div>
-  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2–3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček. Vpravo dole je, kam se obrátit o pomoc: Linka bezpečí 116 111 (zdarma, nonstop, i chat a e-mail) a STOPonline.cz, kde se hlásí nezákonný obsah na internetu; provozuje ho CZ.NIC. Řekněte to nahlas, i když už nezbývá čas.</aside>
+  <aside class="notes">Shrňte čtyři body, poděkujte a nechte vyplnit dotazník. Pokud zbývá čas, ať 2-3 žáci ukážou, co se jim v samostatné práci povedlo. QR kód doplňte jako obrázek img/qr.png a nahraďte jím rámeček. Vpravo dole je, kam se obrátit o pomoc: Linka bezpečí 116 111 (zdarma, nonstop, i chat a e-mail) a STOPonline.cz, kde se hlásí nezákonný obsah na internetu. STOPonline.cz provozuje CZ.NIC. Řekněte to nahlas, i když už nezbývá čas.</aside>
 </section>
 </section>
 
@@ -784,7 +785,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 <script>
-  lucide.createIcons();
+  window.lucide?.createIcons(); // bez knihovny ikon se prezentace aspoň spustí
   Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
 
   // přepínač navigace (klik nebo klávesa G), volba se pamatuje v prohlížeči
@@ -793,7 +794,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     Reveal.configure({ navigationMode: m });
     tgl.dataset.mode = m;
     tgl.querySelector('span').textContent = m === 'linear' ? 'Popořadě' : 'Mřížka';
-    tgl.title = (m === 'linear' ? 'Šipky i klikr jdou popořadě přes všechny slajdy.' : 'Šipka vpravo skočí na další část, šipka dolů na další slajd.') + ' Přepnout: klik nebo klávesa G.';
+    tgl.title = (m === 'linear' ? 'Šipky i klikr procházejí všechny slajdy popořadě.' : 'Šipka vpravo skočí na další část, šipka dolů na další slajd.') + ' Přepnout: klik nebo klávesa G.';
     try { localStorage.navMode = m; } catch {}
   };
   const flipNav = () => setNav(tgl.dataset.mode === 'linear' ? 'default' : 'linear');
@@ -807,7 +808,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   (() => {
     const z = document.createElement('div');
     z.className = 'zoom'; z.hidden = true;
-    z.innerHTML = '<img alt=""><b class="zl"></b><button class="zx" type="button" aria-label="Zavřít">×</button><span class="zh">Kolečko nebo klik přiblíží · tažením posuneš · Esc zavře</span>';
+    z.innerHTML = '<img alt=""><b class="zl"></b><button class="zx" type="button" aria-label="Zavřít">×</button><span class="zh">Kolečko nebo klik přiblíží · tažení posune · Esc zavře</span>';
     document.body.append(z);
     const im = z.querySelector('img'), lb = z.querySelector('.zl');
     let s = 1, fit = 1, x = 0, y = 0, drag = null;
@@ -985,7 +986,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     const el = (tag, a, parent = svg) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const k in a) e.setAttribute(k, a[k]); parent.append(e); return e; };
     const col = (n, cx) => Array.from({ length: n }, (_, i) => ({ x: cx, y: 225 + (i - (n - 1) / 2) * 100 }));
     const P = [col(4, 215), col(3, 400), col(2, 580)];
-    [['Vstup', 215], ['Neurony', 400], ['Odpověď', 580]].forEach(([t, cx]) => el('text', { x: cx, y: 18, 'text-anchor': 'middle', class: 'lay' }).textContent = t.toUpperCase());
+    [['Vstupy', 215], ['Neurony', 400], ['Odpověď', 580]].forEach(([t, cx]) => el('text', { x: cx, y: 18, 'text-anchor': 'middle', class: 'lay' }).textContent = t.toUpperCase());
     const edges = (W, A, B) => W.map((r, j) => r.map((w, i) => w && el('line', { x1: A[i].x, y1: A[i].y, x2: B[j].x, y2: B[j].y, 'stroke-width': 1.5 + 3 * Math.abs(w), class: w > 0 ? 'pos' : 'neg' })));
     const E1 = edges(W1, P[0], P[1]), E2 = edges(W2, P[1], P[2]);
     const inputs = P[0].map((p, i) => {
@@ -1006,7 +1007,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       E1.forEach(r => r.forEach((l, i) => l && (l.classList.toggle('on', x[i] > 0), l.style.strokeOpacity = x[i] ? .9 : '')));
       E2.forEach(r => r.forEach((l, j) => l && (l.classList.toggle('on', h[j] > 0), l.style.strokeOpacity = h[j] ? Math.min(1, .3 + h[j] * .6) : '')));
       hid.forEach((c, j) => c.style.fillOpacity = Math.min(1, h[j] / 1.2));
-      out.forEach(([c, t], k) => { const p = ex[k] / sum; c.style.fillOpacity = p; t.textContent = `${OUT[k]} ${Math.round(p * 100)} %`; t.style.fontWeight = p > .6 ? 800 : 600; });
+      out.forEach(([c, t], k) => { const p = ex[k] / sum; c.style.fillOpacity = p; t.textContent = `${OUT[k]} ${Math.min(99, Math.max(1, Math.round(p * 100)))} %`; t.style.fontWeight = p > .6 ? 800 : 600; });
     };
     update();
   });

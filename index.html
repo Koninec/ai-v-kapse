@@ -12,7 +12,7 @@
   :root {
     --bg: #fbf7f0; --ink: #1c1a3a; --muted: #625f7c; --line: #e8e1d4; --card: #fff;
     --blue: #3b5bfd; --coral: #ff5a4e; --yellow: #ffbf2f; --mint: #12b38a; --violet: #8a5cf6;
-    --green: #0e8f6f; --amber: #b86e00;
+    --green: #0e8f6f; --amber: #b86e00; --pink: #d63f78;
     --sky: #e9edff; --peach: #ffe9e6; --lemon: #fff3d1; --leaf: #ddf6ee; --lilac: #efe8ff;
   }
   .reveal-viewport { background: var(--bg); }
@@ -79,7 +79,7 @@
   .part .num { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 8em; line-height: .8; color: rgba(255,255,255,.22); margin-bottom: 10px; }
 
   /* program */
-  .agenda { display: grid; grid-template-columns: repeat(5, 1fr) 2.5fr; margin: 18px 0 44px; }
+  .agenda { display: grid; grid-template-columns: repeat(6, 1fr) 2.3fr; margin: 18px 0 44px; }
   .agenda .span { font-size: .5em; font-weight: 700; color: var(--muted); border-left: 3px solid var(--ink); padding: 2px 0 2px 12px; margin-bottom: 22px; }
   .agenda .span b { color: var(--ink); }
   .agenda .stop { position: relative; padding-right: 18px; }
@@ -290,17 +290,18 @@
 <section>
   <h2>Co nás dnes čeká</h2>
   <div class="agenda">
-    <div class="span" style="grid-column: 1 / 6"><b>40 minut</b> · výklad a ukázky</div>
+    <div class="span" style="grid-column: 1 / 7"><b>40 minut</b> · výklad a ukázky</div>
     <div class="span"><b>20 minut</b> · samostatná práce</div>
-    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co AI umí a neumí</div><div class="d">Co to je, jak se učí</div></div>
-    <div class="stop fragment" style="--c: var(--violet)"><span class="n">2</span><div class="t">Tvořím zodpovědně</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
-    <div class="stop fragment" style="--c: var(--green)"><span class="n">3</span><div class="t">Deepfakes</div><div class="d">Pravé, nebo z AI?</div></div>
-    <div class="stop fragment" style="--c: var(--amber)"><span class="n">4</span><div class="t">Jak ověřovat</div><div class="d">5 kroků</div></div>
-    <div class="stop fragment" style="--c: var(--ink)"><span class="n">5</span><div class="t">Reflexe</div><div class="d">AI ve škole</div></div>
-    <div class="stop prac fragment" style="--c: var(--coral)"><span class="n">6</span><div class="t">Vyzkoušej si</div><div class="d">Vybereš si jeden úkol a zkusíš ho sám nebo ve dvojici</div></div>
+    <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co je to AI?</div><div class="d">Síť neuronů, kde ji potkáš</div></div>
+    <div class="stop fragment" style="--c: var(--pink)"><span class="n">2</span><div class="t">Co AI umí a neumí</div><div class="d">Teachable Machine, chatbot</div></div>
+    <div class="stop fragment" style="--c: var(--violet)"><span class="n">3</span><div class="t">Tvořím zodpovědně</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
+    <div class="stop fragment" style="--c: var(--green)"><span class="n">4</span><div class="t">Deepfakes</div><div class="d">Pravé, nebo z AI?</div></div>
+    <div class="stop fragment" style="--c: var(--amber)"><span class="n">5</span><div class="t">Jak ověřovat</div><div class="d">5 kroků</div></div>
+    <div class="stop fragment" style="--c: var(--ink)"><span class="n">6</span><div class="t">Reflexe</div><div class="d">AI ve škole</div></div>
+    <div class="stop prac fragment" style="--c: var(--coral)"><span class="n">7</span><div class="t">Vyzkoušej si</div><div class="d">Vybereš si jeden úkol a zkusíš ho sám nebo ve dvojici</div></div>
   </div>
   <p class="small fragment">Budete potřebovat mobil nebo počítač a přihlášení do chatbota. Nejlepší je <b>školní Google účet</b> a v něm Gemini: vaše data jsou tam líp chráněná.</p>
-  <aside class="notes">Každý klik posune osu k dalšímu tématu. Hodina má 60 minut: asi 40 minut výklad s živými ukázkami (témata 1 až 5), pak 20 minut samostatná práce, kde si každý vybere úkol. Kdo nemá účet, pracuje ve dvojici se spolužákem; nikoho nenuťte zakládat účet na hodině. Teachable Machine žádný účet nepotřebuje. Pozor na věk: ChatGPT je od 13 let a do 18 potřebuje souhlas rodičů, Claude je od 18 let. Gemini ve školním účtu nastavuje škola, proto je pro žáky nejjistější volba (podmínky si před hodinou ověřte, mění se). Rovnou řekněte jedno pravidlo: do chatbota nepíšeme nic osobního o sobě ani o ostatních.</aside>
+  <aside class="notes">Každý klik posune osu k dalšímu tématu. Hodina má 60 minut: asi 40 minut výklad s živými ukázkami (témata 1 až 6), pak 20 minut samostatná práce, kde si každý vybere úkol. Kdo nemá účet, pracuje ve dvojici se spolužákem; nikoho nenuťte zakládat účet na hodině. Teachable Machine žádný účet nepotřebuje. Pozor na věk: ChatGPT je od 13 let a do 18 potřebuje souhlas rodičů, Claude je od 18 let. Gemini ve školním účtu nastavuje škola, proto je pro žáky nejjistější volba (podmínky si před hodinou ověřte, mění se). Rovnou řekněte jedno pravidlo: do chatbota nepíšeme nic osobního o sobě ani o ostatních.</aside>
 </section>
 </section>
 
@@ -308,7 +309,7 @@
 <section>
 <section class="part" data-background-color="#3b5bfd">
   <div class="num">1</div>
-  <h1>Co AI umí a neumí</h1>
+  <h1>Co je to AI?</h1>
 </section>
 <section>
   <h2>Co je vlastně AI?</h2>
@@ -343,6 +344,14 @@
     <div class="card fragment"><span class="badge"><i class="ic" data-lucide="bot"></i></span><h3>Chatboti</h3><p>Gemini, ChatGPT, Claude.</p></div>
   </div>
   <aside class="notes">Asi 1 minuta. Než kliknete, zeptejte se: kde jste dnes už potkali AI? Nechte pár odpovědí, pak každým klikem přidejte jeden příklad. Většinu z toho nikdo AI nenazývá, prostě to funguje.</aside>
+</section>
+</section>
+
+<!-- ================= ČÁST 2 ================= -->
+<section>
+<section class="part" data-background-color="#d63f78">
+  <div class="num">2</div>
+  <h1>Co AI umí a neumí</h1>
 </section>
 <section>
   <h2>Co AI umí</h2>
@@ -459,10 +468,10 @@ Napiš 3 obchody s cenou a odkazem.</span></div>
 </section>
 </section>
 
-<!-- ================= ČÁST 2 ================= -->
+<!-- ================= ČÁST 3 ================= -->
 <section>
 <section class="part" data-background-color="#8a5cf6">
-  <div class="num">2</div>
+  <div class="num">3</div>
   <h1>Tvořím zodpovědně</h1>
 </section>
 <section>
@@ -600,10 +609,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 </section>
 </section>
 
-<!-- ================= ČÁST 3 ================= -->
+<!-- ================= ČÁST 4 ================= -->
 <section>
 <section class="part" data-background-color="#0e8f6f">
-  <div class="num">3</div>
+  <div class="num">4</div>
   <h1>Deepfakes v praxi</h1>
 </section>
 <section data-auto-animate data-auto-animate-duration="0.9" data-auto-animate-easing="ease-in-out">
@@ -643,10 +652,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 </section>
 </section>
 
-<!-- ================= ČÁST 4 ================= -->
+<!-- ================= ČÁST 5 ================= -->
 <section>
 <section class="part" data-background-color="#b86e00">
-  <div class="num">4</div>
+  <div class="num">5</div>
   <h1>Jak ověřovat</h1>
 </section>
 <section>
@@ -669,10 +678,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 </section>
 </section>
 
-<!-- ================= ČÁST 5 ================= -->
+<!-- ================= ČÁST 6 ================= -->
 <section>
 <section class="part" data-background-color="#1c1a3a">
-  <div class="num">5</div>
+  <div class="num">6</div>
   <h1>Reflexe</h1>
 </section>
 <section>
@@ -698,10 +707,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 </section>
 </section>
 
-<!-- ================= ČÁST 6: SAMOSTATNÁ PRÁCE ================= -->
+<!-- ================= ČÁST 7: SAMOSTATNÁ PRÁCE ================= -->
 <section>
 <section class="part" data-background-color="#ff5a4e">
-  <div class="num">6</div>
+  <div class="num">7</div>
   <h1>Vyzkoušej si</h1>
 </section>
 <section>

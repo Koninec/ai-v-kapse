@@ -265,6 +265,13 @@
   .ssps-logo { position: fixed; right: 118px; bottom: 20px; height: 38px; opacity: .22; z-index: 20; pointer-events: none; transition: opacity .4s, filter .4s; }
   .reveal.on-part + .ssps-logo { filter: invert(1); opacity: .35; }
   .reveal .controls { color: var(--blue); } .reveal .progress { color: var(--blue); }
+  /* přepínač navigace vlevo dole: popořadě, nebo mřížka */
+  .navtgl { position: fixed; left: 14px; bottom: 12px; z-index: 30; display: flex; align-items: center; gap: 6px; font: 600 13px Inter, sans-serif; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 5px 11px; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s, color .4s; }
+  .navtgl:hover, .navtgl:focus-visible { opacity: 1; border-color: currentColor; }
+  .navtgl svg { width: 16px; height: 16px; }
+  .navtgl[data-mode="linear"] .m-grid, .navtgl[data-mode="default"] .m-lin { display: none; }
+  .reveal.on-part ~ .navtgl { color: #fff; }
+  html.print-pdf .navtgl { display: none; } @media print { .navtgl { display: none; } }
   .reveal .fragment { transition-duration: .35s; }
 </style>
 </head>
@@ -747,6 +754,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 
 </div></div>
 <img class="ssps-logo" src="img/ssps.svg" alt="Smíchovská střední">
+<button class="navtgl" type="button"><i class="m-lin" data-lucide="arrow-right"></i><i class="m-grid" data-lucide="layout-grid"></i><span></span></button>
 
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
@@ -754,6 +762,22 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <script>
   lucide.createIcons();
   Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
+
+  // přepínač navigace (klik nebo klávesa G), volba se pamatuje v prohlížeči
+  const tgl = document.querySelector('.navtgl');
+  const setNav = m => {
+    Reveal.configure({ navigationMode: m });
+    tgl.dataset.mode = m;
+    tgl.querySelector('span').textContent = m === 'linear' ? 'Popořadě' : 'Mřížka';
+    tgl.title = (m === 'linear' ? 'Šipky i klikr jdou popořadě přes všechny slajdy.' : 'Šipka vpravo skočí na další část, šipka dolů na další slajd.') + ' Přepnout: klik nebo klávesa G.';
+    try { localStorage.navMode = m; } catch {}
+  };
+  const flipNav = () => setNav(tgl.dataset.mode === 'linear' ? 'default' : 'linear');
+  tgl.addEventListener('mousedown', e => e.preventDefault()); // fokus zůstane prezentaci, mezerník dál funguje
+  tgl.addEventListener('click', flipNav);
+  Reveal.addKeyBinding({ keyCode: 71, key: 'G', description: 'Přepnout navigaci (popořadě / mřížka)' }, flipNav);
+  let savedNav; try { savedNav = localStorage.navMode; } catch {}
+  setNav(savedNav === 'default' ? 'default' : 'linear');
 
   // tlačítka Kopírovat
   document.querySelectorAll('.prompt .copy').forEach(b => b.addEventListener('click', e => {

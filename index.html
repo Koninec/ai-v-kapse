@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #fbf7f0; --ink: #1c1a3a; --muted: #625f7c; --line: #e8e1d4; --card: #fff;
@@ -17,11 +17,11 @@
   }
   aside.notes { display: none; }
   .reveal-viewport { background: var(--bg); }
-  .reveal { font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif; font-size: 34px; color: var(--ink); }
+  .reveal { font-family: Inter, system-ui, sans-serif; font-size: 34px; color: var(--ink); }
   .reveal .slides { text-align: left; }
   .reveal .slides section { line-height: 1.35; }
-  .reveal h1, .reveal h2, .reveal h3 { font-family: "Bricolage Grotesque", "Atkinson Hyperlegible Next", sans-serif; font-weight: 800; color: var(--ink); text-transform: none; letter-spacing: -0.01em; line-height: 1.06; margin: 0 0 .45em; }
-  .reveal h1 { font-size: 3.1em; } .reveal h2 { font-size: 1.7em; } .reveal h3 { font-size: 1em; font-weight: 700; margin-bottom: .25em; letter-spacing: 0; }
+  .reveal h1, .reveal h2, .reveal h3 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; color: var(--ink); text-transform: none; letter-spacing: -0.025em; line-height: 1.04; margin: 0 0 .45em; }
+  .reveal h1 { font-size: 3.1em; } .reveal h2 { font-size: 1.7em; } .reveal h3 { font-size: 1em; font-weight: 700; margin-bottom: .25em; letter-spacing: -0.01em; }
   .reveal p { margin: 0 0 .6em; }
   .reveal b, .reveal strong { font-weight: 700; }
   .reveal ul { margin: 0; list-style: none; }
@@ -49,31 +49,31 @@
   .badge.coral { color: var(--coral); } .badge.blue { color: var(--blue); } .badge.violet { color: var(--violet); } .badge.mint { color: var(--green); } .badge.amber { color: var(--amber); }
 
   /* cards */
-  .card { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 22px 24px; font-size: .7em; }
+  .card { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 22px 24px; font-size: .7em; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
   .card h3 { font-size: 1.3em; margin-top: 14px; }
   .card p { margin: 0; }
 
   /* chat */
-  .chat { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-size: .62em; }
+  .chat { background: #fff; border: 2px solid var(--line); border-radius: 28px; padding: 22px; display: flex; flex-direction: column; gap: 12px; font-size: .62em; box-shadow: 0 12px 34px rgba(28,26,58,.08); }
   .chat .head { display: flex; align-items: center; gap: 10px; font-weight: 700; padding-bottom: 10px; border-bottom: 2px solid #f1ece3; margin-bottom: 2px; }
   .chat .head .ic { width: 26px; height: 26px; color: var(--muted); }
-  .msg { max-width: 84%; padding: 12px 17px; border-radius: 16px; line-height: 1.4; }
+  .msg { max-width: 84%; padding: 12px 17px; border-radius: 22px; line-height: 1.4; }
   .msg.me { align-self: flex-end; background: var(--blue); color: #fff; border-bottom-right-radius: 6px; }
   .msg.ai { align-self: flex-start; background: #f3f0ea; border-bottom-left-radius: 6px; }
 
   /* title screenshots */
   .fan { position: relative; height: 470px; }
-  .fan img { position: absolute; width: 470px; border-radius: 16px; border: 2px solid var(--line); box-shadow: 0 8px 20px rgba(28,26,58,.12); }
+  .fan img { position: absolute; width: 470px; border-radius: 18px; border: 2px solid var(--line); box-shadow: 0 18px 44px rgba(28,26,58,.18); }
   .fan img:nth-child(1) { top: 0; left: 0; transform: rotate(-4deg); }
   .fan img:nth-child(2) { top: 120px; left: 70px; transform: rotate(2deg); }
   .fan img:nth-child(3) { top: 240px; left: 20px; transform: rotate(-1deg); }
 
   /* prompt (text to copy) */
-  .prompt { background: var(--ink); color: #f4f1ff; border-radius: 16px; padding: 50px 26px 22px; font-size: .64em; line-height: 1.5; position: relative; white-space: pre-line; }
+  .prompt { background: var(--ink); color: #f4f1ff; border-radius: 24px; padding: 50px 26px 22px; font-size: .64em; line-height: 1.5; position: relative; white-space: pre-line; }
   .prompt .ptext { white-space: pre-line; }
   .prompt .tag { position: absolute; top: 16px; left: 26px; font-size: .78em; font-weight: 700; color: var(--yellow); }
   .prompt mark { background: var(--yellow); color: var(--ink); padding: 0 .25em; border-radius: 6px; }
-  .copy { position: absolute; top: 12px; right: 12px; font: 600 14px "Atkinson Hyperlegible Next", sans-serif; background: #fff; color: var(--ink); border: 0; padding: 7px 14px; border-radius: 99px; cursor: pointer; }
+  .copy { position: absolute; top: 12px; right: 12px; font: 600 14px Inter, sans-serif; background: #fff; color: var(--ink); border: 0; padding: 7px 14px; border-radius: 99px; cursor: pointer; }
 
   /* section dividers */
   .part h1, .part h2, .part p { color: #fff !important; }
@@ -114,7 +114,7 @@
   /* yes/no labels */
 
   /* true/false */
-  .fact { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 26px 24px 24px; font-size: .74em; font-weight: 600; position: relative; display: flex; flex-direction: column; gap: 12px; }
+  .fact { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 26px 24px 24px; font-size: .74em; font-weight: 600; position: relative; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
   .fact .n { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.8em; font-weight: 800; color: var(--blue); line-height: 1; margin-bottom: 0; }
   .fact .tip { margin: auto 0 0; padding-top: 14px; border-top: 2px solid var(--line); font-size: .95em; font-weight: 700; line-height: 1.35; }
   .fact .tip.t b { color: var(--green); } .fact .tip.f b { color: #c8372b; } .fact .tip.m b { color: var(--violet); }
@@ -128,11 +128,11 @@
   /* highlight is drawn like a marker: it sweeps through the words in reading order, across line breaks */
   .big-bubble span[class*="k"] { background-image: linear-gradient(var(--t), var(--t)), linear-gradient(var(--c), var(--c)); background-repeat: no-repeat; background-position: 0 0, 0 100%; background-size: 0% 100%, 0% 3px; transition: background-size .8s ease-in-out; }
   .big-bubble span[class*="k"].visible { background-size: 100% 100%, 100% 3px; }
-  .big-bubble { font-size: .72em; line-height: 1.65; padding: 22px 26px; border-radius: 16px; border-bottom-right-radius: 8px; background: #fff; border: 2px solid var(--line); }
+  .big-bubble { font-size: .72em; line-height: 1.65; padding: 22px 26px; border-radius: 28px; border-bottom-right-radius: 8px; background: #fff; border: 2px solid var(--line); box-shadow: 0 12px 34px rgba(28,26,58,.08); }
   .big-bubble span { border-radius: 4px; padding: 1px 2px; }
   .reveal .slides .big-bubble span.fragment { opacity: 1; visibility: inherit; transform: none; }
   .legend { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; font-size: .6em; font-weight: 700; }
-  .legend div { border-radius: 8px; padding: 12px 14px 12px 34px; position: relative; }
+  .legend div { border-radius: 10px; padding: 12px 14px 12px 34px; position: relative; }
   .legend div::before { content: ""; position: absolute; left: 14px; top: 18px; width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
     .legend small { display: block; font-weight: 500; color: var(--muted); margin-top: 2px; }
 
@@ -145,7 +145,7 @@
   .nogo { text-align: center; padding: 26px 18px; }
   .nogo .badge { margin: 0 auto; width: 64px; height: 64px; display: grid; place-items: center; position: relative; }
   .nogo .badge .ic { width: 44px; height: 44px; }
-  .nogo .badge::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; background: var(--coral); border-radius: 8px; transform: rotate(-40deg); clip-path: inset(0 100% 0 0); transition: clip-path .5s ease-in-out .35s; }
+  .nogo .badge::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 3px; background: var(--coral); border-radius: 9px; transform: rotate(-40deg); clip-path: inset(0 100% 0 0); transition: clip-path .5s ease-in-out .35s; }
   .nogo.visible .badge::after { clip-path: inset(0); }
   .nogo h3 { font-size: 1.25em; }
 
@@ -153,13 +153,13 @@
   .steps { counter-reset: s; }
   .steps li { counter-increment: s; display: flex; gap: 18px; align-items: center; font-size: .78em; font-weight: 600; margin-bottom: 18px; }
   .steps li::before { content: counter(s); flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; }
-  .warn { background: var(--peach); border-radius: 16px; padding: 18px 22px; font-size: .62em; font-weight: 600; display: flex; gap: 16px; align-items: center; }
+  .warn { background: var(--peach); border-radius: 22px; padding: 18px 22px; font-size: .62em; font-weight: 600; display: flex; gap: 16px; align-items: center; }
   .warn .ic { width: 34px; height: 34px; color: var(--coral); }
 
   .cite { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; background: var(--sky); color: var(--blue); font-size: .72em; font-weight: 700; vertical-align: .12em; }
   /* deepfake: dvě fotky přes celý slajd */
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; height: 720px; }
-  .duo .ph { position: relative; margin: 0; border-radius: 16px; overflow: hidden; background: var(--line); display: grid; place-items: center; text-align: center; color: var(--muted); font-weight: 700; font-size: .7em; }
+  .duo .ph { position: relative; margin: 0; border-radius: 28px; overflow: hidden; background: var(--line); display: grid; place-items: center; text-align: center; color: var(--muted); font-weight: 700; font-size: .7em; }
   .duo .ph small { font-weight: 500; }
   .duo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .duo.fit { align-items: center; } .duo.fit .ph { height: auto; }
@@ -170,9 +170,9 @@
   .zoom.max { cursor: zoom-out; } .zoom.drag { cursor: grabbing; }
   .zoom img { position: absolute; left: 0; top: 0; transform-origin: 0 0; max-width: none; user-select: none; -webkit-user-drag: none; border-radius: 6px; }
   .zoom .zl { position: fixed; left: 24px; top: 24px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 800 26px "Bricolage Grotesque", sans-serif; }
-  .zoom .zx { position: fixed; right: 24px; top: 24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font: 400 30px/1 "Atkinson Hyperlegible Next", sans-serif; cursor: pointer; }
+  .zoom .zx { position: fixed; right: 24px; top: 24px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font: 400 30px/1 Inter, sans-serif; cursor: pointer; }
   .zoom .zx:hover { background: rgba(255,255,255,.26); }
-  .zoom .zh { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 14px "Atkinson Hyperlegible Next", sans-serif; white-space: nowrap; pointer-events: none; }
+  .zoom .zh { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); color: rgba(255,255,255,.55); font: 500 14px Inter, sans-serif; white-space: nowrap; pointer-events: none; }
   .duo .lbl { position: absolute; left: 22px; top: 22px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 800 1.3em "Bricolage Grotesque", sans-serif; }
   /* oživení: slovo z grafu doletí do mezery ve větě */
   .blank { display: inline-grid; }
@@ -181,7 +181,7 @@
   .blank:has(.fill.visible) .q { opacity: 0; }
   .blank .fill { color: var(--blue); transform-origin: 0 0; position: relative; z-index: 5; } /* letí nad grafem, ne za ním */
   /* oživení: trénink se naplní, výsledky narostou */
-  .tm-bar { width: 80%; height: 10px; background: var(--line); border-radius: 8px; overflow: hidden; }
+  .tm-bar { width: 80%; height: 10px; background: var(--line); border-radius: 9px; overflow: hidden; }
   .tm-bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width 1.6s ease-in-out .3s; }
   .visible .tm-bar i { width: 100%; }
   .tm-res i { width: 0; transition: width 1s ease-out .2s; }
@@ -191,10 +191,10 @@
   .msg.stream .wd.off { opacity: 0; transition: none; }
   /* teachable machine mock */
   .tm { display: grid; grid-template-columns: 1.25fr .8fr 1fr; gap: 22px; align-items: stretch; font-size: .6em; }
-  .tm > div { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .tm > div { background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 18px 20px; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
   .tm-h { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1em; margin: 0 0 14px !important; }
   .tm-h span { width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; }
-  .tm-class { background: var(--sky); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+  .tm-class { background: var(--sky); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
   .tm-class.b { background: var(--peach); }
   .tm-class b { display: flex; justify-content: space-between; font-size: .95em; } .tm-class b small { color: var(--muted); font-weight: 600; }
   .tm-thumbs { display: flex; gap: 6px; margin-top: 8px; }
@@ -202,11 +202,11 @@
   .tm-thumbs .ic { width: 22px; height: 22px; color: var(--blue); }
   .tm-class.b .tm-thumbs .ic { color: #fff; }
   .tm-train { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 70%; text-align: center; color: var(--muted); font-weight: 600; }
-  .tm-train .btn { background: var(--blue); color: #fff; border-radius: 8px; padding: 12px 18px; font-weight: 700; }
+  .tm-train .btn { background: var(--blue); color: #fff; border-radius: 12px; padding: 12px 18px; font-weight: 700; }
   .tm-note { font-size: .85em; color: var(--muted); margin: 4px 0 0 !important; }
   .tm-cam.wood, .tm-class.b .tm-thumbs i { background: repeating-linear-gradient(90deg, #c8955c 0 9px, #bb8650 9px 13px); border-color: #a87443; }
   .tm-cam.wood .ic { color: #fff; }
-  .tm-cam { height: 78px; background: #fff; border: 2px solid var(--line); border-radius: 8px; display: grid; place-items: center; margin-bottom: 8px; }
+  .tm-cam { height: 78px; background: #fff; border: 2px solid var(--line); border-radius: 14px; display: grid; place-items: center; margin-bottom: 8px; }
   .tm-cam .ic { width: 44px; height: 44px; color: var(--blue); }
   .tm-res { display: grid; grid-template-columns: 6.2em 1fr 2.6em; gap: 10px; align-items: center; font-weight: 600; margin-bottom: 8px; }
   .tm-res i { display: block; height: 18px; background: var(--blue); }
@@ -214,7 +214,7 @@
   .tm-res em { font-style: normal; color: var(--muted); text-align: right; }
 
   /* síť neuronů: klikem zapínáš vstupy, signál proteče až k odpovědi */
-  .nn { width: 100%; height: auto; overflow: visible; font: 600 22px "Atkinson Hyperlegible Next", sans-serif; }
+  .nn { width: 100%; height: auto; overflow: visible; font: 600 22px Inter, sans-serif; }
   .nn line { stroke-opacity: .14; transition: stroke-opacity .4s; }
   .nn line.pos { stroke: var(--blue); } .nn line.neg { stroke: var(--coral); }
   .nn line.on { stroke-dasharray: 10 8; animation: nn-flow .7s linear infinite; }
@@ -231,61 +231,61 @@
 
   /* notebook flow */
   .nb { display: grid; grid-template-columns: 1fr auto 1.7fr; gap: 26px; align-items: center; }
-  .nb-src { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 28px 24px; font-size: .66em; }
+  .nb-src { background: #fff; border: 2px solid var(--line); border-radius: 24px; padding: 28px 24px; font-size: .66em; box-shadow: 0 10px 30px rgba(28,26,58,.06); }
   .nb-src .ic { width: 52px; height: 52px; color: var(--violet); display: block; margin-bottom: 14px; }
   .nb-src b { display: block; font-size: 1.3em; margin-bottom: 4px; }
   .nb-arrow { width: 48px; height: 48px; color: var(--muted); }
   .nb-out { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .nb-out div { border-radius: 16px; padding: 16px 18px; font-size: .6em; }
+  .nb-out div { border-radius: 18px; padding: 16px 18px; font-size: .6em; }
   .nb-out .ic { width: 30px; height: 30px; display: block; margin-bottom: 8px; }
   .nb-out b { display: block; font-size: 1.15em; }
   .nb-out small { color: var(--muted); font-size: .9em; }
 
   /* screenshots */
-  .shot { box-sizing: border-box; width: 100%; max-height: 420px; object-fit: cover; object-position: top; display: block; border-radius: 16px; border: 2px solid var(--line); box-shadow: 0 6px 16px rgba(28,26,58,.08); }
+  .shot { box-sizing: border-box; width: 100%; max-height: 420px; object-fit: cover; object-position: top; display: block; border-radius: 20px; border: 2px solid var(--line); box-shadow: 0 14px 36px rgba(28,26,58,.12); }
   .cap { font-size: .62em; font-weight: 700; margin-top: 12px; }
 
   /* quiz mock */
-  .quiz { background: var(--blue); border-radius: 16px; padding: 26px; color: #fff; font-size: .62em; }
-  .quiz .bar2 { height: 10px; background: rgba(255,255,255,.25); border-radius: 8px; margin: 8px 0 22px; }
-  .quiz .bar2 i { display: block; width: 30%; height: 100%; background: var(--yellow); border-radius: 8px; }
+  .quiz { background: linear-gradient(150deg, #6f4bff, #3b5bfd); border-radius: 30px; padding: 26px; color: #fff; box-shadow: 0 20px 50px rgba(59,91,253,.35); font-size: .62em; }
+  .quiz .bar2 { height: 10px; background: rgba(255,255,255,.25); border-radius: 9px; margin: 8px 0 22px; }
+  .quiz .bar2 i { display: block; width: 30%; height: 100%; background: var(--yellow); border-radius: 9px; }
   .quiz .q { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.7em; line-height: 1.1; margin-bottom: 20px; }
   .quiz .ans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .quiz .ans div { background: rgba(255,255,255,.16); border-radius: 16px; padding: 14px; font-weight: 700; font-size: 1.2em; text-align: center; }
   .quiz .ans .ok { background: var(--green); }
   .quiz .fb i { font-style: italic; }
-  .quiz .fb { margin-top: 16px; background: rgba(255,255,255,.14); border-radius: 8px; padding: 10px 14px; }
+  .quiz .fb { margin-top: 16px; background: rgba(255,255,255,.14); border-radius: 14px; padding: 10px 14px; }
 
   /* practice */
   .lvl-title { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; }
   .lvl-title h2 { margin: 0; }
   .pick { display: flex; gap: 18px; align-items: flex-start; }
-  .pick .n { flex: none; width: 50px; height: 50px; border-radius: 8px; display: grid; place-items: center; color: #fff; }
+  .pick .n { flex: none; width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center; color: #fff; }
   .pick .n .ic { width: 28px; height: 28px; }
   .pick h3 { margin-top: 2px; }
 
   /* timer */
   .tmr { margin-left: auto; display: flex; align-items: center; gap: 10px; }
   .tmr b { font-family: "Bricolage Grotesque", sans-serif; font-size: 1.2em; font-weight: 800; font-variant-numeric: tabular-nums; margin-right: 6px; }
-  .tmr button { font: 600 16px "Atkinson Hyperlegible Next", sans-serif; border: 2px solid var(--line); background: #fff; color: var(--ink); padding: 8px 16px; border-radius: 99px; cursor: pointer; }
+  .tmr button { font: 600 16px Inter, sans-serif; border: 2px solid var(--line); background: #fff; color: var(--ink); padding: 8px 16px; border-radius: 99px; cursor: pointer; }
   .tmr.done b { color: var(--coral); }
 
-  .qr { width: 170px; height: 170px; border-radius: 16px; border: 3px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .45em; color: var(--muted); flex: none; font-family: "Atkinson Hyperlegible Next", sans-serif; background: transparent; padding: 0; }
-  .qr:has(svg) { background: #fff; padding: 12px; cursor: zoom-in; border: 2px solid var(--line); }
+  .qr { width: 170px; height: 170px; border-radius: 22px; border: 3px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .45em; color: var(--muted); flex: none; font-family: Inter, sans-serif; background: transparent; padding: 0; }
+  .qr:has(svg) { border: 0; background: #fff; padding: 12px; cursor: zoom-in; box-shadow: 0 10px 30px rgba(28,26,58,.12); }
   .qr svg, .qr-zoom-code svg { width: 100%; height: 100%; display: block; }
   /* zvětšený QR: mimo .reveal, jinak by ho škálování slajdu zmenšilo */
   .qr-zoom { position: fixed; inset: 0; z-index: 100; display: grid; place-content: center; justify-items: center; gap: 2vh; background: rgba(28,26,58,.85); cursor: zoom-out; }
   .qr-zoom[hidden] { display: none; }
-  .qr-zoom-code { width: min(74vh, 90vw); aspect-ratio: 1; box-sizing: border-box; padding: 3vh; background: #fff; border-radius: 16px; }
-  .qr-zoom p { margin: 0; font: 600 clamp(18px, 3vh, 34px) "Atkinson Hyperlegible Next", sans-serif; color: #fff; }
+  .qr-zoom-code { width: min(74vh, 90vw); aspect-ratio: 1; box-sizing: border-box; padding: 3vh; background: #fff; border-radius: 28px; }
+  .qr-zoom p { margin: 0; font: 600 clamp(18px, 3vh, 34px) Inter, sans-serif; color: #fff; }
 
-  .reveal .slide-number { background: transparent; color: var(--muted); font-family: "Atkinson Hyperlegible Next", sans-serif; }
+  .reveal .slide-number { background: transparent; color: var(--muted); font-family: Inter, sans-serif; }
   /* logo školy: ztlumené vpravo dole vedle šipek, na barevných předělech bílé */
   .ssps-logo { position: fixed; right: 118px; bottom: 20px; height: 38px; opacity: .22; z-index: 20; pointer-events: none; transition: opacity .4s, filter .4s; }
   .reveal.on-part + .ssps-logo { filter: invert(1); opacity: .35; }
   .reveal .controls { color: var(--blue); } .reveal .progress { color: var(--blue); }
   /* přepínač navigace vlevo dole: popořadě, nebo mřížka */
-  .navtgl { position: fixed; left: 14px; bottom: 12px; z-index: 30; display: flex; align-items: center; gap: 6px; font: 600 13px "Atkinson Hyperlegible Next", sans-serif; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 5px 11px; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s, color .4s; }
+  .navtgl { position: fixed; left: 14px; bottom: 12px; z-index: 30; display: flex; align-items: center; gap: 6px; font: 600 13px Inter, sans-serif; color: var(--muted); background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 5px 11px; cursor: pointer; opacity: .55; transition: opacity .2s, border-color .2s, color .4s; }
   .navtgl:hover, .navtgl:focus-visible { opacity: 1; border-color: currentColor; }
   .navtgl svg { width: 16px; height: 16px; }
   .navtgl[data-mode="linear"] .m-grid, .navtgl[data-mode="default"] .m-lin { display: none; }
@@ -317,8 +317,8 @@
 <section>
   <h2>Co nás dnes čeká</h2>
   <div class="agenda">
-    <div class="span" style="grid-column: 1 / 7"><b>40 minut:</b> výklad a&nbsp;ukázky</div>
-    <div class="span"><b>20 minut:</b> samostatná práce</div>
+    <div class="span" style="grid-column: 1 / 7"><b>40 minut</b> · výklad a&nbsp;ukázky</div>
+    <div class="span"><b>20 minut</b> · samostatná práce</div>
     <div class="stop" style="--c: var(--blue)"><span class="n">1</span><div class="t">Co je to AI?</div><div class="d">Síť neuronů, kde AI potkáš</div></div>
     <div class="stop fragment" style="--c: var(--pink)"><span class="n">2</span><div class="t">Co AI umí a&nbsp;neumí</div><div class="d">Teachable Machine, chatbot</div></div>
     <div class="stop fragment" style="--c: var(--violet)"><span class="n">3</span><div class="t">Jak AI dobře používat</div><div class="d">Dobrý prompt, Gemini Notebook</div></div>
@@ -343,7 +343,7 @@
   <p style="font-size:.82em">Umělá inteligence (AI) je dnes většinou program, který se <b>učil z&nbsp;příkladů</b>. Pravidla mu nikdo nenapsal, přišel na ně sám.</p>
   <div class="grid2" style="margin-top:30px">
     <div class="card fragment"><span class="badge"><i class="ic" data-lucide="calculator"></i></span><h3>Obyčejný program</h3><p>Pravidla mu napíše člověk. Kalkulačka spočítá 2&nbsp;+&nbsp;2 vždycky stejně.</p></div>
-    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="network"></i></span><h3>AI</h3><p>Ukážeš jí tisíce fotek koček. Kočku pak pozná i&nbsp;na fotce, kterou nikdy neviděla.</p></div>
+    <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="sparkles"></i></span><h3>AI</h3><p>Ukážeš jí tisíce fotek koček. Kočku pak pozná i&nbsp;na fotce, kterou nikdy neviděla.</p></div>
   </div>
   <aside class="notes">Asi 1 minuta. Zeptejte se nejdřív třídy: co je podle vás AI? Pak klik: obyčejný program dělá přesně to, co mu člověk napsal. Klik: AI dostane hodně příkladů a pravidla si najde sama. Proto se umí splést, když jsou příklady špatné, což za chvíli uvidíme v Teachable Machine.</aside>
 </section>
@@ -385,7 +385,7 @@
   <div class="grid3">
     <div class="card fragment"><span class="badge blue"><i class="ic" data-lucide="scan-eye"></i></span><h3>Rozpoznat</h3><p>Co je na fotce, kdo mluví, jaká hraje písnička.</p></div>
     <div class="card fragment"><span class="badge amber"><i class="ic" data-lucide="trending-up"></i></span><h3>Odhadnout</h3><p>Které video tě bude bavit, jak dlouho pojede autobus.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="palette"></i></span><h3>Vytvořit</h3><p>Text, obrázek, hudbu i&nbsp;video.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="wand-sparkles"></i></span><h3>Vytvořit</h3><p>Text, obrázek, hudbu i&nbsp;video.</p></div>
   </div>
   <p class="fragment" style="font-size:.78em; margin-top:34px">Dvě z&nbsp;těch věcí si dnes vyzkoušíš: v&nbsp;Teachable Machine naučíš AI něco <b>rozpoznat</b>, s&nbsp;chatbotem budeš <b>tvořit</b>.</p>
   <aside class="notes">Asi 1 minuta. Tři věci, které AI dělá: rozpozná, odhadne, vytvoří. Ke každé nechte třídu přiřadit příklad z předchozího slajdu (odemknutí obličejem je rozpoznání, doporučená videa odhad, chatbot tvoření). Poslední klik je most k Teachable Machine.</aside>
@@ -653,8 +653,8 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
       </ol>
     </div>
     <div class="grid2">
-      <div class="card center" data-id="kolo1-a" style="padding:10px 10px 16px"><img src="img/kolo1-a.jpg" alt="Fotka A" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:8px; margin:0 0 12px"><h3>Fotka A</h3></div>
-      <div class="card center" data-id="kolo1-b" style="padding:10px 10px 16px"><img src="img/kolo1-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:8px; margin:0 0 12px"><h3>Fotka B</h3></div>
+      <div class="card center" data-id="kolo1-a" style="padding:10px 10px 16px"><img src="img/kolo1-a.jpg" alt="Fotka A" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka A</h3></div>
+      <div class="card center" data-id="kolo1-b" style="padding:10px 10px 16px"><img src="img/kolo1-b.jpg" alt="Fotka B" style="display:block; width:100%; height:230px; object-fit:cover; border-radius:12px; margin:0 0 12px"><h3>Fotka B</h3></div>
     </div>
   </div>
   <aside class="notes">Asi 4 minuty, tři připravená kola: fotka telefonu z bazarového inzerátu, upravený screenshot výsledků a fotka, kde AI prohodila, kdo do koho strká. Ve všech třech AI upravila skutečný obrázek, nic nevymýšlela od nuly. Když nestíháte, stačí první kolo. Vlastní dvojice si můžete přidat, dnešní generátory jsou mnohem přesvědčivější než starší ukázky na webu. Záložní varianta: whichfaceisreal.com (starší generované tváře, jde to snáz). Pokud máte čas, pusťte i 10 sekund klonovaného hlasu. Použijte vlastní hlas nebo hotovou ukázku z důvěryhodného zdroje, nikdy hlas žáka nebo učitele bez jeho souhlasu. Po každém kole se ptejte: podle čeho jste to poznali? Stopy pište na tabuli, navážete na ně dalším slajdem. Pointa: třída se často splete, a to je v pořádku.</aside>
@@ -757,10 +757,10 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
 <section>
   <div class="lvl-title"><h2>Vyber si jeden úkol</h2><div class="tmr" data-min="20"><b>20:00</b><button>Start</button><button>Reset</button></div></div>
   <div class="grid2">
-    <div class="card pick"><span class="n" style="background:var(--blue)"><i class="ic" data-lucide="scan-eye"></i></span><div><h3>A: Natrénuj si AI</h3><p>V&nbsp;Teachable Machine nauč model rozeznat dvě věci z&nbsp;penálu. Pak mu ukaž stejné věci od souseda. Pozná je? Potřebuješ počítač s&nbsp;webkamerou.</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--violet)"><i class="ic" data-lucide="book-open"></i></span><div><h3>B: Tvoje učebnice</h3><p>Nahraj do Gemini Notebooku fotku stránky z&nbsp;učebnice. Nech si udělat kvíz a&nbsp;zeptej se na něco, co nechápeš.</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--green)"><i class="ic" data-lucide="gamepad-2"></i></span><div><h3>C: Vlastní kvíz</h3><p>Uprav zadání kvízu na svoje učivo, vyrob ho v&nbsp;Canvasu a&nbsp;ukaž ho sousedovi.</p></div></div>
-    <div class="card pick"><span class="n" style="background:var(--amber)"><i class="ic" data-lucide="graduation-cap"></i></span><div><h3>D: Parťák na učení</h3><p>Založ si Gem s&nbsp;pravidly z&nbsp;ukázky a&nbsp;nech se vyzkoušet z&nbsp;látky na nejbližší test.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--blue)"><i class="ic" data-lucide="scan-eye"></i></span><div><h3>A&nbsp;· Natrénuj si AI</h3><p>V&nbsp;Teachable Machine nauč model rozeznat dvě věci z&nbsp;penálu. Pak mu ukaž stejné věci od souseda. Pozná je? Potřebuješ počítač s&nbsp;webkamerou.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--violet)"><i class="ic" data-lucide="book-open"></i></span><div><h3>B · Tvoje učebnice</h3><p>Nahraj do Gemini Notebooku fotku stránky z&nbsp;učebnice. Nech si udělat kvíz a&nbsp;zeptej se na něco, co nechápeš.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--green)"><i class="ic" data-lucide="gamepad-2"></i></span><div><h3>C · Vlastní kvíz</h3><p>Uprav zadání kvízu na svoje učivo, vyrob ho v&nbsp;Canvasu a&nbsp;ukaž ho sousedovi.</p></div></div>
+    <div class="card pick"><span class="n" style="background:var(--amber)"><i class="ic" data-lucide="graduation-cap"></i></span><div><h3>D · Parťák na učení</h3><p>Založ si Gem s&nbsp;pravidly z&nbsp;ukázky a&nbsp;nech se vyzkoušet z&nbsp;látky na nejbližší test.</p></div></div>
   </div>
   <p class="small muted" style="margin-top:22px">Zadání ke kvízu a&nbsp;parťákovi najdeš v&nbsp;části 3.</p>
   <aside class="notes">20 minut, spusťte časovač. Žáci pracují sami nebo ve dvojicích; kdo má hotovo, vezme další úkol. A je bez účtu (teachablemachine.withgoogle.com), ale jen na počítači s webkamerou, na mobilu Teachable Machine nefunguje. Hodí se pro ty, kdo nemají přihlášení. B, C a D potřebují účet, ideálně školní Google účet. Prompty k úkolům C a D můžete znovu ukázat na projektoru nebo je žákům poslat odkazem. Obcházejte a ptejte se: „Co ti to odpovědělo? Je to pravda? Pomohlo ti to, nebo to udělalo práci za tebe?“ U A: když se model u sousedových věcí splete, zeptejte se proč (jiné pozadí, světlo, málo příkladů).</aside>

@@ -1,0 +1,19 @@
+Propiska a guma pro ukázku v Teachable Machine
+===============================================
+
+Ukázka toho, že se model naučí pozadí místo předmětu (zkreslení v datech).
+Propiska je na všech trénovacích obrázcích na bílém papíře, guma vždy na tmavém sešitu.
+
+trenink/propiska/  10 obrázků: propiska na bílém papíře
+trenink/guma/      10 obrázků: guma na tmavém sešitu
+test/              2 obrázky naopak: propiska na sešitu, guma na papíře
+
+Postup:
+1. teachablemachine.withgoogle.com > Get Started > Image Project > Standard image model.
+2. Class 1 přejmenujte na „propiska“, Class 2 na „guma“.
+   U každé třídy klikněte na Upload a nahrajte celou složku z trenink/.
+3. Train Model.
+4. V Preview přepněte Webcam na File a nahrajte obrázky z test/.
+   Čekaný výsledek: propisku na sešitu model označí jako gumu, gumu na papíře jako propisku.
+
+Obrázky jsou nakreslené (SVG převedené na PNG 640 × 640), žádné cizí fotky, volně k použití.

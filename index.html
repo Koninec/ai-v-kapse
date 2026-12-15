@@ -384,7 +384,7 @@
 
 <!-- ================= ČÁST 2 ================= -->
 <section>
-<section class="part" data-background-color="#d63f78" data-tint="20">
+<section class="part" data-background-color="#d63f78">
   <div class="num">2</div>
   <h1>Co AI umí a&nbsp;neumí</h1>
 </section>
@@ -738,7 +738,7 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
   <div class="grid3">
     <div class="card fragment"><span class="badge coral"><i class="ic" data-lucide="hand"></i></span><h3>Souhlas</h3><p>Fotku, video ani hlas jiného člověka bez jeho souhlasu neupravuj ani nesdílej.</p></div>
     <div class="card fragment"><span class="badge"><i class="ic" data-lucide="copyright"></i></span><h3>Autorská práva</h3><p>Nápady a&nbsp;fakta smí použít každý. Cizí text, kód nebo obrázek se ale tvým nestane jen tím, že ho AI předělá.</p></div>
-    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="footprints"></i></span><h3>Digitální stopa</h3><p>Co nahraješ do chatbota nebo na sítě, může tam zůstat napořád. Sdílený chat otevře každý, kdo dostane odkaz.</p></div>
+    <div class="card fragment"><span class="badge violet"><i class="ic" data-lucide="footprints"></i></span><h3>Digitální stopa</h3><p>Co nahraješ do chatbota nebo na sítě, může zůstat uložené napořád. Sdílený chat otevře každý, kdo dostane odkaz.</p></div>
   </div>
   <aside class="notes">Minuta. Zeptejte se: kdo z vás někdy viděl upravenou fotku spolužáka? Nehledejte viníky, jde o to, aby si uvědomili, že druhá strana to vidí jinak. K autorským právům: když AI přeloží cizí kód do jiného jazyka a zachová jeho strukturu a logiku, je to právně pořád překlad nebo úprava programu a je potřeba souhlas nebo licence. Volné je jen to, co program dělá: napsat stejnou funkci znovu jen podle popisu je v pořádku (SAS Institute, C-406/10). Že se na něco nepřijde, neznamená, že je to legální. Obrázek, který vytvoří AI sama, většinou není ničí autorské dílo (Městský soud v Praze, 10 C 13/2023). Přiznat použití AI není zákonná povinnost žáka, ale otázka školních pravidel a poctivosti.</aside>
 </section>
@@ -815,13 +815,6 @@ Ať to vypadá jako hra a funguje to na mobilu.</span></div>
     // capture: Esc zavře QR dřív, než ho reveal použije pro přehled slajdů
     window.addEventListener('keydown', e => { if (e.key === 'Escape' && !qrZoom.hidden) { qrZoom.hidden = true; e.stopImmediatePropagation(); e.preventDefault(); } }, true);
   }
-  // pozadí slajdů v kapitole = 30 % (nebo data-tint) barvy jejího úvodního slajdu (.part) přes --bg
-  document.querySelectorAll('.slides > section').forEach(stack => {
-    const part = stack.querySelector(':scope > section.part[data-background-color]');
-    const c = part?.dataset.backgroundColor, tint = part?.dataset.tint || 30;
-    if (c) stack.querySelectorAll(':scope > section:not([data-background-color])').forEach(s =>
-      s.dataset.backgroundColor = `color-mix(in srgb, ${c} ${tint}%, var(--bg))`);
-  });
   Reveal.initialize({ width: 1280, height: 720, margin: 0.06, hash: true, slideNumber: 'h.v', center: true, controlsTutorial: true, pdfSeparateFragments: false, transition: 'fade', navigationMode: 'linear', plugins: [RevealNotes] });
 
   // přepínač navigace (klik nebo klávesa G), volba se pamatuje v prohlížeči

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI v kapse: zkus si to</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #fbf7f0; --ink: #1c1a3a; --muted: #625f7c; --line: #e8e1d4; --try: #d93f33; --yellow: #ffbf2f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.5 Inter, system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 28px 18px 60px; }
+  h1, h2 { font-family: "Bricolage Grotesque", Inter, sans-serif; font-weight: 800; line-height: 1.1; }
+  h1 { font-size: 2em; margin: 0 0 10px; }
+  h2 { font-size: 1.3em; margin: 0 0 10px; display: flex; gap: 12px; align-items: center; }
+  h2 .n { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--try); color: #fff; display: grid; place-items: center; font-size: .75em; }
+  section { background: #fff; border: 2px solid var(--line); border-radius: 20px; padding: 18px 18px 14px; margin: 18px 0; }
+  ol, ul { padding-left: 1.3em; margin: 6px 0 10px; } li { margin-bottom: 4px; }
+  .muted { color: var(--muted); }
+  .rule { background: #ffe9e6; border-radius: 16px; padding: 12px 16px; font-weight: 600; }
+  .p { position: relative; background: var(--ink); color: #f4f1ff; border-radius: 16px; padding: 40px 16px 14px; margin: 10px 0; }
+  .p pre { margin: 0; white-space: pre-wrap; font: 16px/1.5 Inter, system-ui, sans-serif; }
+  .p mark { background: var(--yellow); color: var(--ink); padding: 0 .2em; border-radius: 5px; }
+  .p .tag { position: absolute; top: 10px; left: 16px; font-size: .8em; font-weight: 700; color: var(--yellow); }
+  .copy { position: absolute; top: 8px; right: 8px; font: 600 14px Inter, sans-serif; background: #fff; color: var(--ink); border: 0; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+  a { color: #3b5bfd; font-weight: 600; }
+  footer { font-size: .9em; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+<h1>AI v&nbsp;kapse: zkus si to</h1>
+<p>Tady najdeš všechno, co dnes zkoušíme. Prompt zkopíruješ tlačítkem Kopírovat a&nbsp;vložíš do Gemini. Žlutě označené části přepiš na svoje.</p>
+<p class="rule">Do žádné AI nepiš hesla, adresu ani telefon a&nbsp;nenahrávej fotky lidí bez jejich souhlasu.</p>
+
+<section>
+  <h2><span class="n">1</span>Připrav se</h2>
+  <ul>
+    <li><a href="https://gemini.google.com">gemini.google.com</a>: chatbot Gemini</li>
+    <li><a href="https://notebook.google.com">notebook.google.com</a>: Gemini Notebook</li>
+    <li><a href="https://teachablemachine.withgoogle.com">teachablemachine.withgoogle.com</a>: jen na počítači s&nbsp;webkamerou</li>
+  </ul>
+  <p class="muted">Přihlas se do školního Google účtu. Kdo nemá účet, pracuje ve dvojici.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>Natrénuj si AI</h2>
+  <ol>
+    <li>Na <a href="https://teachablemachine.withgoogle.com">teachablemachine.withgoogle.com</a> klikni na Get Started, pak Image Project a&nbsp;Standard image model.</li>
+    <li>Přejmenuj skupiny třeba na propisku a&nbsp;gumu. Přidej třetí skupinu „nic“.</li>
+    <li>U&nbsp;každé skupiny klikni na Webcam a&nbsp;držením Hold to Record nahraj aspoň 30 snímků.</li>
+    <li>Klikni na Train Model a&nbsp;v&nbsp;Preview zkus model oklamat: propiskou od souseda, jiným pozadím nebo prázdnou rukou.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Zeptej se chatbota</h2>
+  <div class="p"><pre>Doplň jedním slovem větu: Na Vánoce si dáme…</pre><button class="copy">Kopírovat</button></div>
+  <p>Máte se sousedy stejnou odpověď? Pak zkus:</p>
+  <div class="p"><pre>Nakresli osobu, která opravuje auta.</pre><button class="copy">Kopírovat</button></div>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Co si domyslel?</h2>
+  <div class="p"><pre>Udělej mi plán, jak se do pátku naučit na test z dějepisu.</pre><button class="copy">Kopírovat</button></div>
+  <p>Ví chatbot, co probíráte a&nbsp;kolik toho umíš? Napiš mu to a&nbsp;porovnej nový plán s&nbsp;tím prvním.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Chyť AI při vymýšlení</h2>
+  <div class="p"><pre>Chci si koupit <mark>sluchátka JBL Tune 520BT</mark>.
+Najdi, kde jsou teď v českých e-shopech nejlevnější, a zjisti, jestli na ně neběží sleva.
+Napiš 3 obchody s cenou a odkazem.</pre><button class="copy">Kopírovat</button></div>
+  <p>Otevři aspoň dva odkazy. Sedí cena? Existuje ten obchod?</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Napiš dobrý prompt</h2>
+  <p>Nejdřív se zeptej krátce, třeba „Vysvětli fotosyntézu.“ Pak v&nbsp;novém chatu napiš, kdo jsi, k&nbsp;čemu to je, co přesně chceš a&nbsp;jak to má vypadat:</p>
+  <div class="p"><pre>Jsem v <mark>8.</mark> třídě a <mark>zítra píšu test z Pythagorovy věty</mark>. Nechápu, <mark>kdy ji mám použít</mark>.
+Vysvětli mi to <mark>na příkladu se žebříkem opřeným o zeď</mark> a pak mi dej 3 příklady na procvičení. Výsledky mi řekni, až je spočítám.
+Když z mého zadání není jasné, co chci, nejdřív se mě doptej.</pre><button class="copy">Kopírovat</button></div>
+  <p>Porovnej obě odpovědi. Pak napiš „Vysvětli to jednodušeji.“ nebo „Dej mi jiný příklad.“</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Parťák na učení</h2>
+  <ol>
+    <li>Na <a href="https://gemini.google.com">gemini.google.com</a> otevři Gemy a&nbsp;klikni na Nový Gem.</li>
+    <li>Vlož tahle pravidla a&nbsp;přepiš předmět a&nbsp;třídu na svoje:</li>
+  </ol>
+  <div class="p"><span class="tag">Pravidla pro parťáka</span><pre>Jsi můj parťák na <mark>zeměpis</mark> v <mark>8.</mark> třídě.
+Neříkej mi hned správnou odpověď, naveď mě otázkami.
+Když se spletu, vysvětli mi proč.
+Piš krátce a srozumitelně.
+Na konci mě vyzkoušej 3 otázkami.</pre><button class="copy">Kopírovat</button></div>
+  <ol start="3">
+    <li>Pojmenuj ho třeba „Zeměpisný parťák“.</li>
+    <li>Napiš mu, co probíráte, a&nbsp;nech se vyzkoušet.</li>
+  </ol>
+  <p class="muted">Nejde ti Gem založit? Vlož pravidla jako první zprávu do běžného chatu.</p>
+</section>
+
+<section>
+  <h2><span class="n">8</span>Ptej se své učebnice</h2>
+  <ol>
+    <li>Na <a href="https://notebook.google.com">notebook.google.com</a> založ nový notebook.</li>
+    <li>Vyfoť stránku z&nbsp;učebnice nebo sešitu a&nbsp;fotku přidej jako zdroj.</li>
+    <li>Zeptej se na něco, čemu nerozumíš. Číslo u&nbsp;věty ukáže, odkud to je.</li>
+    <li>Nech si vyrobit kvíz nebo kartičky. Audio přehled se generuje několik minut.</li>
+  </ol>
+</section>
+
+<section>
+  <h2><span class="n">9</span>Vyrob si kvíz</h2>
+  <p>V&nbsp;Gemini zvol Nástroje › Canvas a&nbsp;vlož:</p>
+  <div class="p"><pre>Vytvoř v Canvasu kvíz na <mark>chemické značky prvků</mark> pro spolužáky z <mark>8.</mark> třídy.
+10 otázek se 4 možnostmi.
+Po kliknutí na odpověď ukaž, jestli je správná, a krátce vysvětli proč.
+Na konci ukaž skóre a tlačítko Hrát znovu.
+Ať to vypadá jako hra a funguje to na mobilu.</pre><button class="copy">Kopírovat</button></div>
+  <p>Hotový kvíz ukaž sousedovi. Odkaz na něj nikam neposílej, otevře ho každý, kdo ho dostane.</p>
+</section>
+
+<section>
+  <h2><span class="n">10</span>Co si o&nbsp;tobě pamatuje</h2>
+  <p>Najdi v&nbsp;Gemini dočasný chat a&nbsp;v&nbsp;Nastavení se podívej, co si o&nbsp;tobě pamatuje. Co nechceš, smaž.</p>
+</section>
+
+<section>
+  <h2><span class="n">11</span>Najdi vodoznak</h2>
+  <div class="p"><pre>Nakresli psa na skateboardu.</pre><button class="copy">Kopírovat</button></div>
+  <p>Obrázek stáhni a&nbsp;nahraj do nového chatu s&nbsp;otázkou:</p>
+  <div class="p"><pre>Vytvořila tenhle obrázek AI od Googlu?</pre><button class="copy">Kopírovat</button></div>
+  <p>Zeptej se stejně u&nbsp;fotky z&nbsp;mobilu, na které nejsou lidé. Gemini najde vodoznak jen u&nbsp;obrázků z&nbsp;AI od Googlu.</p>
+</section>
+
+<section>
+  <h2><span class="n">12</span>Najdi původ fotky</h2>
+  <ol>
+    <li>V&nbsp;mobilu otevři aplikaci Google a&nbsp;klepni na ikonu fotoaparátu (Google Lens).</li>
+    <li>Namiř ho na fotku na projektoru a&nbsp;hledej.</li>
+    <li>Najdeš původní fotku? Liší se od té na projektoru?</li>
+  </ol>
+</section>
+
+<footer>
+  <p>Trápí tě něco online? Zavolej na Linku bezpečí 116&nbsp;111, zdarma a&nbsp;nonstop. Nezákonný obsah můžeš nahlásit na <a href="https://www.stoponline.cz">STOPonline.cz</a>.</p>
+</footer>
+</main>
+<script>
+  document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+    const pre = b.parentElement.querySelector('pre');
+    try { await navigator.clipboard.writeText(pre.innerText.trim()); }
+    catch { // bez schránky aspoň označí text, ať jde zkopírovat ručně
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    }
+    b.textContent = 'Zkopírováno'; setTimeout(() => b.textContent = 'Kopírovat', 1500);
+  }));
+</script>
+</body>
+</html>
